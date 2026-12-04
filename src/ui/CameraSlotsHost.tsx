@@ -6,6 +6,8 @@ import { firstVisit } from "@/lib/camera/feed";
 import { useRoute } from "@/lib/state/router";
 import { CAMERA_BELOW_SLOT_ID, CAMERA_LIVE_SLOT_ID } from "./CameraSlot";
 import { LiveTile } from "./LiveTile";
+import { VideoAnalyticsList } from "./VideoAnalyticsList";
+import { VisualCheck } from "./VisualCheck";
 
 interface SlotNodes {
   live: HTMLElement;
@@ -41,5 +43,16 @@ export function CameraSlotsHost() {
   }, [active]);
 
   if (!active) return null;
-  return <>{createPortal(<LiveTile />, active.live)}</>;
+  return (
+    <>
+      {createPortal(<LiveTile />, active.live)}
+      {createPortal(
+        <>
+          <VideoAnalyticsList />
+          <VisualCheck />
+        </>,
+        active.below,
+      )}
+    </>
+  );
 }
