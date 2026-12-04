@@ -22,3 +22,6 @@ __pycache__/
 # command output scratch
 .tmp/
 .next-route/
+
+# the build brief stays local
+BRIEF.md
