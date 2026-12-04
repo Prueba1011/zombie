@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "camera": {
+      "command": "node",
+      "args": [
+        "tools/camera-mcp/server.mjs",
+        "--config",
+        "camera-media.config.json"
+      ],
+      "env": {
+        "CODEX_BIN": "codex"
+      }
+    }
+  }
+}

@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import sharp from "sharp";
+import sharp, { type OverlayOptions } from "sharp";
 
 export const REAL_ROOT = path.resolve(__dirname, "..", "..", "..");
 export const SERVER_PATH = path.join(REAL_ROOT, "tools", "camera-mcp", "server.mjs");
@@ -40,7 +40,7 @@ export const FRAME_COLOR: Record<string, [number, number, number]> = {
 /** Write one synthetic 1280x720 frame. color_6 also gets a red patch at (690, 360) and a white 16 px marker at (633, 372). */
 export async function writeFrame(file: string, name: string, color?: [number, number, number]) {
   const [r, g, b] = color ?? FRAME_COLOR[name];
-  const layers: sharp.OverlayOptions[] = [];
+  const layers: OverlayOptions[] = [];
   if (name === "color_6") {
     layers.push({
       input: { create: { width: 40, height: 40, channels: 3, background: { r: 200, g: 20, b: 20 } } },

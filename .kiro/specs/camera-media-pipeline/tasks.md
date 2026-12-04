@@ -2,7 +2,7 @@
 
 Machine notes for every task: run npm as `npm.cmd`; shell output is often lost, so redirect command output to a file under `.tmp/` (git-ignored), wait, then read the file; do not rerun a command only because no output came back. This spec touches only `tools/camera-mcp/`, `tests/camera/`, `assets/fonts/`, `camera-media.config.json`, the `frames` and `clips` scripts in `package.json`, `.gitignore` if needed, and the outputs in `public/cam/`. The server, the scripts and the tasks never write `.kiro/settings/mcp.json`. The eleven real frames in `assets/cam-src/` already exist and are accepted; tests use synthetic frames in a temp project, never the real ones. Commit sub-tasks stage specific paths only, never an environment file other than `.env.example`, with no co-author or tool-attribution lines (local git on `main`, author Cindel Vega already configured).
 
-- [ ] 1. Scripts, fonts, config and config loader
+- [x] 1. Scripts, fonts, config and config loader
   - [x] 1.1 Add the `frames` and `clips` scripts and check prerequisites
     - Re-read `package.json` first. If it does not exist yet, or `sharp` and `@modelcontextprotocol/sdk` are not in `devDependencies`, stop and report: console-foundation installs them (this spec adds no other dependency)
     - Add only `"frames": "node tools/camera-mcp/cli.mjs frames"` and `"clips": "node tools/camera-mcp/cli.mjs clips"`; leave `dev`, `build`, `start` and `test` as they are
@@ -27,7 +27,7 @@ Machine notes for every task: run npm as `npm.cmd`; shell output is often lost, 
     - Stage `package.json`, `camera-media.config.json`, `assets/fonts/`, `tools/camera-mcp/lib/config.mjs`, `tools/camera-mcp/lib/publish.mjs`, and `.gitignore` only if it changed
     - _Requirements: 28.1_
 
-- [ ] 2. Camera server skeleton, job model, tool checks and list_media
+- [x] 2. Camera server skeleton, job model, tool checks and list_media
   - [x] 2.1 Write the job registry (`lib/jobs.mjs`)
     - Job ids `job-<n>-<4 hex>`, unique and without spaces; states `running`, `succeeded`, `failed`; start and end times in ISO 8601 UTC; jobs kept for the life of the process
     - One running job across both kinds, with the plain error that names its id; a line buffer that returns the last 40 lines and updates while the job runs
@@ -61,7 +61,7 @@ Machine notes for every task: run npm as `npm.cmd`; shell output is often lost, 
     - Stage `tools/camera-mcp/server.mjs`, `tools/camera-mcp/lib/`, `tests/camera/`
     - _Requirements: 3.2_
 
-- [ ] 3. generate_frames: Codex run and frame post-processing
+- [x] 3. generate_frames: Codex run and frame post-processing
   - [x] 3.1 Read the batch prompts (`lib/prompts.mjs`)
     - Take the text of the first fenced block under the heading that starts with `## Batch <n>`, unchanged apart from line endings normalized to `\n`
     - Plain error naming the file and the heading when the file or the block is missing
@@ -96,7 +96,7 @@ Machine notes for every task: run npm as `npm.cmd`; shell output is often lost, 
     - Stage `tools/camera-mcp/lib/` and `tests/camera/`
     - _Requirements: 1.1_
 
-- [ ] 4. Clip builder: finish, building blocks, encoding, manifest and GIF
+- [x] 4. Clip builder: finish, building blocks, encoding, manifest and GIF
   - [x] 4.1 Write the seeded random numbers and the source views (`lib/clips/prng.mjs`, `lib/clips/source.mjs`)
     - `fnv1a32("<clip>#<index>")` seeding `mulberry32`
     - Load a frame as raw 1280ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â720 RGB, treat a file of another size as missing with the plain error naming the file and size, apply the red push (red above 60 and 1.7 times green and blue: red ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â1.4 capped at 255, green and blue ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â0.55) to flagged frames, cache the 640ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â360 view (Lanczos3) and the zoom view (crop `1280/f ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â 720/f` centered on (633, 372), clamped, scaled to 640ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â360)
@@ -151,7 +151,7 @@ Machine notes for every task: run npm as `npm.cmd`; shell output is often lost, 
     - Stage `tests/camera/`
     - _Requirements: 29.1_
 
-- [ ] 5. Scripts `frames` and `clips`
+- [x] 5. Scripts `frames` and `clips`
   - [x] 5.1 Write the command line entry (`cli.mjs`)
     - `frames -- <batch> [names...]` and `clips -- [clip...]` call the same operations as the tools, await the job and print each log line as it arrives; `--config <path>` accepted by both
     - On `succeeded` print `Written files:` and the relative paths, exit 0; on `failed` or a plain error print the reason, exit 1; `frames` without a batch prints `Usage: npm run frames -- <batch: 1, 2 or 3> [frame names...]`, starts no job, exit 1
@@ -164,7 +164,7 @@ Machine notes for every task: run npm as `npm.cmd`; shell output is often lost, 
     - Stage `tools/camera-mcp/cli.mjs`, `tests/camera/`
     - _Requirements: 27.1_
 
-- [ ] 6. Real media, spot-check and hand-off
+- [x] 6. Real media, spot-check and hand-off
   - [x] 6.1 Check the eleven real frames against the Acceptance_List
     - Open every frame in `assets/cam-src/` and check it against the list in `assets/prompts/camera-frames.md` (same pole, box, fence and doors; head and shoulders hide the box in `night_3`; face and two glints in `night_4`; machete in `walk_1` and `night_5`; figure smaller in `walk_1`, `night_5`, `walk_3`; readable red "S7" with drips and no person in `color_6`; no text on any frame); note that the sensor box sits at about (650, 327), inside the zoom crop at factor 3.0
     - Confirm each file is a PNG of 1280ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Â ÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬Ãƒâ€¦Ã‚Â¡ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â¢ÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â€šÂ¬Ã…Â¡Ãƒâ€šÃ‚Â¬ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â720, and that no frame fails; if one does, report it instead of regenerating (the frames were accepted earlier)
@@ -181,11 +181,11 @@ Machine notes for every task: run npm as `npm.cmd`; shell output is often lost, 
   - [x] 6.4 Commit: Add the camera clips, reference GIF and manifest
     - Stage `public/cam/` only
     - _Requirements: 28.1, 28.4_
-  - [ ] 6.5 Prepare the hand-off message with the Registration_Entry
+  - [x] 6.5 Prepare the hand-off message with the Registration_Entry
     - Confirm by search that no file under `tools/` or `tests/` writes `.kiro/settings/mcp.json`
     - Put the exact JSON of the `camera` entry (command `node`, path of `tools/camera-mcp/server.mjs`, `--config` with the path of `camera-media.config.json`, and only `CODEX_BIN` = `codex` in `env`) in the final message, as written in the design, and tell the user to paste it under `mcpServers` in `.kiro/settings/mcp.json`
     - _Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.7, 3.8_
-  - [ ] 6.6 Final checkpoint
+  - [x] 6.6 Final checkpoint
     - Run `npm.cmd test > .tmp/test-final.txt 2>&1` and `npm.cmd run build > .tmp/build-final.txt 2>&1`, wait and read both files; the camera tests pass without sound or extra output, and the build succeeds with no start of Codex, ffmpeg or the clip builder
     - If anything fails, fix it and rerun; ask the user only if a failure outside this spec's files blocks the run
     - _Requirements: 8.7, 29.16, 29.17_
