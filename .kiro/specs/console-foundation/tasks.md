@@ -327,7 +327,7 @@ Conventions for every task below:
   - [x] 21.3 Commit: "Add the signed out page and the log out handler"
     - _Requirements: 5.4, 5.6, 5.7_
 
-- [ ] 22. Checkpoint: pages complete
+- [x] 22. Checkpoint: pages complete
   - Run `npm.cmd test` and `npm.cmd run build` with output redirected to `.tmp/checkpoint-pages-test.txt` and `.tmp/checkpoint-pages-build.txt`, read both files, fix any failure, and ask the user only if a requirement cannot be met.
   - _Requirements: 1.5, 3.3_
 
@@ -371,12 +371,12 @@ Conventions for every task below:
   - [x] 25.5 Commit: "Add property scenarios for the console foundation"
     - _Requirements: 5.4, 5.6, 5.7_
 
-- [ ] 26. Final checkpoint
-  - [ ] 26.1 Run the full test suite and the production build
+- [x] 26. Final checkpoint
+  - [x] 26.1 Run the full test suite and the production build
     - Run `npm.cmd test` and `npm.cmd run build` with output redirected to `.tmp/final-test.txt` and `.tmp/final-build.txt`, wait, read both, and fix every failure (rerun only after a change).
     - Confirm `npm.cmd run dev` serves the console from one server and that only the scripts `dev`, `build`, `start` and `test` exist.
     - _Requirements: 1.5, 3.1, 3.2, 3.3, 3.4_
-  - [ ] 26.2 Check the repository state
+  - [x] 26.2 Check the repository state
     - Check `git status` and the commit log: every commit is one logical change by Cindel Vega, no trailers, no environment file other than `.env.example` tracked, `.tmp/` and test output ignored.
     - Commit any remaining change with a short imperative subject, staging specific paths.
     - _Requirements: 5.4, 5.5, 5.6, 5.7_

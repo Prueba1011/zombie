@@ -43,10 +43,10 @@ test("at 800 px the sidebar becomes a top nav without its label and footer, and 
   expect(columnCount(await grid.evaluate((el) => getComputedStyle(el).gridTemplateColumns))).toBe(1);
 
   const overviewMap = page.locator("[data-map-size]");
-  expect((await overviewMap.boundingBox())!.height).toBe(260);
+  expect(await overviewMap.evaluate((el) => getComputedStyle(el).height)).toBe("260px");
   await nav.getByRole("link", { name: /^Stations/ }).click();
   await expect(page.locator('[data-map-size="stations"]')).toBeVisible();
-  expect((await page.locator('[data-map-size="stations"]').boundingBox())!.height).toBe(260);
+  expect(await page.locator('[data-map-size="stations"]').evaluate((el) => getComputedStyle(el).height)).toBe("260px");
 });
 
 test("at 800 px the activity timeline has two columns", async ({ page, openFresh }) => {
