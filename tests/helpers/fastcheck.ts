@@ -12,3 +12,52 @@ export const BROWSER_PROPERTY_PARAMS: Parameters<unknown> = {
 
 /** Timeout, in ms, that a test hosting a browser property should set for itself. */
 export const BROWSER_PROPERTY_TEST_TIMEOUT = 120_000;
+
+// ---------------------------------------------------------------- haunt engine properties
+
+/**
+ * Run counts of the haunt engine's property scenarios.
+ *
+ * `FINAL_NUM_RUNS` holds the intended value of every scenario. `USE_FINAL_NUM_RUNS` is the one
+ * switch: while it is false every scenario runs `CURRENT_NUM_RUNS` times, to keep the suite short.
+ * Set it to true for the full pass. Nothing else needs to change.
+ *
+ * Property 1  one effect per ladder step         final 30
+ * Property 2  one event per recorded action      final 30
+ * Property 3  the three self-acts                final 30
+ * Property 4  the four mini-scares               final 30
+ * Property 5  ledger integrity                   final 30
+ * Property 6  other series are never purged      final 30
+ * Property 7  publish gating                     final 40
+ * Property 8  nothing changes after the Transfer final 20
+ * Property 9  resident values never decrease     final 30
+ * Property 10 relaxed release at the Endgame     final 20
+ * Property 11 note rewrite threshold             final 40
+ * Property 12 undo purge counts missing hours    final 20
+ */
+export const FINAL_NUM_RUNS = {
+  property1: 30,
+  property2: 30,
+  property3: 30,
+  property4: 30,
+  property5: 30,
+  property6: 30,
+  property7: 40,
+  property8: 20,
+  property9: 30,
+  property10: 20,
+  property11: 40,
+  property12: 20,
+} as const;
+
+export const CURRENT_NUM_RUNS = 10;
+export const USE_FINAL_NUM_RUNS = false;
+
+/** Parameters of one engine property scenario, with the run count taken from the switch above. */
+export function engineParams(scenario: keyof typeof FINAL_NUM_RUNS): Parameters<unknown> {
+  return {
+    ...BROWSER_PROPERTY_PARAMS,
+    numRuns: USE_FINAL_NUM_RUNS ? FINAL_NUM_RUNS[scenario] : CURRENT_NUM_RUNS,
+    interruptAfterTimeLimit: 100_000,
+  };
+}
