@@ -1,8 +1,8 @@
 // Starts the two servers that the field chat route tests run against, and opens a readiness port.
 //
 // It builds the app once, then starts two `next start` instances of that build:
-//   3101  MODEL_URL points to the stand-in provider (port 3100), with a dummy key and model name
-//   3102  the three variables are empty, so the route answers 503
+//   3411  MODEL_URL points to the stand-in provider (port 3100), with a dummy key and model name
+//   3412  the three variables are empty, so the route answers 503
 // All three variables are set explicitly in both child processes, so the values of `.env.local`
 // are never read by a test: a variable of the process wins over a file, and an empty value counts as set.
 //
@@ -20,9 +20,9 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", ".
 const require = createRequire(import.meta.url);
 const nextBin = require.resolve("next/dist/bin/next");
 
-const READY_PORT = 3103;
-const CONFIGURED_PORT = 3101;
-const UNCONFIGURED_PORT = 3102;
+const READY_PORT = 3413;
+const CONFIGURED_PORT = 3411;
+const UNCONFIGURED_PORT = 3412;
 const PROVIDER = { url: "http://127.0.0.1:3100", key: "dummy-key-9f3a7c21", name: "dummy-model" };
 
 const children = [];
@@ -39,7 +39,7 @@ process.on("SIGTERM", () => process.exit(0));
 function run(args, env) {
   return spawn(process.execPath, [nextBin, ...args], {
     cwd: root,
-    env: { ...process.env, ...env, NODE_ENV: "production" },
+    env: { ...process.env, ...env, NODE_ENV: "production", NEXT_DIST_DIR: ".next-route" },
     stdio: "ignore",
     windowsHide: true,
   });

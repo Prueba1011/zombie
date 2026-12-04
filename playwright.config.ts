@@ -29,10 +29,10 @@ export default defineConfig({
       stderr: "ignore",
     },
     {
-      // The field chat route tests: one production build, two `next start` servers on 3101 and 3102
+      // The field chat route tests: one production build, two `next start` servers on 3411 and 3412
       // (the second without model variables), and a readiness port.
       command: "node tests/support/route-servers.mjs",
-      port: 3103,
+      port: 3413,
       reuseExistingServer: true,
       timeout: 600_000,
       stdout: "ignore",

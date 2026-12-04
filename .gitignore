@@ -21,3 +21,4 @@ __pycache__/
 
 # command output scratch
 .tmp/
+.next-route/
