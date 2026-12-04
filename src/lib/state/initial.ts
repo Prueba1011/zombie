@@ -1,3 +1,4 @@
+import { createCameraSlice } from "@/lib/camera/storeSlice";
 import { createEngineSlice } from "@/lib/engine/storeSlice";
 import { INITIAL_LIVE_VALUES } from "@/lib/data/liveValues";
 import { INITIAL_SERIES_OVERLAY, REPORT_DAY } from "@/lib/data/readings";
@@ -40,6 +41,7 @@ export function createInitialState(): StoreState {
     purgeExists: false,
 
     ...createEngineSlice(),
+    ...createCameraSlice(),
 
     schemaVersion: 1,
   };

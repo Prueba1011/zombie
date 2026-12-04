@@ -40,11 +40,14 @@ export function restore(): StoreState | null {
   }
 }
 
-/** Saves the persisted part of the state. The open dialog is never saved. */
+/** Saves the persisted part of the state. The open dialog is never saved, nor is the camera's playback state. */
 export function persist(state: StoreState): void {
   try {
-    const { sharedModalRequest: _omitted, ...rest } = state;
+    // The open dialog and the two playback fields of the camera are recomputed at every load.
+    const { sharedModalRequest: _omitted, introActive: _intro, activeClip: _clip, ...rest } = state;
     void _omitted;
+    void _intro;
+    void _clip;
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(rest));
   } catch {
     // Storage is full or blocked: the console keeps working from memory.
