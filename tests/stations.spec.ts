@@ -39,7 +39,7 @@ test("the stations table shows headers, rows, statuses and live values", async (
   await expect(s7.locator("[data-sparkline-color]")).toHaveAttribute("data-sparkline-color", "#94a3b8");
 });
 
-test("the camera card shows the reference tile and two empty slots for the camera", async ({ page, openFresh }) => {
+test("the camera card shows the reference tile and the live tile in the two camera slots", async ({ page, openFresh }) => {
   await openFresh("/stations");
   await expect(page.getByRole("heading", { name: "Site camera · S6" })).toBeVisible();
   await expect(page.getByText("CAM-S6-01 · Central Ave")).toBeVisible();
@@ -47,8 +47,8 @@ test("the camera card shows the reference tile and two empty slots for the camer
   await expect(page.getByText("11/27 14:02")).toBeVisible();
   await expect(page.locator("#camera-live-slot")).toBeAttached();
   await expect(page.locator("#camera-below-slot")).toBeAttached();
-  await expect(page.locator("#camera-live-slot > *")).toHaveCount(0);
-  await expect(page.locator("#camera-below-slot > *")).toHaveCount(0);
+  // The camera fills the first slot with the live tile.
+  await expect(page.locator("#camera-live-slot").getByText("Live · latest frame")).toBeVisible();
   await expect(page.getByRole("region", { name: "Live network map" })).toHaveAttribute("data-map-size", "stations");
 });
 

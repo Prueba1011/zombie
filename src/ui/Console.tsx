@@ -12,6 +12,7 @@ import { store } from "@/lib/state/store";
 import { useTypingGuard } from "@/lib/state/typing-guard";
 import { PAGE_COMPONENTS } from "@/pages-console";
 import { TAB_TITLE, TAB_TITLE_SHARED, type PageId } from "@/story/copy";
+import { CameraSlotsHost } from "./CameraSlotsHost";
 import { ChatMount } from "./ChatMount";
 import { ContractBanner } from "./ContractBanner";
 import { SharedModalHost } from "./SharedModal";
@@ -73,6 +74,7 @@ export default function Console() {
         </main>
       </div>
       <ChatMount />
+      <CameraSlotsHost />
       <SharedModalHost />
     </div>
   );

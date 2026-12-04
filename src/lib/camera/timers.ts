@@ -23,25 +23,6 @@ export function armMotionNotificationTimer(): void {
   scheduler.start(CAMERA_TIMER.motionNotification.name, CAMERA_TIMER.motionNotification.ms);
 }
 
-// ---------------------------------------------------------------- the first visit
-
-/**
- * Sets Feed_Started and the First_Visit_Time once and starts "camera-stage-1" for 6 s. There is
- * no other way to start the story: with no first visit no timer runs and the stage stays at 0.
- */
-export function startFeed(): boolean {
-  if (store.getState().feedStarted) return false;
-  store.batch(() => {
-    const now = scheduler.now();
-    store.update((draft) => {
-      draft.feedStarted = true;
-      draft.firstVisitTime = now;
-    });
-    scheduler.start(CAMERA_TIMER.stage1.name, CAMERA_TIMER.stage1.ms);
-  });
-  return true;
-}
-
 // ---------------------------------------------------------------- the Store watchers
 
 /** Calls `onChange` once per change of the selected value, after the store notifies. */
