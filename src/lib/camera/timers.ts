@@ -81,27 +81,36 @@ function remainingSince(signalTime: number, durationMs: number): number {
 let watching = false;
 
 /**
- * Watches the three values that Field_Chat writes. A Beat_Signal starts its timer only on the
- * change from `null`, so a second value is ignored. `luisGone` may let the camera reach stage 5.
+ * A Beat_Signal starts its timer on the change from `null` only. A second value is ignored: the
+ * first one is written back, so the Store keeps it.
+ */
+function watchBeatSignal(key: "walk" | "who", timer: { name: string; ms: number }): void {
+  let first = store.getState().beatSignals[key];
+  store.subscribe(() => {
+    const value = store.getState().beatSignals[key];
+    if (value === first) return;
+    if (first !== null) {
+      store.update((draft) => {
+        draft.beatSignals[key] = first;
+      });
+      return;
+    }
+    if (value === null) return;
+    first = value;
+    scheduler.start(timer.name, remainingSince(value, timer.ms));
+  });
+}
+
+/**
+ * Watches the three values that Field_Chat writes: the two Beat_Signals and `luisGone`, which may
+ * let the camera reach stage 5.
  */
 export function watchFieldChatSignals(): void {
   if (watching) return;
   watching = true;
 
-  watch(
-    (state) => state.beatSignals.walk,
-    (previous, next) => {
-      if (previous !== null || next === null) return;
-      scheduler.start(CAMERA_TIMER.walkStage2.name, remainingSince(next, CAMERA_TIMER.walkStage2.ms));
-    },
-  );
-  watch(
-    (state) => state.beatSignals.who,
-    (previous, next) => {
-      if (previous !== null || next === null) return;
-      scheduler.start(CAMERA_TIMER.whoSequence.name, remainingSince(next, CAMERA_TIMER.whoSequence.ms));
-    },
-  );
+  watchBeatSignal("walk", CAMERA_TIMER.walkStage2);
+  watchBeatSignal("who", CAMERA_TIMER.whoSequence);
   // The Transfer stops every timer. An intro that was still playing ends, and the hold clip of the current stage loops.
   watch(
     (state) => state.transferredSession.active,
