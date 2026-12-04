@@ -13,9 +13,9 @@ const PAGES: Array<{ item: string; heading: string }> = [
   { item: "Notifications", heading: "Notifications" },
 ];
 
-test("fresh start removes the parameter, keeps the hash and walks every sidebar item", async ({ page, clock }) => {
+test("fresh start removes the parameter, keeps the hash and walks every sidebar item", { tag: "@core" }, async ({ page, clock }) => {
   await clock.install();
-  await page.goto("/?fresh#/overview");
+  await page.goto("/?fresh#/overview", { waitUntil: "domcontentloaded" });
 
   await expect(page.getByRole("heading", { level: 1, name: "Network overview" })).toBeVisible();
   const url = new URL(page.url());
@@ -37,6 +37,6 @@ test("fresh start removes the parameter, keeps the hash and walks every sidebar 
 
 test("an unknown hash shows the overview", async ({ page, clock }) => {
   await clock.install();
-  await page.goto("/?fresh#/nowhere");
+  await page.goto("/?fresh#/nowhere", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { level: 1, name: "Network overview" })).toBeVisible();
 });

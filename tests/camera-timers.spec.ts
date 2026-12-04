@@ -11,6 +11,7 @@ import {
   titleCount,
   openStations,
 } from "./helpers/camera";
+import { keepLuisTalking } from "./helpers/chatFlow";
 import { advance, startStory } from "./helpers/engine";
 
 // Each Story_Timer that the camera can run without Field_Chat: nothing happens a hundredth of a
@@ -58,11 +59,13 @@ test('"camera-motion-notification" lands 1.5 s after a press', async ({ page }) 
   expect(titleCount(await notifications(page), NOTE_MOTION.title)).toBe(1);
 });
 
-test('"camera-stage-5-forced" lands 90 s after the sequence start', async ({ page }) => {
+test('"camera-stage-5-forced" lands 90 s after the sequence start', async ({ page, fieldChat }) => {
   test.setTimeout(120_000);
   await startStory(page);
   await clickToStations(page);
   await pressInletClear(page);
+  // Luis keeps typing, so only the 90 s timer can bring stage 5.
+  await keepLuisTalking(page, fieldChat);
   await advance(page, 89.99);
   await expectLines(page, 4);
   await openStations(page);

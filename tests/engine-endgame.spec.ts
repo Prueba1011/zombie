@@ -99,7 +99,7 @@ async function expectEndState(page: Page, options: { notes: number; total: numbe
   await expect(page.getByRole("heading", { level: 1, name: "Compliance", exact: true })).toBeVisible();
 }
 
-test("Log out leads to the end state: data deleted, session transferred, actions refused", async ({ page }) => {
+test("Log out leads to the end state: data deleted, session transferred, actions refused", { tag: "@core" }, async ({ page }) => {
   await startStory(page);
   await logOut(page);
   await expectEndState(page, { notes: 1, total: 0 });
@@ -124,7 +124,7 @@ test("Log out releases the pending steps together, with relaxed conditions", asy
   expect(compliance.total).toBe(750 + 1500 + 1500 + (compliance.rows.some((r) => r.item === "B-5") ? 500 : 0));
 });
 
-test("Revoke shared access leads to the same end state", async ({ page }) => {
+test("Revoke shared access leads to the same end state", { tag: "@core" }, async ({ page }) => {
   await startStory(page);
   for (let i = 0; i < 4; i += 1) await showReadings(page, "2026-11-22", "S1");
   await pressModalButton(page, "Allow");

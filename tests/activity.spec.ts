@@ -1,5 +1,6 @@
 import { test, expect } from "./fixtures";
 import { choose, press } from "./helpers/dataReview";
+import { dismissToasts } from "./helpers/engine";
 
 test.beforeEach(async ({ clock }) => {
   await clock.install();
@@ -27,6 +28,10 @@ test("the log starts with the import by S-0001, the default subtitle and the leg
 
 test("actions add one row each under S-0013, newest first, and navigation adds none", async ({ page, openFresh }) => {
   await openFresh("/data");
+  // The session acts on its own after a few actions, on the story timers. Pause the clock so that
+  // only the visitor's own actions reach the log.
+  await page.getByRole("heading", { level: 1, name: "Data review" }).waitFor();
+  await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 2000);
   await choose(page, "2026-11-28", "S6");
   await press(page, "Show readings");
   await press(page, "Validate series");
@@ -36,7 +41,7 @@ test("actions add one row each under S-0013, newest first, and navigation adds n
   await nav.getByRole("link", { name: /^Notes/ }).click();
   await page.getByLabel("New note text").fill("a note");
   await page.getByRole("button", { name: "Save note" }).click();
-  await page.locator("[data-toast]").filter({ hasText: "Note saved" }).getByRole("button", { name: "Dismiss" }).click();
+  await dismissToasts(page);
 
   await nav.getByRole("link", { name: /^Activity log/ }).click();
   await nav.getByRole("link", { name: /^Overview/ }).click();

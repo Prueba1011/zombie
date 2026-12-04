@@ -37,7 +37,7 @@ async function reachHandoff(page: Page): Promise<void> {
 }
 
 for (const button of ["Deny", "Allow"] as const) {
-  test(`the handoff dialog and the answer "${button}"`, async ({ page }) => {
+  test(`the handoff dialog and the answer "${button}"`, { tag: "@core" }, async ({ page }) => {
     await reachHandoff(page);
 
     const dialog = page.getByRole("dialog", { name: DIALOG.title });

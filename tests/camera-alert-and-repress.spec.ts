@@ -26,7 +26,7 @@ import { advance, goTo, pressModalButton, readActivity, showReadings, startStory
 
 // The clock is paused, so every duration is measured from the press that starts the sequence.
 
-test("Acknowledge at stage 4 does not stop the alert from reopening at stage 5", async ({ page }) => {
+test("Acknowledge at stage 4 does not stop the alert from reopening at stage 5", { tag: "@core" }, async ({ page }) => {
   test.setTimeout(120_000);
   await startStory(page);
   await clickToStations(page);

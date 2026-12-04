@@ -16,7 +16,7 @@ function money(rows: Array<{ item: string; amount: number }>, item: string, amou
   return rows.filter((r) => r.item === item && r.amount === amount).length;
 }
 
-test("the first Validate on S6 11/28 purges 03:00 and holds 04:00 and 05:00", async ({ page }) => {
+test("the first Validate on S6 11/28 purges 03:00 and holds 04:00 and 05:00", { tag: "@core" }, async ({ page }) => {
   await startStory(page);
   await validateSeries(page);
 
@@ -103,7 +103,7 @@ test("the review hold closes after the clock advance that releases the purge ste
   void hourlyValues;
 });
 
-test("Undo purge: four kinds of result, one purge job tick per attempt, and the series runs out", async ({ page }) => {
+test("Undo purge: four kinds of result, one purge job tick per attempt, and the series runs out", { tag: "@core" }, async ({ page }) => {
   test.setTimeout(180_000);
   await startStory(page);
   await validateSeries(page);

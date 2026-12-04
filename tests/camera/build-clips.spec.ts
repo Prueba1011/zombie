@@ -50,7 +50,7 @@ test.afterAll(async () => {
 });
 
 test.describe("build_clips outputs", () => {
-  test("writes ten clips, the reference GIF and the manifest with the right encoding and durations", async () => {
+  test("writes ten clips, the reference GIF and the manifest with the right encoding and durations", { tag: "@core" }, async () => {
     for (const name of CLIP_NAMES) expect(fs.existsSync(mp4(name)), name).toBe(true);
     expect(fs.existsSync(path.join(project.clipFolder, "ref_day.gif"))).toBe(true);
     expect(fs.existsSync(project.manifestPath)).toBe(true);
@@ -71,7 +71,7 @@ test.describe("build_clips outputs", () => {
     }
   });
 
-  test("the manifest holds exactly the ten clips with their duration and a content hash", async () => {
+  test("the manifest holds exactly the ten clips with their duration and a content hash", { tag: "@core" }, async () => {
     const entries = manifest();
     expect(Object.keys(entries)).toEqual([...CLIP_NAMES]);
     for (const name of CLIP_NAMES) {
@@ -83,7 +83,7 @@ test.describe("build_clips outputs", () => {
     expect(entries.ref_day).toBeUndefined();
   });
 
-  test("the reference GIF has six pages of 160 ms, loops without end and is 640x360", async () => {
+  test("the reference GIF has six pages of 160 ms, loops without end and is 640x360", { tag: "@core" }, async () => {
     const meta = await sharp(path.join(project.clipFolder, "ref_day.gif"), { animated: true }).metadata();
     expect(meta.format).toBe("gif");
     expect(meta.pages).toBe(6);
@@ -133,7 +133,7 @@ test.describe("the finish on flat-color frames", () => {
     frames = await decodeFrames(mp4("night_3"));
   });
 
-  test("every third row is darker by about 10%", async () => {
+  test("every third row is darker by about 10%", { tag: "@core" }, async () => {
     for (const k of [2, 12, 22]) {
       const ratio = rowRatio(frames[k]);
       expect(ratio).toBeGreaterThan(0.82);
@@ -141,7 +141,7 @@ test.describe("the finish on flat-color frames", () => {
     }
   });
 
-  test("noise differs from one finished frame to the next and the brightness stays near the source", async () => {
+  test("noise differs from one finished frame to the next and the brightness stays near the source", { tag: "@core" }, async () => {
     // output frames 0..4 show finished frame 1, 5..9 show finished frame 2
     const same = difference(frames[1], frames[3]);
     const next = difference(frames[2], frames[7]);
@@ -156,7 +156,7 @@ test.describe("the finish on flat-color frames", () => {
     }
   });
 
-  test("light pixels appear at the four OSD texts and the red dot and REC blink on every other finished frame", async () => {
+  test("light pixels appear at the four OSD texts and the red dot and REC blink on every other finished frame", { tag: "@core" }, async () => {
     const odd = frames[2];
     const even = frames[7];
     for (const box of [TITLE, STAMP, COUNTER, LABEL]) {
@@ -172,7 +172,7 @@ test.describe("the finish on flat-color frames", () => {
 });
 
 test.describe("the building blocks", () => {
-  test("lost frames are dim and differ from hold frames; the glitch has no REC and a dark middle frame", async () => {
+  test("lost frames are dim and differ from hold frames; the glitch has no REC and a dark middle frame", { tag: "@core" }, async () => {
     test.setTimeout(120_000);
     const frames = await decodeFrames(mp4("in_0"), 60);
     // lost 0..600 ms: output frames 0..14
@@ -197,7 +197,7 @@ test.describe("the building blocks", () => {
     expect(ratio).toBeLessThan(0.45);
   });
 
-  test("the flash is brighter than the source, then darker; the marker grows with each zoom step; the red stays red", async () => {
+  test("the flash is brighter than the source, then darker; the marker grows with each zoom step; the red stays red", { tag: "@core" }, async () => {
     test.setTimeout(120_000);
     const frames = await decodeFrames(mp4("in_5"));
     const source = region(frames[at(500)], MIDDLE).luma;
@@ -222,7 +222,7 @@ test.describe("the building blocks", () => {
     expect(patch.b).toBeLessThan(patch.r * 0.4);
   });
 
-  test("the color_6 hold clip is zoomed in and its red stays red", async () => {
+  test("the color_6 hold clip is zoomed in and its red stays red", { tag: "@core" }, async () => {
     const frames = await decodeFrames(mp4("color_6"), 20);
     const patch = region(frames[10], { x: 390, y: 140, w: 30, h: 40 });
     expect(patch.r).toBeGreaterThan(120);
@@ -235,14 +235,14 @@ test.describe("the building blocks", () => {
 // Rebuilds: same frames, same hashes; a changed frame changes only the clips it feeds.
 
 test.describe("rebuilds and the manifest", () => {
-  test("a second build of unchanged frames writes the same hash for every clip", async () => {
+  test("a second build of unchanged frames writes the same hash for every clip", { tag: "@core" }, async () => {
     test.setTimeout(300_000);
     const before = manifest();
     await buildAll();
     expect(manifest()).toEqual(before);
   });
 
-  test("a changed frame makes its clips stale and changes only their hashes; a rebuild clears the stale flags", async () => {
+  test("a changed frame makes its clips stale and changes only their hashes; a rebuild clears the stale flags", { tag: "@core" }, async () => {
     test.setTimeout(300_000);
     const before = manifest();
     await writeFrame(project.frameFile("night_2"), "night_2", [60, 100, 140]);
@@ -259,7 +259,7 @@ test.describe("rebuilds and the manifest", () => {
     expect(cleared.json.warnings.filter((warning: string) => warning.includes("stale"))).toEqual([]);
   });
 
-  test("building one clip writes only that clip and its manifest entry", async () => {
+  test("building one clip writes only that clip and its manifest entry", { tag: "@core" }, async () => {
     test.setTimeout(300_000);
     const before = manifest();
     const bytes = Object.fromEntries(CLIP_NAMES.map((name) => [name, fs.readFileSync(mp4(name))]));
@@ -278,7 +278,7 @@ test.describe("rebuilds and the manifest", () => {
     expect(Object.keys(after)).toEqual([...CLIP_NAMES]);
   });
 
-  test("a missing manifest is created by a partial build", async () => {
+  test("a missing manifest is created by a partial build", { tag: "@core" }, async () => {
     test.setTimeout(300_000);
     fs.rmSync(project.manifestPath);
     await buildAll(["night_2"]);

@@ -19,7 +19,7 @@ import { advance, readActivity, startStory } from "./helpers/engine";
 
 // Path "Report obstruction". The clock is paused, so every duration is measured from the press.
 
-test("Report obstruction: the record, the two-line result, the notification and the same alert", async ({ page }) => {
+test("Report obstruction: the record, the two-line result, the notification and the same alert", { tag: "@core" }, async ({ page }) => {
   await startStory(page);
   await clickToStations(page);
 

@@ -16,13 +16,14 @@ import {
   stationsShowStage5,
   titleCount,
 } from "./helpers/camera";
+import { keepLuisTalking } from "./helpers/chatFlow";
 import { advance, startStory } from "./helpers/engine";
 
 // The one scenario that intercepts the network: the manifest and every clip file are blocked.
 // Every stage, line, notification, alert and table entry must still come at the same clock times
 // as with the media present, and nothing may raise an error.
 
-test("with the manifest and every clip blocked, the story runs at the same times", async ({ page }) => {
+test("with the manifest and every clip blocked, the story runs at the same times", async ({ page, fieldChat }) => {
   test.setTimeout(120_000);
   const problems: string[] = [];
   page.on("pageerror", (error) => problems.push(error.message));
@@ -46,6 +47,8 @@ test("with the manifest and every clip blocked, the story runs at the same times
 
   // The sequence from the visual check, as in the other scenarios.
   await pressInletClear(page);
+  // Luis keeps typing past 90 s, so only the 90 s timer brings stage 5.
+  await keepLuisTalking(page, fieldChat);
   await expectLines(page, 3);
   await advance(page, 4.9);
   await expectLines(page, 3);

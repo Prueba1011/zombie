@@ -23,11 +23,11 @@ export async function startStory(page: Page, options: StartOptions = {}): Promis
     await page.clock.install({ time: CLOCK_START });
     clockInstalled.add(page);
   } else {
-    await page.goto("about:blank");
+    await page.goto("about:blank", { waitUntil: "domcontentloaded" });
     // The previous run left the clock paused; the new document loads with time flowing.
     await page.clock.resume();
   }
-  await page.goto(`/?fresh#${hash}`);
+  await page.goto(`/?fresh#${hash}`, { waitUntil: "domcontentloaded" });
   await waitForConsole(page);
   if (options.pause !== false) {
     // The clock runs while the page loads, so pause a little ahead of where it stands.
@@ -56,7 +56,7 @@ export async function reload(page: Page): Promise<void> {
 
 /** Opens the console again with `?fresh`. */
 export async function openFreshAgain(page: Page, hash = "/overview"): Promise<void> {
-  await page.goto(`/?fresh#${hash.replace(/^#/, "")}`);
+  await page.goto(`/?fresh#${hash.replace(/^#/, "")}`, { waitUntil: "domcontentloaded" });
   await waitForConsole(page);
 }
 

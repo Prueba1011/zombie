@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test";
 import type { FieldChatStub } from "../fixtures";
 import { cameraAlert, clickToStations, pressInletClear } from "./camera";
-import { ALL_BEAT_LINES, StoryClock, TAKEOVER, luisTexts, openPanel, sendMessage, tick } from "./chat";
+import { ALL_BEAT_LINES, StoryClock, TAKEOVER, closePanel, luisTexts, openPanel, sendMessage, tick } from "./chat";
 import { dismissHandoff, dismissToasts } from "./engine";
 
 /** Dismisses what could cover or steal the focus from the chat: the handoff dialog, toasts and the camera alert. */
@@ -66,6 +66,19 @@ export async function replyLines(page: Page): Promise<string[]> {
 
 /** A reply of 493 characters, which takes 20.8 s to type. */
 export const LONG_REPLY = "copy that, im still here. ".repeat(19).trim();
+
+/**
+ * Keeps Luis typing for well over 90 s, so that the beat `dark` cannot end and he cannot go silent
+ * before the 90 s path of the camera. Three long replies are queued with no clock time spent, then
+ * the panel closes so that it never covers the camera card. Call it right after the press that
+ * starts the sequence, because the open panel covers the visual check buttons.
+ */
+export async function keepLuisTalking(page: Page, stub: FieldChatStub): Promise<void> {
+  await openPanel(page);
+  stub.respond(LONG_REPLY);
+  for (const text of ["one", "two", "three"]) await sendAndSettle(page, stub, text);
+  await closePanel(page);
+}
 
 /**
  * Leads the story to 1 ms before the forced Takeover. The sequence of the camera starts at once

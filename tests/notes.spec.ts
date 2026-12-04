@@ -101,7 +101,7 @@ test("the state survives a reload without toasts, and ?fresh starts over with th
   await expect(page.locator("[data-toast]")).toHaveCount(0);
   await expect(page.locator('[data-badge="notifications"]')).toHaveText("1");
 
-  await page.goto("/?fresh#/notes");
+  await page.goto("/?fresh#/notes", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { level: 1, name: "Analyst notes" })).toBeVisible();
   await expect(page.locator('[data-note="s0013"]')).toHaveCount(0);
   await expect(page.locator('[data-note="s0012"]')).toBeVisible();

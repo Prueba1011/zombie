@@ -16,6 +16,7 @@ import {
   titleCount,
   visualCheckResult,
 } from "./helpers/camera";
+import { keepLuisTalking } from "./helpers/chatFlow";
 import { advance, openFreshAgain, reload, startStory, waitForConsole } from "./helpers/engine";
 
 // The controlled clock keeps its time across a reload, so a reload changes nothing about the time that has passed.
@@ -61,19 +62,21 @@ test("a stage change that was already due when the page loads appears at once", 
   await advance(page, 2);
 
   // The console is gone for 5 s of the controlled clock, so the 6 s timer is overdue at the load.
-  await page.goto("about:blank");
+  await page.goto("about:blank", { waitUntil: "domcontentloaded" });
   await page.clock.runFor(5000);
-  await page.goto("/#/stations");
+  await page.goto("/#/stations", { waitUntil: "domcontentloaded" });
   await waitForConsole(page);
   await expect(page.locator("[data-live-tile]")).toBeVisible();
   await expectLines(page, 1);
 });
 
-test("a reload at stage 4 with the alert open restores everything and does not repeat a notification", async ({ page }) => {
+test("a reload at stage 4 with the alert open restores everything and does not repeat a notification", async ({ page, fieldChat }) => {
   test.setTimeout(120_000);
   await startStory(page);
   await clickToStations(page);
   await pressInletClear(page);
+  // Luis keeps typing past the reload, so only the 90 s timer brings stage 5.
+  await keepLuisTalking(page, fieldChat);
   await advance(page, 5);
   await expect(cameraAlert(page)).toBeVisible();
 

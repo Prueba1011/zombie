@@ -13,6 +13,7 @@ import {
   stationsShowStage5,
   titleCount,
 } from "./helpers/camera";
+import { keepLuisTalking } from "./helpers/chatFlow";
 import { advance, startStory } from "./helpers/engine";
 
 // Placeholder note for the full timeline scenario that Field_Chat owns: the check that stage 5
@@ -21,11 +22,13 @@ import { advance, startStory } from "./helpers/engine";
 // the chat. In this scenario Luis never reaches the end of the beat `dark`, so only the 90 s path
 // can bring stage 5.
 
-test("without Luis going silent, no stage 5 effect shows at 13 s and all of them show at 90 s", async ({ page }) => {
+test("without Luis going silent, no stage 5 effect shows at 13 s and all of them show at 90 s", async ({ page, fieldChat }) => {
   test.setTimeout(120_000);
   await startStory(page);
   await clickToStations(page);
   await pressInletClear(page);
+  // Three long replies keep Luis typing past 90 s, so the beat `dark` never ends.
+  await keepLuisTalking(page, fieldChat);
 
   // t = 13 s: stage 4 holds.
   await advance(page, 12.9);

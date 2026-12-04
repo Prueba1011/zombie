@@ -27,7 +27,7 @@ async function parentMessages(page: Page): Promise<number> {
   });
 }
 
-test("a reload in the middle of the story keeps what was shown and restarts the pending timers", async ({ page }) => {
+test("a reload in the middle of the story keeps what was shown and restarts the pending timers", { tag: "@core" }, async ({ page }) => {
   await startStory(page);
   await showReadings(page, "2026-11-22", "S1");
   await showReadings(page, "2026-11-22", "S1");
@@ -117,7 +117,7 @@ test("after the Transfer a reload starts no timer and every action is refused", 
   expect((await readActivity(page)).length).toBe(events);
 });
 
-test("opening the console with ?fresh returns to the initial state", async ({ page }) => {
+test("opening the console with ?fresh returns to the initial state", { tag: "@core" }, async ({ page }) => {
   await startStory(page);
   await validateSeries(page);
   await showReadings(page, "2026-11-22", "S1");

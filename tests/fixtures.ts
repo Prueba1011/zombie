@@ -6,7 +6,9 @@ export const FIELD_CHAT_STUB_REPLY = "Copy that. I am at the pole now.";
 /** Opens the console from a fresh state. `hash` is the part after `#`, for example "/runbook". */
 export async function openFresh(page: Page, hash = "/overview"): Promise<void> {
   const clean = hash.replace(/^#/, "");
-  await page.goto(`/?fresh#${clean}`);
+  // The `load` event also waits for web fonts and images, so wait for the console itself instead.
+  await page.goto(`/?fresh#${clean}`, { waitUntil: "domcontentloaded" });
+  await page.locator("[data-page-root]").waitFor();
 }
 
 /** One request that the stubbed field chat route received. */

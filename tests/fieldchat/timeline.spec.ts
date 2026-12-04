@@ -21,7 +21,7 @@ import { startStory } from "../helpers/engine";
 // come from the brief: hello 1.5 s after the visit, dark 6 s after the last panic line, the typing
 // state 7 s after the last dark line for 6 s, "Check the sensors." 2.5 s after "I did it.".
 
-test("from the first visit to the Takeover the chat and the camera follow their timers with no click", async ({ page }) => {
+test("from the first visit to the Takeover the chat and the camera follow their timers with no click", { tag: "@core" }, async ({ page }) => {
   test.setTimeout(240_000);
   const model = storyModel();
   await startStory(page);

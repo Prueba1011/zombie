@@ -22,7 +22,7 @@ function listing(folder: string): string {
 }
 
 test.describe("camera server", () => {
-  test("starts the way the registration entry does, lists four tools and reads the real project without changing it", async () => {
+  test("starts the way the registration entry does, lists four tools and reads the real project without changing it", { tag: "@core" }, async () => {
     const stub = makeStub();
     const before = [listing(path.join(REAL_ROOT, "assets", "cam-src")), listing(path.join(REAL_ROOT, "public", "cam"))];
     const server = await startServer({
@@ -49,7 +49,7 @@ test.describe("camera server", () => {
     expect(after).toEqual(before);
   });
 
-  test("a missing, broken or inconsistent config gives a plain error that names the file and the value", async () => {
+  test("a missing, broken or inconsistent config gives a plain error that names the file and the value", { tag: "@core" }, async () => {
     const project = await makeProject({ frames: false });
     const server = await startServer({ project });
     try {
@@ -106,7 +106,7 @@ test.describe("camera server", () => {
     }
   });
 
-  test("an unknown job id gives the plain error with the id as given", async () => {
+  test("an unknown job id gives the plain error with the id as given", { tag: "@core" }, async () => {
     const project = await makeProject({ frames: false });
     const server = await startServer({ project });
     try {
@@ -119,7 +119,7 @@ test.describe("camera server", () => {
     }
   });
 
-  test("list_media words the missing tools exactly and reports none when the tools are found", async () => {
+  test("list_media words the missing tools exactly and reports none when the tools are found", { tag: "@core" }, async () => {
     const project = await makeProject();
     const empty = emptyPathFolder();
     const missing = await startServer({ project, env: { ...baseEnv({ path: empty }), CODEX_BIN: "no-such-codex-binary" } });
@@ -151,7 +151,7 @@ test.describe("camera server", () => {
     }
   });
 
-  test("list_media reports modified times, stale clips and missing frames", async () => {
+  test("list_media reports modified times, stale clips and missing frames", { tag: "@core" }, async () => {
     const project = await makeProject();
     const server = await startServer({ project });
     try {
@@ -192,7 +192,7 @@ test.describe("camera server", () => {
     }
   });
 
-  test("the Codex command comes from the process environment only, never from .env.local", async () => {
+  test("the Codex command comes from the process environment only, never from .env.local", { tag: "@core" }, async () => {
     const project = await makeProject();
     const stub = makeStub();
     fs.writeFileSync(path.join(project.root, ".env.local"), `CODEX_BIN=${stub.bin}\n`);

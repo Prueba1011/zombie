@@ -27,11 +27,22 @@ export class ModelStub {
   private server: Server | null = null;
 
   async start(): Promise<void> {
-    this.server = createServer((req, res) => void this.handle(req, res));
-    await new Promise<void>((resolve, reject) => {
-      this.server!.once("error", reject);
-      this.server!.listen(PROVIDER_PORT, "127.0.0.1", resolve);
-    });
+    // The port is shared by the route servers, so test files in other workers take turns: wait while another worker holds it.
+    const deadline = Date.now() + 120_000;
+    for (;;) {
+      const server = createServer((req, res) => void this.handle(req, res));
+      try {
+        await new Promise<void>((resolve, reject) => {
+          server.once("error", reject);
+          server.listen(PROVIDER_PORT, "127.0.0.1", resolve);
+        });
+        this.server = server;
+        return;
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code !== "EADDRINUSE" || Date.now() > deadline) throw error;
+        await new Promise((resolve) => setTimeout(resolve, 250));
+      }
+    }
   }
 
   async stop(): Promise<void> {
