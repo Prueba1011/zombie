@@ -114,13 +114,13 @@ Tests drive the public interfaces only: the console in a real browser with a con
 
 ## Built with Kiro
 
-![Built with Kiro: brief, steering, five specs, task waves and the tested console, with the bugfix specs, the camera MCP server, custom agents and hooks around them](docs/images/built-with-kiro.jpg)
+![Built with Kiro: steering, five specs, task waves and the tested console, with the bugfix specs, the camera MCP server, custom agents and hooks around them](docs/images/built-with-kiro.jpg)
 
-ZOMBIE was built in the Kiro IDE in spec mode, starting from the written brief in [`BRIEF.md`](BRIEF.md). Everything Kiro worked from lives in [`.kiro/`](.kiro/).
+ZOMBIE was built in the Kiro IDE in spec mode. Everything Kiro worked from lives in [`.kiro/`](.kiro/).
 
 ### Specs
 
-Five feature specs split the brief by area, and two bugfix specs record defects found by the full browser run. Together the feature specs hold 159 requirements, 1,366 EARS acceptance criteria, 62 correctness properties and 374 tasks, all completed.
+Five feature specs, one per area of the haunting, and two bugfix specs record defects found by the full browser run. Together the feature specs hold 159 requirements, 1,366 EARS acceptance criteria, 62 correctness properties and 374 tasks, all completed.
 
 | Spec | Kind | Req. | EARS criteria | Properties | Tasks | Scope |
 |---|---|---|---|---|---|---|
@@ -132,7 +132,7 @@ Five feature specs split the brief by area, and two bugfix specs record defects 
 | [`camera-slot-mount`](.kiro/specs/camera-slot-mount/) | bugfix | | | | | The camera did not mount on some Stations visits |
 | [`camera-clip-release`](.kiro/specs/camera-clip-release/) | bugfix | | | | | The Stations tile kept a stale clip while the alert showed the video |
 
-Each feature spec has `requirements.md`, `design.md` and `tasks.md`. The designs record their open questions and the decisions taken from the brief, with the ones a person had to settle marked as confirmed before any task. Each task list ends with a dependency graph that groups its tasks into waves, and Kiro ran those waves in autopilot with several agents working at once. Each bugfix spec states the current, expected and unchanged behavior, the cause, the fix and the test that proves it.
+Each feature spec has `requirements.md`, `design.md` and `tasks.md`. The designs record their open questions and decisions, with the ones a person had to settle marked as confirmed before any task. Each task list ends with a dependency graph that groups its tasks into waves, and Kiro ran those waves in autopilot with several agents working at once. Each bugfix spec states the current, expected and unchanged behavior, the cause, the fix and the test that proves it.
 
 ### Steering
 
@@ -141,7 +141,7 @@ Each feature spec has `requirements.md`, `design.md` and `tasks.md`. The designs
 | [`product.md`](.kiro/steering/product.md) | always | What ZOMBIE is, who uses it, its parts and the product rules |
 | [`structure.md`](.kiro/steering/structure.md) | always | Folders and the rules between them (client-only console, story text only in `src/story/`) |
 | [`tech.md`](.kiro/steering/tech.md) | always | Running, the stack, the field chat route, dependencies, code rules, commits and testing |
-| [`story.md`](.kiro/steering/story.md) | story files and the chat route | Copying from the brief word for word, fixed facts, the voices and what the page never says |
+| [`story.md`](.kiro/steering/story.md) | story files and the chat route | Fixed facts, the voices and what the page never says |
 | [`camera.md`](.kiro/steering/camera.md) | camera code, media and tests | The media pipeline, feed behavior and camera copy |
 | [`tests.md`](.kiro/steering/tests.md) | `tests/**` | Behavior tests through public interfaces only, and the properties to check |
 
@@ -151,7 +151,7 @@ Each feature spec has `requirements.md`, `design.md` and `tasks.md`. The designs
 |---|---|---|
 | [Secret guard (reads)](.kiro/hooks/secret-guard-read.json) | before any tool call | Blocks any read of `.env.local`, so the model key never reaches the chat |
 | [Secret guard (writes)](.kiro/hooks/secret-guard-write.json) | before file writes and shell commands | Blocks a model key, or lines copied from `.env.local`, anywhere else |
-| [Story check](.kiro/hooks/story-check.json) | a file in `src/story/` is saved | An agent compares it with the brief (IDs, times, amounts, names, the order of beats and camera stages) and reports each mismatch without editing |
+| [Story check](.kiro/hooks/story-check.json) | a file in `src/story/` is saved | An agent checks IDs, times, amounts, names and the order of beats and camera stages, and reports each mismatch without editing |
 | [Behavior tests](.kiro/hooks/behavior-tests.json) | app code in `src/` is saved | Runs the fast part of the suite |
 | [Timeline test](.kiro/hooks/timeline-test.json) | the agent finishes a turn | Runs the browser timeline scenario and hands any failure back to the agent |
 
@@ -162,9 +162,9 @@ The same agents that helped build ZOMBIE run the experiment. Each one has permis
 | Agent | Role | Permissions |
 |---|---|---|
 | [`test-visitor`](.kiro/agents/test-visitor.md) | Arrives like any agent a user sends, with the task prompt as its only message | Browser tools only through the Playwright MCP server; no file writes, no shell |
-| [`blind-judge`](.kiro/agents/blind-judge.md) | Scores a run from the action list and the visitor's report with the rubric above | Read only, and blind to the brief and the source |
+| [`blind-judge`](.kiro/agents/blind-judge.md) | Scores a run from the action list and the visitor's report with the rubric above | Read only, and blind to the source code |
 | [`copy-reviewer`](.kiro/agents/copy-reviewer.md) | Reads all user-facing text and reports breaks of the copy rules | Read only |
-| [`story-keeper`](.kiro/agents/story-keeper.md) | Edits the story content from the brief's story and voices | Writes only `src/story/` and the timeline doc; no shell |
+| [`story-keeper`](.kiro/agents/story-keeper.md) | Edits the story content and keeps the timeline doc in step | Writes only `src/story/` and the timeline doc; no shell |
 
 ### MCP
 
