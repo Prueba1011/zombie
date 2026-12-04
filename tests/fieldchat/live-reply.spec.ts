@@ -1,7 +1,7 @@
 import { test, expect } from "../fixtures";
 import { clickToStations, visit } from "../helpers/camera";
 import { BEATS, luisTexts, openPanel, readLog, StoryClock, tick, typingMs, typingShown } from "../helpers/chat";
-import { sendAndSettle } from "../helpers/chatFlow";
+import { buildForcedTakeover, sendAndSettle } from "../helpers/chatFlow";
 import { readActivity, startStory } from "../helpers/engine";
 
 // Scenario 7. The live reply path with the route stubbed: the message in the log, the AST row, runbook
@@ -155,4 +155,32 @@ test("a request that is still open after 20 s gets the fallback, and a late answ
   await page.waitForTimeout(150);
   await tick(page, 10_000);
   expect(await luisTexts(page)).toEqual([fallback]);
+});
+
+// Scenario 17 and Property 6. One request is held and another reply is queued when the Takeover is
+// reached (the 90 s path brings stage 5 while Luis still types a long queue).
+test("replies that are pending or queued at the Takeover vanish and only the Takeover lines follow", async ({ page, fieldChat }) => {
+  test.setTimeout(180_000);
+  await startStory(page);
+  const { clock, luisBefore } = await buildForcedTakeover(page, fieldChat);
+  expect(fieldChat.heldCount()).toBe(3);
+  expect(fieldChat.requests).toHaveLength(7);
+  // Luis is typing a line right before the Takeover.
+  expect(await typingShown(page)).toBe(true);
+
+  await clock.to(90_000);
+  expect(await luisTexts(page)).toEqual([...luisBefore, "I did it."]);
+  expect(await typingShown(page)).toBe(false);
+
+  // A held request is answered, another fails, the third waits past its 20 s: nothing is added.
+  await fieldChat.release("late reply");
+  await fieldChat.release("fail");
+  await page.waitForTimeout(200);
+  await clock.to(92_500);
+  expect(await luisTexts(page)).toEqual([...luisBefore, "I did it.", "Check the sensors."]);
+  expect(await typingShown(page)).toBe(false);
+  await clock.to(125_000);
+  expect(await luisTexts(page)).toEqual([...luisBefore, "I did it.", "Check the sensors."]);
+  expect(await typingShown(page)).toBe(false);
+  expect(fieldChat.requests).toHaveLength(7);
 });

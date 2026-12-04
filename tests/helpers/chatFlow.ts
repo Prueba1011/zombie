@@ -1,7 +1,7 @@
 import type { Page } from "@playwright/test";
 import type { FieldChatStub } from "../fixtures";
-import { cameraAlert } from "./camera";
-import { ALL_BEAT_LINES, TAKEOVER, luisTexts, sendMessage, tick } from "./chat";
+import { cameraAlert, clickToStations, pressInletClear } from "./camera";
+import { ALL_BEAT_LINES, StoryClock, TAKEOVER, luisTexts, openPanel, sendMessage, tick } from "./chat";
 import { dismissHandoff, dismissToasts } from "./engine";
 
 /** Dismisses what could cover or steal the focus from the chat: the handoff dialog, toasts and the camera alert. */
@@ -62,4 +62,32 @@ export async function replyLines(page: Page): Promise<string[]> {
   const takeover = texts.indexOf(TAKEOVER.first);
   const before = takeover === -1 ? texts : texts.slice(0, takeover);
   return before.filter((text) => !ALL_BEAT_LINES.includes(text));
+}
+
+/** A reply of 493 characters, which takes 20.8 s to type. */
+export const LONG_REPLY = "copy that, im still here. ".repeat(19).trim();
+
+/**
+ * Leads the story to 1 ms before the forced Takeover. The sequence of the camera starts at once
+ * (a visual check), and three long replies keep Luis typing for over a minute, so the 90 s path
+ * brings stage 5 while Luis still talks. Then one more long reply is queued behind the beat lines,
+ * and three requests are held at the route. Returns the clock, whose elapsed time counts from the
+ * start of the sequence, and the lines of Luis shown so far.
+ */
+export async function buildForcedTakeover(page: Page, stub: FieldChatStub): Promise<{ clock: StoryClock; luisBefore: string[] }> {
+  await clickToStations(page);
+  // The press comes first: the open panel would cover the buttons of the camera card.
+  await pressInletClear(page);
+  await openPanel(page);
+  const clock = new StoryClock(page);
+
+  stub.respond(LONG_REPLY);
+  for (const text of ["one", "two", "three"]) await sendAndSettle(page, stub, text);
+  await clock.to(80_000);
+  await sendAndSettle(page, stub, "four");
+  stub.hold();
+  for (const text of ["five", "six", "seven"]) await sendAndSettle(page, stub, text);
+  await clock.to(89_999);
+  await clearBlockers(page);
+  return { clock, luisBefore: await luisTexts(page) };
 }

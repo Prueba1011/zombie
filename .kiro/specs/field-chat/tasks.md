@@ -111,27 +111,27 @@ Console-foundation, haunt-engine and site-camera are implemented before this spe
   - [x] 5.8 Commit: Add live replies and fallbacks to the field chat
     - Stage `src/lib/fieldchat/`, `src/ui/chat/` and `tests/` changes for this group.
 
-- [ ] 6. Takeover, terminal lines, silent window and trapped terminal
-  - [ ] 6.1 Implement the Takeover (`takeover.ts`)
+- [x] 6. Takeover, terminal lines, silent window and trapped terminal
+  - [x] 6.1 Implement the Takeover (`takeover.ts`)
     - On the first sight of `takeoverTime`: clear the queue, stop the typing timer, drop pending requests, then add "I did it." outside the queue; `chat-takeover-second-line` adds "Check the sensors." 2.5 s later; header and Peek_Card show Takeover_Mode; reload shows Takeover_Mode without repeating lines.
     - _Requirements: 15.1, 15.2, 15.3, 15.4, 15.5, 15.6, 15.7, 15.9, 15.10, 15.11_
-  - [ ] 6.2 Implement the answers after the Takeover and the silent window
+  - [x] 6.2 Implement the answers after the Takeover and the silent window
     - `registerTakeoverMessage` with the persisted counter and due list; one `chat-takeover-answer` timer for the earliest entry; "He can't answer you." once for the first text, "…" for the others, outside the queue and without a typing state; no request after the Takeover or in the Silent_Window; the AST row is written by the dispatcher.
     - _Requirements: 20.1, 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8_
-  - [ ] 6.3 Implement the terminal sink (`terminalSink.ts`)
+  - [x] 6.3 Implement the terminal sink (`terminalSink.ts`)
     - Register with `registerTerminalLineSink`; enqueue after the Takeover, discard before it, accept after the Transfer started; Terminal_Lines type through the queue and show "Luis Ortega"; the reload line arrives after load.
     - Verify haunt-engine hands the two endgame lines to the sink at once inside the Endgame batch; if its 8 s floor holds them back, make the smallest change in `s0001Voice.ts` so the Endgame lines bypass the floor.
     - _Requirements: 16.1, 16.2, 16.3, 16.4, 16.5, 16.6, 16.7, 16.8_
-  - [ ] 6.4 Implement Trapped_Mode (`trapped.ts`)
+  - [x] 6.4 Implement Trapped_Mode (`trapped.ts`)
     - `enterTrapped` once: drop Beat, Live and Fallback lines, drop pending replies and answers, append the waiting and endgame Terminal_Lines at once in order, cancel every chat timer; `trappedReply` appends "Assistant (S-0013)" messages and does nothing else (no dispatch, request, Event, step, Notification or timer); header, placeholder and button change; a load after the Transfer starts no timer.
     - _Requirements: 8.5, 17.1, 17.2, 17.3, 17.4, 17.5, 17.6, 17.7, 17.8, 17.9, 17.10, 17.11, 17.12, 6.10_
-  - [ ] 6.5 Write the Takeover scenarios (Properties 6, 7 and 8)
+  - [x] 6.5 Write the Takeover scenarios (Properties 6, 7 and 8)
     - `tests/fieldchat/silent-and-takeover-answers.spec.ts`: no answer and no request in the Silent_Window, a reply released there is dropped, the first text after the Takeover answered after 2.5 s, later texts "…", two texts less than 2.5 s apart.
     - `tests/fieldchat/live-reply.spec.ts` (addition): one reply held and another queued at the Takeover, then released, failed and past 20 s; no line other than the Takeover_Lines, no typing state.
     - `tests/fieldchat/trapped-mode.spec.ts`: header, placeholder, button, sender, no request, Event or Notification after each typed reply, waiting and endgame lines in order; fast-check over typed texts.
     - `tests/fieldchat/takeover-transfer-race.spec.ts`: Transfer before 2.5 s after "I did it."; "Check the sensors." never appears.
     - _Requirements: 15.11, 17.3, 17.4, 17.5, 17.6, 17.7, 17.12, 18.6, 18.7, 20.1, 20.2, 20.3, 20.4, 20.5, 20.6, 28.8, 28.9, 28.17, 28.18_
-  - [ ] 6.6 Commit: Add the field chat takeover and trapped terminal
+  - [x] 6.6 Commit: Add the field chat takeover and trapped terminal
     - Stage `src/lib/fieldchat/`, `src/ui/chat/` and `tests/fieldchat/` changes for this group, plus the haunt-engine file only if 6.3 changed it.
 
 - [ ] 7. Field chat route and its HTTP tests
