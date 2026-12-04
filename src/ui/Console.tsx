@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { initHauntEngine } from "@/lib/engine";
 import { registerFoundationActions } from "@/lib/state/actions";
 import { PageStateContext, useStoreState } from "@/lib/state/hooks";
 import { wirePersistence } from "@/lib/state/persistence";
@@ -18,8 +19,9 @@ import { Toasts } from "./Toasts";
 import { TopBar } from "./TopBar";
 import styles from "./shell.module.css";
 
-// The foundation's own actions are registered once, before the first render.
+// The foundation's own actions are registered once, before the first render, then the engine.
 registerFoundationActions();
+initHauntEngine();
 
 export default function Console() {
   const state = useStoreState();
