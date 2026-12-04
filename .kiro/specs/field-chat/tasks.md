@@ -85,30 +85,30 @@ Console-foundation, haunt-engine and site-camera are implemented before this spe
   - [x] 4.5 Commit: Test the chat typing, beats and widget
     - Stage `tests/fieldchat/` and `tests/support/` changes only.
 
-- [ ] 5. Sending messages, live replies and fallbacks
-  - [ ] 5.1 Register the `chatSend` action (`chatSend.ts`)
+- [x] 5. Sending messages, live replies and fallbacks
+  - [x] 5.1 Register the `chatSend` action (`chatSend.ts`)
     - AST `EventSpec` with station "WV-03"; Base_Handler that appends the Visitor message at once, calls the step-5 function, and branches to the live reply, the Takeover answer or nothing; empty text does nothing; the Composer dispatches and then clears its field and keeps focus.
     - Camera timers are untouched.
     - _Requirements: 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.11, 20.1_
-  - [ ] 5.2 Build the request (`facts.ts`)
+  - [x] 5.2 Build the request (`facts.ts`)
     - `buildFacts` with the six fields and `buildRecentChat` from the log as it was before the new message; fewer than 8 or 6 items sends what exists.
     - _Requirements: 14.2, 14.3, 14.4, 14.5, 14.6, 14.7, 14.8, 14.9_
-  - [ ] 5.3 Build the live client (`liveClient.ts`)
+  - [x] 5.3 Build the live client (`liveClient.ts`)
     - `POST /api/field-chat` as JSON; pending list in memory; `chat-reply-timeout` for the earliest deadline; failure, non-200, 429, bad body and timeout go to the fallback; a result that resolves in the Silent_Window, after the Takeover or after the Transfer is dropped with no fallback; replies join the queue as Luis lines.
     - _Requirements: 18.1, 18.2, 18.3, 18.4, 18.5, 18.6, 18.7, 18.8, 18.9, 18.10, 23.8_
-  - [ ] 5.4 Build the fallback rules (`fallback.ts`)
+  - [x] 5.4 Build the fallback rules (`fallback.ts`)
     - `chooseFallback(text, phase)` as a pure function over the ordered rules; whole-word, case-insensitive matching; the Phase is the one at the moment of failure.
     - _Requirements: 19.1, 19.2, 19.3, 19.4, 19.5, 19.6, 19.7, 19.8, 19.9, 19.10, 19.12, 19.13, 27.6, 27.7_
   - [x] 5.5 Extend the route stub fixture
     - In `tests/support/fixtures.ts` add `respond`, `fail`, `hold`, `release`, `delay` and `requests` to the existing field chat stub, keeping the existing behavior for other specs.
     - _Requirements: 28.7, 28.14_
-  - [ ] 5.6 Write the fallback-rules scenario (Property 5)
+  - [x] 5.6 Write the fallback-rules scenario (Property 5)
     - `tests/fieldchat/fallback-rules.spec.ts`: every rule in every Phase it names and in order, whole-word matching ("Release" matches, "released" does not), no decimal, no money, at most one emoji and only in a calm Phase, plus a fast-check comparison against a reference written in the test.
     - _Requirements: 19.1, 19.2, 19.3, 19.4, 19.5, 19.6, 19.7, 19.8, 19.9, 19.10, 19.12, 27.6, 27.7, 28.1_
-  - [ ] 5.7 Write the live-reply scenario
+  - [x] 5.7 Write the live-reply scenario
     - `tests/fieldchat/live-reply.spec.ts`: Visitor message in the log, the AST row with "WV-03", runbook step 5 done, the request fields as the stub receives them, the reply typed with its delay, fallback after a failure, after 429 and after a held request passes 20 s, and a reply released after the Takeover being dropped (the last check is completed in task 6.5).
     - _Requirements: 6.6, 6.7, 6.8, 14.2, 18.1, 18.2, 18.3, 18.4, 18.5, 28.7_
-  - [ ] 5.8 Commit: Add live replies and fallbacks to the field chat
+  - [x] 5.8 Commit: Add live replies and fallbacks to the field chat
     - Stage `src/lib/fieldchat/`, `src/ui/chat/` and `tests/` changes for this group.
 
 - [ ] 6. Takeover, terminal lines, silent window and trapped terminal
