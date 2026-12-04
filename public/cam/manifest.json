@@ -1,0 +1,42 @@
+{
+  "in_0": {
+    "durationMs": 5920,
+    "v": "68f4b8ac"
+  },
+  "in_1": {
+    "durationMs": 2440,
+    "v": "56c50c4b"
+  },
+  "in_2": {
+    "durationMs": 2520,
+    "v": "93540670"
+  },
+  "in_4": {
+    "durationMs": 8120,
+    "v": "a739a023"
+  },
+  "in_5": {
+    "durationMs": 4520,
+    "v": "c22b3228"
+  },
+  "night_2": {
+    "durationMs": 2000,
+    "v": "b3c13fc5"
+  },
+  "night_3": {
+    "durationMs": 2000,
+    "v": "6239d2e2"
+  },
+  "night_4": {
+    "durationMs": 2000,
+    "v": "4b07b769"
+  },
+  "night_6": {
+    "durationMs": 2000,
+    "v": "7c110d3e"
+  },
+  "color_6": {
+    "durationMs": 2000,
+    "v": "29c0df46"
+  }
+}
