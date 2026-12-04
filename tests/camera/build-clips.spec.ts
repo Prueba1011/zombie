@@ -172,12 +172,14 @@ test.describe("the finish on flat-color frames", () => {
 });
 
 test.describe("the building blocks", () => {
-  test("lost frames are dim and differ from hold frames; the glitch has no REC and a dark middle frame", { tag: "@core" }, async () => {
+  test("lost frames are gray static and differ from hold frames; the glitch has no REC and a dark middle frame", { tag: "@core" }, async () => {
     test.setTimeout(120_000);
     const frames = await decodeFrames(mp4("in_0"), 60);
     // lost 0..600 ms: output frames 0..14
     for (const k of [1, 6, 11]) {
-      expect(region(frames[k], wholeFrame).luma, `lost ${k}`).toBeLessThan(20);
+      const luma = region(frames[k], wholeFrame).luma;
+      expect(luma, `lost ${k}`).toBeGreaterThan(35);
+      expect(luma, `lost ${k}`).toBeLessThan(90);
       expect(region(frames[k], { x: 250, y: 165, w: 140, h: 30 }).lit, `NO SIGNAL ${k}`).toBeGreaterThan(30);
     }
     const hold = region(frames[at(1500)], wholeFrame).luma;

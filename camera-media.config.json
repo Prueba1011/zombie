@@ -26,7 +26,7 @@
     "counterDigits": 4
   },
   "zoomTarget": { "x": 633, "y": 372 },
-  "redPush": { "minRed": 60, "ratio": 1.7, "redGain": 1.4, "otherGain": 0.55 },
+  "redPush": { "minRed": 90, "ratio": 2.2, "redGain": 1.4, "otherGain": 0.55 },
   "batches": {
     "1": { "inputFrames": [] },
     "2": { "inputFrames": ["ref_day", "night_1", "night_2", "night_3", "night_4"] },

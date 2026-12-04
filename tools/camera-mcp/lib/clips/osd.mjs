@@ -163,7 +163,7 @@ export class Osd {
       blend(frame, rec, dotLeft + DOT_RADIUS * 2 + 6, OUT_HEIGHT - MARGIN - rec.ink.h);
     }
     if (spec.noSignal) {
-      const big = await this.#layer("NO SIGNAL", true, 28);
+      const big = await this.#layer("NO SIGNAL", true, 15);
       blend(frame, big, Math.round((OUT_WIDTH - big.ink.w) / 2), Math.round((OUT_HEIGHT - big.ink.h) / 2));
     }
   }

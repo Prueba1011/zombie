@@ -13,7 +13,7 @@ const CHANNEL_SPLIT = 6;
 const GLITCH_MIDDLE_SCALE = 0.25;
 const FLASH_SCALES = [2.6, 3.4];
 const FLASH_LAST_SCALE = 0.2;
-const LOST_NOISE_MAX = 8;
+const LOST_NOISE_MAX = 115;
 
 /**
  * Expand a clip's steps into descriptors numbered from 1 (the Frame_Counter).
@@ -58,7 +58,7 @@ export function expandClip(config, steps) {
 
   list.forEach((descriptor, i) => {
     descriptor.index = i + 1;
-    descriptor.rec = descriptor.index % 2 === 1 && descriptor.kind !== "glitch";
+    descriptor.rec = descriptor.index % 2 === 1 && descriptor.kind !== "glitch" && descriptor.kind !== "lost";
   });
   // a lost frame keeps the mode label of the first frame that follows it, else the one before it
   list.forEach((descriptor, i) => {
