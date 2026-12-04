@@ -46,7 +46,7 @@ Machine notes for every task: run npm as `npm.cmd`; shell output is often lost, 
     - Rebind `console.log` to standard error at startup and read the config again on every call; register `generate_frames` and `build_clips` in the listing only when tasks 3.4 and 4.6 wire their handlers
     - _Requirements: 3.6, 4.1, 4.7, 5.1, 5.2, 5.3, 5.5, 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 7.7, 2.9_
   - [x] 2.4 Write the test harness (`tests/camera/helpers/`)
-    - `makeProject`: a temp project root with a space in its path, a copy of the config, `camera-frames.md` and the fonts, eleven synthetic 1280ÃƒÆ’Ã¢â‚¬â€720 frames made with sharp (flat colors; `color_6` with a red patch at (690, 360) and a white 16 px marker at (633, 372)), and a way to edit the copied config
+    - `makeProject`: a temp project root with a space in its path, a copy of the config, `camera-frames.md` and the fonts, eleven synthetic 1280ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â720 frames made with sharp (flat colors; `color_6` with a red patch at (690, 360) and a white 16 px marker at (633, 372)), and a way to edit the copied config
     - `stubCodex`: a stub executable with a `.cmd` wrapper on Windows that records stdin, working directory and the scratch listing, and acts on `STUB_CODEX_MODE` (`ok`, `fail`, `skip:<name>`, `hang`) and an optional result-size table
     - `startServer`: SDK `Client` over `StdioClientTransport` using `process.execPath`, an explicit `env` (so `PATH` can be emptied or narrowed), `call(tool, args)` and `waitForJob(id)`; plus `probe` (ffprobe JSON), `decodeFrames` (ffmpeg to raw RGB) and region-mean helpers
     - Make sure the Playwright config picks up `tests/camera/*.spec.ts` (re-read `playwright.config.ts`; edit only if these files would be skipped) and that these files request no browser fixture
@@ -77,14 +77,14 @@ Machine notes for every task: run npm as `npm.cmd`; shell output is often lost, 
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10_
   - [x] 3.4 Write the frame post-processing and wire the tool (`lib/frames.mjs`, `lib/tools.mjs`)
     - Accept `<name>.png` from the scratch folder only when it exists, sharp can read it and it is newer than the job start; ignore every other file
-    - Center-crop to the largest 16:9 region, resize to 1280ÃƒÆ’Ã¢â‚¬â€720 (Lanczos3), or keep the pixels when already 1280ÃƒÆ’Ã¢â‚¬â€720; write to the system temp folder and publish into the Frame_Folder (created if absent)
+    - Center-crop to the largest 16:9 region, resize to 1280ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â720 (Lanczos3), or keep the pixels when already 1280ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â720; write to the system temp folder and publish into the Frame_Folder (created if absent)
     - Unaccepted frames keep their file; any missing result makes the job `failed` with a reason naming each such frame while accepted frames are still written; otherwise `succeeded` with the written files; frames not named stay untouched
     - Register `generate_frames` in the tool listing with its JSON Schema and return `{ jobId, kind, state: "running" }` before the job ends
     - _Requirements: 4.2, 4.9, 11.1, 11.2, 11.3, 11.4, 11.5, 11.6, 11.7, 11.8, 11.9, 13.1, 13.2_
   - [x] 3.5 Test generate_frames success paths with the stub
     - The call returns a Job_Id and `running` while the stub still sleeps; `media_status` ends `succeeded` and lists the written files
     - The stub receives exactly the fenced block of each batch, runs with the Scratch_Folder as working directory, finds the Input_Frames for batches 2 and 3 and none for batch 1
-    - Result images of other sizes and aspect ratios (a table of sizes, sampled with fast-check) become 1280ÃƒÆ’Ã¢â‚¬â€720 PNGs with a center marker still at the center; a 1280ÃƒÆ’Ã¢â‚¬â€720 result keeps its pixels
+    - Result images of other sizes and aspect ratios (a table of sizes, sampled with fast-check) become 1280ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â720 PNGs with a center marker still at the center; a 1280ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â720 result keeps its pixels
     - A `names` call regenerates only the named frames, leaves the modified times of the others unchanged, and the stub sees the closing paragraph
     - _Requirements: 4.2, 4.3, 4.8, 5.1, 5.2, 9.3, 10.1, 10.2, 10.3, 10.4, 10.6, 11.3, 11.4, 11.7, 11.9, 13.2, 29.4, 29.7_
   - [x] 3.6 Test generate_frames failures and errors with the stub
@@ -97,42 +97,42 @@ Machine notes for every task: run npm as `npm.cmd`; shell output is often lost, 
     - _Requirements: 1.1_
 
 - [ ] 4. Clip builder: finish, building blocks, encoding, manifest and GIF
-  - [ ] 4.1 Write the seeded random numbers and the source views (`lib/clips/prng.mjs`, `lib/clips/source.mjs`)
+  - [x] 4.1 Write the seeded random numbers and the source views (`lib/clips/prng.mjs`, `lib/clips/source.mjs`)
     - `fnv1a32("<clip>#<index>")` seeding `mulberry32`
-    - Load a frame as raw 1280ÃƒÆ’Ã¢â‚¬â€720 RGB, treat a file of another size as missing with the plain error naming the file and size, apply the red push (red above 60 and 1.7 times green and blue: red ÃƒÆ’Ã¢â‚¬â€1.4 capped at 255, green and blue ÃƒÆ’Ã¢â‚¬â€0.55) to flagged frames, cache the 640ÃƒÆ’Ã¢â‚¬â€360 view (Lanczos3) and the zoom view (crop `1280/f ÃƒÆ’Ã¢â‚¬â€ 720/f` centered on (633, 372), clamped, scaled to 640ÃƒÆ’Ã¢â‚¬â€360)
+    - Load a frame as raw 1280ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â720 RGB, treat a file of another size as missing with the plain error naming the file and size, apply the red push (red above 60 and 1.7 times green and blue: red ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â1.4 capped at 255, green and blue ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â0.55) to flagged frames, cache the 640ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â360 view (Lanczos3) and the zoom view (crop `1280/f ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â 720/f` centered on (633, 372), clamped, scaled to 640ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â360)
     - _Requirements: 13.3, 15.1, 15.7, 17.1, 17.2, 17.3, 17.4, 17.5, 19.7, 19.8_
-  - [ ] 4.2 Write the OSD text layers and check the fonts (`lib/clips/osd.mjs`)
+  - [x] 4.2 Write the OSD text layers and check the fonts (`lib/clips/osd.mjs`)
     - Render text with sharp's `text` input and the two bundled font files only; keep the alpha, trim to the ink box and recolor in code: `#eeeeee` with a 1 px black shadow offset (1, 1), about 15 px, 10 px from the edges
     - Layers: title (two spaces kept) top left, the frozen stamp top right, bold mode label bottom left, red dot and `REC` beside it, `FRAME 0001` counter bottom right, plus the `NO SIGNAL` (bold, 28 px, centered) and `DAY` (bold) variants; cache layers by text and weight
     - Font check before relying on it: render "IR" in both weights and confirm the bold ink differs from the regular ink, and render the title with one and two spaces and confirm the widths differ by about one character advance; if bold collapses to regular, render each weight in a short child Node process (built-ins only)
     - A missing font file fails with the plain error naming it
     - _Requirements: 16.1, 16.2, 16.3, 16.4, 16.5, 16.6, 16.8, 16.9, 24.3, 24.4, 24.5_
-  - [ ] 4.3 Write the finish (`lib/clips/finish.mjs`)
-    - In the fixed order: 6% fresh gray noise blend, brightness factor within Ãƒâ€šÃ‚Â±5%, every third row from the first darkened by 10%, OSD layers composited last; all random values from the Finished_Frame's own PRNG; the GIF variant uses 3% grain
+  - [x] 4.3 Write the finish (`lib/clips/finish.mjs`)
+    - In the fixed order: 6% fresh gray noise blend, brightness factor within ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â±5%, every third row from the first darkened by 10%, OSD layers composited last; all random values from the Finished_Frame's own PRNG; the GIF variant uses 3% grain
     - _Requirements: 15.2, 15.3, 15.4, 15.5, 15.6, 15.7, 15.8_
-  - [ ] 4.4 Write the building blocks and the sequence expansion (`lib/clips/blocks.mjs`)
-    - `hold` (display step per step, remainder on the last frame, optional zoom), `lost` (120 ms frames of noise 0 to 8 on black with `NO SIGNAL`, mode label of the next frame, else the previous), `glitch` (70 ms frames, first half from `from`, four bands 6 to 28 px shifted up to 40 px, 6 px red and blue split, middle frame ÃƒÆ’Ã¢â‚¬â€0.25, no REC), `flash` (ÃƒÆ’Ã¢â‚¬â€2.6 and ÃƒÆ’Ã¢â‚¬â€3.4 of `from`, then `to` ÃƒÆ’Ã¢â‚¬â€0.2, 90 ms each, clamped), `zoom` (one 120 ms frame)
+  - [x] 4.4 Write the building blocks and the sequence expansion (`lib/clips/blocks.mjs`)
+    - `hold` (display step per step, remainder on the last frame, optional zoom), `lost` (120 ms frames of noise 0 to 8 on black with `NO SIGNAL`, mode label of the next frame, else the previous), `glitch` (70 ms frames, first half from `from`, four bands 6 to 28 px shifted up to 40 px, 6 px red and blue split, middle frame ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â0.25, no REC), `flash` (ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â2.6 and ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â3.4 of `from`, then `to` ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â0.2, 90 ms each, clamped), `zoom` (one 120 ms frame)
     - Expand a clip's steps into numbered Finished_Frame descriptors with the Frame_Counter starting at 1; REC is on when the counter is odd and the block is not a glitch; each descriptor takes the mode label of its own source frame
     - _Requirements: 16.5, 16.6, 18.1, 18.2, 18.3, 18.4, 18.5, 18.6, 19.1, 19.2, 19.3, 19.4, 19.5, 19.6, 19.9, 19.10, 20.1, 20.2, 20.3, 20.4, 20.5, 20.6, 20.7_
-  - [ ] 4.5 Write the encoder (`lib/clips/encode.mjs`)
-    - Temp folder `camera-clips-*` under `os.tmpdir()` created at job start and removed in a `finally`; render each Finished_Frame once as a PNG and copy it for every Output_Frame it covers (count `round(total/40)`, frame `k` shows the Finished_Frame whose interval contains `40Ãƒâ€šÃ‚Â·k` ms)
+  - [x] 4.5 Write the encoder (`lib/clips/encode.mjs`)
+    - Temp folder `camera-clips-*` under `os.tmpdir()` created at job start and removed in a `finally`; render each Finished_Frame once as a PNG and copy it for every Output_Frame it covers (count `round(total/40)`, frame `k` shows the Finished_Frame whose interval contains `40ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â·k` ms)
     - `ffmpeg` via `spawn` with an argument array (no shell): `-framerate 25`, numbered PNG input, `-an`, `libx264 -preset medium -crf 22 -pix_fmt yuv420p -r 25 -threads 1`, bitexact flags, `-map_metadata -1`, `-movflags +faststart`, then `encoding.extraArgs`; stream its output into the job log; measure the duration with ffprobe in whole milliseconds
     - A non-zero ffmpeg exit fails the job with a reason that names the clip and leaves the earlier file unchanged
     - _Requirements: 1.2, 1.6, 14.8, 20.9, 20.10, 23.1, 23.2, 23.3, 23.4, 23.5, 23.6_
-  - [ ] 4.6 Write the manifest, validate `build_clips` calls and wire the job (`lib/clips/manifest.mjs`, `lib/ops.mjs`, `lib/tools.mjs`)
+  - [x] 4.6 Write the manifest, validate `build_clips` calls and wire the job (`lib/clips/manifest.mjs`, `lib/ops.mjs`, `lib/tools.mjs`)
     - `clips` optional list (`ref_day` names the GIF); plain errors for an unknown clip (listing valid names), missing or wrong-size frames (naming the frames and the clips that need them), a missing font file, and missing ffmpeg or ffprobe; no job on any error
     - Build clips in config order and the GIF last; after each clip publish the MP4, compute `v` (first 8 hex of the SHA-256 of the published bytes), merge the entry into the manifest and publish it before the next clip; a full build rewrites exactly ten entries, a partial build keeps the others, a missing manifest is created
     - Register `build_clips` in the tool listing; the job body reads sequences only from the config
     - _Requirements: 1.5, 4.2, 4.5, 4.6, 7.9, 14.1, 14.2, 14.3, 14.4, 14.5, 14.6, 14.9, 20.8, 22.2, 22.3, 25.1, 25.2, 25.3, 25.4, 25.5, 25.6, 25.7, 25.8, 25.9, 25.10, 25.11, 26.1, 26.3_
-  - [ ] 4.7 Write the reference GIF (`lib/clips/gif.mjs`) and wire it into the build
-    - Six frames of `ref_day` at 640ÃƒÆ’Ã¢â‚¬â€360 with grain 3%, brightness variation, scanlines and OSD: title top left, stamp top right (`2026-11-27 14:02:11` for frames 1 to 4, `...:12` for 5 and 6), `FRAME 0001` to `0006` bottom right, bold `DAY` bottom left, no REC
+  - [x] 4.7 Write the reference GIF (`lib/clips/gif.mjs`) and wire it into the build
+    - Six frames of `ref_day` at 640ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â360 with grain 3%, brightness variation, scanlines and OSD: title top left, stamp top right (`2026-11-27 14:02:11` for frames 1 to 4, `...:12` for 5 and 6), `FRAME 0001` to `0006` bottom right, bold `DAY` bottom left, no REC
     - Stack the frames as one raw image and write the GIF with sharp (`delay` 160 ms each, `loop` 0) through the temp folder and `publish`; add no manifest entry
     - _Requirements: 14.7, 21.1, 21.2, 21.3, 21.4, 21.5, 21.6, 21.7, 26.2_
-  - [ ] 4.8 Commit: Add the clip builder and the build_clips tool
+  - [x] 4.8 Commit: Add the clip builder and the build_clips tool
     - Stage `tools/camera-mcp/lib/`
     - _Requirements: 1.2_
   - [ ] 4.9 Test build_clips outputs and the manifest
-    - One shared build of all clips on synthetic frames, then: ten MP4 files, the GIF and the manifest exist; per MP4 the codec `h264`, `yuv420p`, 640ÃƒÆ’Ã¢â‚¬â€360, `25/1`, no audio stream; `moov` before `mdat`; durations within 100 ms of 5920, 2420, 2520, 8100, 4510 and 2000 (five loop clips)
+    - One shared build of all clips on synthetic frames, then: ten MP4 files, the GIF and the manifest exist; per MP4 the codec `h264`, `yuv420p`, 640ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â360, `25/1`, no audio stream; `moov` before `mdat`; durations within 100 ms of 5920, 2420, 2520, 8100, 4510 and 2000 (five loop clips)
     - Manifest has exactly the ten names, each `durationMs` equals the ffprobe duration in whole milliseconds, each `v` equals the first 8 hex of the SHA-256 of the file
     - A second build of unchanged frames keeps every `v`; changing `night_2` changes `v` for `in_0`, `in_1`, `night_2` only; a build with `["night_3"]` rewrites only `night_3.mp4` and its entry
     - _Requirements: 14.2, 14.6, 20.9, 22.3, 23.1, 23.2, 25.1, 25.3, 25.4, 25.5, 25.6, 25.8, 25.9, 26.1, 26.3, 29.9_
@@ -141,7 +141,7 @@ Machine notes for every task: run npm as `npm.cmd`; shell output is often lost, 
     - The darkest Output_Frame of the `in_0` glitch lies inside the window of its middle Finished_Frame at about 25% of the frames around it; in `in_5` the two flash frames are brighter than the source and the next is darker; the marker at (633, 372) covers a larger area at each zoom step; the red patch of `color_6` keeps green and blue below 40% of red in the written clip; lost frames of `in_0` have a mean below 20 and differ from hold frames
     - _Requirements: 15.3, 15.4, 15.5, 15.6, 16.2, 16.3, 16.4, 16.5, 16.6, 17.5, 18.5, 19.4, 19.5, 19.6, 19.7, 29.10_
   - [ ] 4.11 Test the reference GIF
-    - Read `ref_day.gif` with sharp: 6 pages, 160 ms for each page, endless loop, 640ÃƒÆ’Ã¢â‚¬â€360; the manifest has no `ref_day` entry
+    - Read `ref_day.gif` with sharp: 6 pages, 160 ms for each page, endless loop, 640ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â360; the manifest has no `ref_day` entry
     - _Requirements: 21.1, 21.6, 21.7, 29.11_
   - [ ] 4.12 Test build_clips failures and temporary files
     - Unknown clip; missing frames named together with the clips that need them; a missing font file named; ffmpeg or ffprobe not found with an emptied `PATH`; an ffmpeg failure forced with `encoding.extraArgs` `["-vf", "no_such_filter"]` that leaves the earlier clip file byte-identical
@@ -167,11 +167,11 @@ Machine notes for every task: run npm as `npm.cmd`; shell output is often lost, 
 - [ ] 6. Real media, spot-check and hand-off
   - [ ] 6.1 Check the eleven real frames against the Acceptance_List
     - Open every frame in `assets/cam-src/` and check it against the list in `assets/prompts/camera-frames.md` (same pole, box, fence and doors; head and shoulders hide the box in `night_3`; face and two glints in `night_4`; machete in `walk_1` and `night_5`; figure smaller in `walk_1`, `night_5`, `walk_3`; readable red "S7" with drips and no person in `color_6`; no text on any frame); note that the sensor box sits at about (650, 327), inside the zoom crop at factor 3.0
-    - Confirm each file is a PNG of 1280ÃƒÆ’Ã¢â‚¬â€720, and that no frame fails; if one does, report it instead of regenerating (the frames were accepted earlier)
+    - Confirm each file is a PNG of 1280ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â720, and that no frame fails; if one does, report it instead of regenerating (the frames were accepted earlier)
     - _Requirements: 12.2, 12.3, 12.5, 13.1, 13.2, 13.4_
   - [ ] 6.2 Build all clips, the GIF and the manifest from the real frames
     - Run `npm.cmd run clips > .tmp/clips-build.txt 2>&1` from the project root, wait, read the file; the script exits 0
-    - Check with ffprobe that the ten files in `public/cam/` are H.264, `yuv420p`, 640ÃƒÆ’Ã¢â‚¬â€360, 25 fps, without audio, with durations matching Requirement 20.9; check `public/cam/manifest.json` has exactly ten entries and `public/cam/ref_day.gif` exists; run `list_media` through the same code path (a short script call or the server) and check nothing is stale
+    - Check with ffprobe that the ten files in `public/cam/` are H.264, `yuv420p`, 640ÃƒÆ’Ã†â€™ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â360, 25 fps, without audio, with durations matching Requirement 20.9; check `public/cam/manifest.json` has exactly ten entries and `public/cam/ref_day.gif` exists; run `list_media` through the same code path (a short script call or the server) and check nothing is stale
     - _Requirements: 12.4, 14.2, 20.9, 25.5, 26.1, 26.2, 26.3, 27.3, 27.5, 28.4_
   - [ ] 6.3 Spot-check the clips by looking at them
     - With ffmpeg extract a few frames of each kind into `.tmp/spot/` (for example one frame of `in_0` during `lost`, one during a glitch, one hold frame, one flash frame and one zoom frame of `in_5`, one frame of `night_4` and of `color_6`, and the GIF frames) and open each image

@@ -1,13 +1,20 @@
 // Operations behind the tools and the scripts: validate, create a job and run it in the background.
 // The tools return the job at once; the scripts await `done` and stream the log.
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
-import { PlainError, loadConfig, frameNames } from "./config.mjs";
-import { missingFor } from "./probe.mjs";
+import { PlainError, loadConfig, frameNames, clipNames, relativeToRoot } from "./config.mjs";
+import { missingFor, killTree } from "./probe.mjs";
 import { readBatchPrompt, closingParagraph } from "./prompts.mjs";
 import { runCodex } from "./codex.mjs";
 import { collectFrames } from "./frames.mjs";
-import { registerHandler } from "./tools.mjs";
+import { registerHandler, framesFor } from "./tools.mjs";
+import { publish } from "./publish.mjs";
+import { Sources } from "./clips/source.mjs";
+import { Osd } from "./clips/osd.mjs";
+import { buildClip } from "./clips/encode.mjs";
+import { buildGif } from "./clips/gif.mjs";
+import { contentHash, readManifest, writeManifest } from "./clips/manifest.mjs";
 
 const list = (names) => names.join(", ");
 
@@ -17,8 +24,9 @@ function launch(job, body) {
     try {
       await body();
     } catch (error) {
-      job.log(`Unexpected error: ${error?.message ?? error}`);
-      job.fail(`Unexpected error: ${error?.message ?? error}`);
+      const reason = error instanceof PlainError ? error.message : `Unexpected error: ${error?.message ?? error}`;
+      job.log(reason);
+      job.fail(reason);
     }
   })();
   return { job, done };
@@ -99,4 +107,121 @@ export async function startGenerateFrames(ctx, args = {}) {
 const started = (job) => ({ jobId: job.id, kind: job.kind, state: job.state });
 
 registerHandler("generate_frames", async (ctx, args) => started((await startGenerateFrames(ctx, args)).job));
+
+// ---------------------------------------------------------------------------------------------
+// build_clips
+
+/** Validate a build_clips call and start the job. Returns { job, done }. */
+export async function startBuildClips(ctx, args = {}) {
+  const config = loadConfig(ctx.configPath);
+  const gifName = config.referenceGif.name;
+  const valid = [...clipNames(config), gifName];
+
+  let requested = [];
+  if (args.clips !== undefined && args.clips !== null) {
+    if (!Array.isArray(args.clips) || args.clips.some((name) => typeof name !== "string")) {
+      throw new PlainError(`The argument "clips" must be a list of clip names. Valid clips: ${list(valid)}.`);
+    }
+    requested = args.clips;
+  }
+  for (const name of requested) {
+    if (!valid.includes(name)) throw new PlainError(`Unknown clip "${name}". Valid clips: ${list(valid)}.`);
+  }
+  const full = requested.length === 0;
+  const wanted = full ? valid : valid.filter((name) => requested.includes(name));
+  const clips = wanted.filter((name) => name !== gifName);
+  const withGif = wanted.includes(gifName);
+
+  const running = ctx.registry.runningError();
+  if (running) throw new PlainError(running);
+
+  // frames at 1280x720
+  const needs = new Map();
+  for (const name of wanted) {
+    for (const frame of framesFor(config, name)) needs.set(frame, [...(needs.get(frame) ?? []), name]);
+  }
+  const problems = await Sources.problems(config, [...needs.keys()]);
+  if (problems.length > 0) {
+    const items = problems.map((problem) => `${problem.name} (needed by ${list(needs.get(problem.name))})`);
+    const sizes = problems.filter((problem) => problem.wrongSize).map((problem) => problem.text);
+    throw new PlainError([`Missing frames: ${items.join(", ")}. Generate them with generate_frames first.`, ...sizes].join(" "));
+  }
+  for (const file of [config.abs.fontRegular, config.abs.fontBold]) {
+    if (!fs.existsSync(file)) throw new PlainError(`Font file missing: ${file}.`);
+  }
+  const missingTools = await missingFor(["ffmpeg", "ffprobe"], ctx.env);
+  if (missingTools.length > 0) throw new PlainError(missingTools.join(" "));
+
+  const job = ctx.registry.create("build_clips");
+  return launch(job, async () => {
+    const tempRoot = fs.mkdtempSync(path.join(os.tmpdir(), "camera-clips-"));
+    let child;
+    const cleanup = () => {
+      killTree(child);
+      fs.rmSync(tempRoot, { recursive: true, force: true });
+    };
+    ctx.cleanups.add(cleanup);
+    try {
+      job.log(`Building ${list(wanted)} in ${tempRoot}.`);
+      const osd = new Osd(config);
+      await osd.check();
+      const sources = new Sources(config);
+      await sources.loadAll([...needs.keys()]);
+
+      const written = [];
+      const manifest = readManifest(config.abs.manifest, job);
+      const order = (entries) => {
+        const known = clipNames(config).filter((name) => entries[name]);
+        const extra = Object.keys(entries).filter((name) => !clipNames(config).includes(name));
+        return Object.fromEntries([...known, ...extra].map((name) => [name, entries[name]]));
+      };
+      for (const clip of clips) {
+        const result = await buildClip({
+          job,
+          config,
+          sources,
+          osd,
+          clip,
+          tempRoot,
+          onChild: (spawned) => {
+            child = spawned;
+          },
+        });
+        if (!result.ok) {
+          job.fail(result.reason);
+          return;
+        }
+        const target = path.join(config.abs.clipFolder, `${clip}.mp4`);
+        const v = contentHash(result.file);
+        publish(result.file, target, job.id);
+        manifest[clip] = { durationMs: result.durationMs, v };
+        writeManifest(config.abs.manifest, order(manifest), job.id);
+        written.push(relativeToRoot(config, target));
+        job.log(`Wrote ${relativeToRoot(config, target)} (${result.durationMs} ms, v ${v}).`);
+      }
+      if (clips.length > 0) {
+        if (full) {
+          // a full build leaves exactly the ten entries of the config
+          for (const name of Object.keys(manifest)) if (!clipNames(config).includes(name)) delete manifest[name];
+          writeManifest(config.abs.manifest, order(manifest), job.id);
+        }
+        written.push(relativeToRoot(config, config.abs.manifest));
+      }
+      if (withGif) {
+        const temp = path.join(tempRoot, config.referenceGif.file);
+        await buildGif({ job, config, sources, osd, output: temp });
+        const target = path.join(config.abs.clipFolder, config.referenceGif.file);
+        publish(temp, target, job.id);
+        written.push(relativeToRoot(config, target));
+        job.log(`Wrote ${relativeToRoot(config, target)}.`);
+      }
+      job.succeed(written);
+    } finally {
+      ctx.cleanups.delete(cleanup);
+      fs.rmSync(tempRoot, { recursive: true, force: true });
+    }
+  });
+}
+
+registerHandler("build_clips", async (ctx, args) => started((await startBuildClips(ctx, args)).job));
 
