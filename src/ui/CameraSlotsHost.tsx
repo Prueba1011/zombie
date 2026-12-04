@@ -24,15 +24,33 @@ export function CameraSlotsHost() {
   const onStations = route === "#/stations";
   const [nodes, setNodes] = useState<SlotNodes | null>(null);
 
-  // The Stations Page has committed its two empty containers by the time a layout effect runs.
+  // The shell may render this host before the Stations Page has committed its two empty
+  // containers, so when they are missing, watch the document until they appear.
   useLayoutEffect(() => {
     if (!onStations) {
       setNodes(null);
       return;
     }
-    const live = document.getElementById(CAMERA_LIVE_SLOT_ID);
-    const below = document.getElementById(CAMERA_BELOW_SLOT_ID);
-    setNodes(live && below ? { live, below } : null);
+    const find = (): SlotNodes | null => {
+      const live = document.getElementById(CAMERA_LIVE_SLOT_ID);
+      const below = document.getElementById(CAMERA_BELOW_SLOT_ID);
+      return live && below ? { live, below } : null;
+    };
+    const found = find();
+    if (found) {
+      setNodes(found);
+      return;
+    }
+    setNodes(null);
+    const observer = new MutationObserver(() => {
+      const late = find();
+      if (late) {
+        observer.disconnect();
+        setNodes(late);
+      }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+    return () => observer.disconnect();
   }, [onStations]);
 
   const active = onStations ? nodes : null;
