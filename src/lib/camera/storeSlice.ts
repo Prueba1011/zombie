@@ -27,6 +27,8 @@ declare module "../state/store" {
     activeClip: ClipName | null;
     cameraAlertOpen: boolean;
     visualCheckResult: ResultBlock | null;
+    /** The times at which a Motion_Notification is due, one per press of a visual check button. */
+    motionDueTimes: number[];
     /** Pre-declared for Field_Chat, which writes each value once. */
     beatSignals: BeatSignals;
   }
@@ -43,6 +45,7 @@ export function createCameraSlice(): {
   activeClip: ClipName | null;
   cameraAlertOpen: boolean;
   visualCheckResult: ResultBlock | null;
+  motionDueTimes: number[];
   beatSignals: BeatSignals;
 } {
   return {
@@ -55,6 +58,7 @@ export function createCameraSlice(): {
     activeClip: null,
     cameraAlertOpen: false,
     visualCheckResult: null,
+    motionDueTimes: [],
     beatSignals: { walk: null, who: null },
   };
 }

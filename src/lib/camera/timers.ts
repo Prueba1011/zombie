@@ -15,12 +15,47 @@ export function registerCameraTimerEffects(): void {
   registerTimerEffect(CAMERA_TIMER.stage4.name, () => moveStageTo(4));
   registerTimerEffect(CAMERA_TIMER.stage5Earliest.name, () => tryStage5());
   registerTimerEffect(CAMERA_TIMER.stage5Forced.name, () => forceStage5());
-  registerTimerEffect(CAMERA_TIMER.motionNotification.name, () => raiseMotionNotification());
+  registerTimerEffect(CAMERA_TIMER.motionNotification.name, () => runMotionNotificationTimer());
 }
 
-/** Starts the 1.5 s timer of the Motion_Notification. A press that repeats an earlier one starts it again. */
+// ---------------------------------------------------------------- the Motion_Notification
+
+/** Arms "camera-motion-notification" for the earliest due time, unless it already serves it. */
+function armNextMotionNotification(): void {
+  const next = store.getState().motionDueTimes[0];
+  if (next === undefined || scheduler.isPending(CAMERA_TIMER.motionNotification.name)) return;
+  scheduler.start(CAMERA_TIMER.motionNotification.name, Math.max(0, next - scheduler.now()));
+}
+
+/**
+ * A press of either visual check button owes one Motion_Notification 1.5 s later. The due times
+ * live in the Store, so a second press within the 1.5 s still gets its own notification.
+ */
 export function armMotionNotificationTimer(): void {
-  scheduler.start(CAMERA_TIMER.motionNotification.name, CAMERA_TIMER.motionNotification.ms);
+  const due = scheduler.now() + CAMERA_TIMER.motionNotification.ms;
+  store.batch(() => {
+    store.update((draft) => {
+      draft.motionDueTimes.push(due);
+    });
+    armNextMotionNotification();
+  });
+}
+
+/** One Motion_Notification for each due time that has passed, then the timer for the next one. */
+function runMotionNotificationTimer(): void {
+  store.batch(() => {
+    const now = scheduler.now();
+    const due = store.getState().motionDueTimes;
+    let passed = 0;
+    while (passed < due.length && due[passed] <= now) passed += 1;
+    // The timer ended, so the earliest one is due even if the clock reads slightly early.
+    if (passed === 0 && due.length > 0) passed = 1;
+    for (let i = 0; i < passed; i += 1) raiseMotionNotification();
+    store.update((draft) => {
+      draft.motionDueTimes = draft.motionDueTimes.slice(passed);
+    });
+    armNextMotionNotification();
+  });
 }
 
 // ---------------------------------------------------------------- the Store watchers
