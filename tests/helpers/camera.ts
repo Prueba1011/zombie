@@ -16,7 +16,7 @@ export const ANALYTICS: ReadonlyArray<{ stage: number; text: string }> = [
 
 /** The text that the list must show at a camera stage: stage 3 shows what stage 2 shows. */
 export function expectedLines(stage: number): string[] {
-  return ANALYTICS.filter((line) => line.stage <= stage).map((line) => `${STAMP} ${line.text}`);
+  return ANALYTICS.filter((line) => line.stage <= stage).map((line) => `${STAMP} · ${line.text}`);
 }
 
 export const ALERT_TITLE = "Camera alert · CAM-S6-01 · Central Ave";

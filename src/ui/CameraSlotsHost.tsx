@@ -3,6 +3,8 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { firstVisit } from "@/lib/camera/feed";
+import { requestGlitch } from "@/lib/camera/stageMachine";
+import { playPendingIntro } from "@/lib/camera/videoPool";
 import { useRoute } from "@/lib/state/router";
 import { CAMERA_BELOW_SLOT_ID, CAMERA_LIVE_SLOT_ID } from "./CameraSlot";
 import { LiveTile } from "./LiveTile";
@@ -57,7 +59,11 @@ export function CameraSlotsHost() {
 
   // Runs after the tile has mounted and subscribed to the glitch signal.
   useEffect(() => {
-    if (active) firstVisit();
+    if (active) {
+      // The first visit plays the intro of the current stage itself, which drops any Pending_Intro.
+      firstVisit();
+      if (playPendingIntro()) requestGlitch();
+    }
   }, [active]);
 
   if (!active) return null;

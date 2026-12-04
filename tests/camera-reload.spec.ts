@@ -17,7 +17,7 @@ import {
   visualCheckResult,
 } from "./helpers/camera";
 import { keepLuisTalking } from "./helpers/chatFlow";
-import { advance, openFreshAgain, reload, startStory, waitForConsole } from "./helpers/engine";
+import { advance, dismissHandoff, openFreshAgain, reload, startStory, waitForConsole } from "./helpers/engine";
 
 // The controlled clock keeps its time across a reload, so a reload changes nothing about the time that has passed.
 
@@ -114,6 +114,8 @@ test("a reload at stage 5 keeps the alert, the lines, the table entries and the 
   await advance(page, 90);
   await expectLines(page, 5);
   await expect(cameraAlert(page)).toBeVisible();
+  // Answer the handoff dialog first, so its own notification is counted before the reload.
+  await dismissHandoff(page);
   const total = (await notifications(page)).length;
 
   await reload(page);

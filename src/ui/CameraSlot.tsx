@@ -1,8 +1,9 @@
 import { memo } from "react";
 import styles from "@/pages-console/pages.module.css";
 
-export const CAMERA_LIVE_SLOT_ID = "camera-live-slot";
-export const CAMERA_BELOW_SLOT_ID = "camera-below-slot";
+import { CAMERA_BELOW_SLOT_ID, CAMERA_LIVE_SLOT_ID } from "@/lib/camera/slots";
+
+export { CAMERA_BELOW_SLOT_ID, CAMERA_LIVE_SLOT_ID };
 
 /**
  * Empty container where Site_Camera mounts the live feed tile. It has no React children, so a

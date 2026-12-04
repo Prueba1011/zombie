@@ -54,7 +54,6 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
-  max-height: 42vh;
   background: #020617;
   border-radius: 10px;
   overflow: hidden;

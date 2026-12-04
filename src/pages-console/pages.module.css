@@ -237,22 +237,18 @@
   object-fit: cover;
   display: block;
 }
-.tileStamp {
-  position: absolute;
-  right: 8px;
-  top: 8px;
-  padding: 2px 8px;
-  border-radius: 6px;
-  background: rgba(7, 11, 20, 0.75);
-  color: #e2e8f0;
-  font-family: var(--font-mono);
-  font-size: 11px;
-}
 .tileCaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
   margin-top: 8px;
   font-size: 12.5px;
   color: var(--ink-secondary);
   font-weight: 600;
+}
+.tileCaptionStamp {
+  font-family: var(--font-mono);
+  font-weight: 500;
 }
 .slot {
   min-height: 0;

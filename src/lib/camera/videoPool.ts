@@ -1,5 +1,6 @@
 import { registerTimerEffect, scheduler } from "@/lib/engine/timerScheduler";
 import { store } from "@/lib/state/store";
+import { CAMERA_LIVE_SLOT_ID } from "./slots";
 import { LIVE_FEED_NAME } from "@/story/camera/alertCopy";
 import {
   CAM_CLIP_FOLDER,
@@ -19,6 +20,13 @@ interface ManifestEntry {
 
 /** One `<video>` per clip, created once and held outside the document until something mounts it. */
 const pool = new Map<ClipName, HTMLVideoElement>();
+
+/**
+ * The Pending_Intro: the intro of a stage reached, or restored after a load, while no camera was
+ * on screen. It plays on the next Stations visit, so the visitor still sees the stage arrive.
+ * `glitch` says whether its Stage_Glitch goes with it (not after a load).
+ */
+let pendingIntro: { intro: ClipName; hold: ClipName; glitch: boolean } | null = null;
 let manifest: Partial<Record<ClipName, ManifestEntry>> = {};
 let initialized = false;
 
@@ -178,6 +186,7 @@ function finishIntro(generation: number): void {
  * and cancels its safety timer.
  */
 export function startIntro(intro: ClipName, hold: ClipName): void {
+  pendingIntro = null;
   if (isTransferred()) {
     showHold(hold);
     return;
@@ -204,6 +213,31 @@ export function startIntro(intro: ClipName, hold: ClipName): void {
   play(el);
 }
 
+/** The Live_Tile slot of the Stations Page is in the document. */
+export function cameraOnScreen(): boolean {
+  return typeof document !== "undefined" && document.getElementById(CAMERA_LIVE_SLOT_ID) !== null;
+}
+
+/** Keeps the hold clip of the current stage in place and saves its intro for the next Stations visit. */
+export function deferIntro(intro: ClipName, hold: ClipName, glitch: boolean): void {
+  pendingIntro = { intro, hold, glitch };
+}
+
+/**
+ * Plays the Pending_Intro, if any. The Stations camera calls it when it mounts. Returns true when
+ * the intro also asks for its Stage_Glitch.
+ */
+export function playPendingIntro(): boolean {
+  const pending = pendingIntro;
+  if (!pending) return false;
+  if (isTransferred()) {
+    pendingIntro = null;
+    return false;
+  }
+  startIntro(pending.intro, pending.hold);
+  return pending.glitch;
+}
+
 /** Shows the hold clip with no intro. Used after the Transfer. */
 export function showHold(hold: ClipName): void {
   cancelRun();
@@ -224,6 +258,12 @@ export function bootPlayback(): void {
     return;
   }
   if (!state.feedStarted || state.activeClip !== null) return;
+  // Below stage 4 the intro waits for the Stations Page when the console opens on another page.
+  if (state.cameraStage < 4 && !cameraOnScreen()) {
+    showHold(clips.hold);
+    deferIntro(clips.intro, clips.hold, false);
+    return;
+  }
   startIntro(clips.intro, clips.hold);
 }
 

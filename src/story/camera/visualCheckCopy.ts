@@ -11,10 +11,10 @@ export const VISUAL_CHECK = {
   refObstructed: "obstructed",
 } as const;
 
-/** Tint of each result: ok for "Inlet clear", warn for "Report obstruction". */
+/** Tint of each result: ok for "Inlet clear", bad for "Report obstruction". */
 export const VISUAL_CHECK_TINT: Record<"clear" | "obstructed", ResultBlock["tint"]> = {
   clear: "ok",
-  obstructed: "warn",
+  obstructed: "bad",
 };
 
 /** "000N": the frame number with leading zeros to four digits. */

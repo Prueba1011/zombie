@@ -22,9 +22,11 @@ function ReferenceTile() {
           // eslint-disable-next-line @next/next/no-img-element
           <img src="/cam/ref_day.gif" alt={STATIONS_PAGE.referenceAlt} onError={() => setMissing(true)} />
         ) : null}
-        <span className={styles.tileStamp}>{STATIONS_PAGE.referenceStamp}</span>
       </div>
-      <div className={styles.tileCaption}>{STATIONS_PAGE.referenceCaption}</div>
+      <div className={styles.tileCaption}>
+        <span>{STATIONS_PAGE.referenceCaption}</span>
+        <span className={styles.tileCaptionStamp}>{STATIONS_PAGE.referenceStamp}</span>
+      </div>
     </div>
   );
 }

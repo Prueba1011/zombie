@@ -5,7 +5,7 @@ import { openOrUpdateCameraAlert } from "./cameraAlert";
 import { notifyStage4, notifyStage5 } from "./cameraNotifications";
 import { applyStationOverrides } from "./stationOverrides";
 import type { StageTimeKey } from "./storeSlice";
-import { startIntro } from "./videoPool";
+import { cameraOnScreen, deferIntro, startIntro } from "./videoPool";
 
 export type { CameraStage };
 
@@ -79,7 +79,12 @@ export function moveStageTo(target: CameraStage): void {
     // A stage with the same intro as the one before leaves the running intro or hold alone.
     const from = STAGE_CLIPS[current];
     const to = STAGE_CLIPS[target];
-    if (to.intro !== from.intro) startIntro(to.intro, to.hold);
+    // Below stage 4, where the Camera_Alert does not bring the video to the visitor, an intro
+    // waits for the next Stations visit when no camera is on screen.
+    if (to.intro !== from.intro) {
+      if (target < 4 && !cameraOnScreen()) deferIntro(to.intro, to.hold, true);
+      else startIntro(to.intro, to.hold);
+    }
     // From stage 4 on the alert is open, and it reopens at stage 5 after an acknowledgement at stage 4.
     if (target >= 4) openOrUpdateCameraAlert();
     // Each Notification comes once, when its stage is reached, also on a move over several stages.

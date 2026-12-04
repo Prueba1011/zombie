@@ -19,7 +19,7 @@ export function VisualCheck() {
       <p className={styles.checkText}>{VISUAL_CHECK.instruction}</p>
       <div className={styles.checkButtons}>
         <Button onClick={() => dispatch("inletClear")}>{VISUAL_CHECK.inletClearButton}</Button>
-        <Button onClick={() => dispatch("reportObstruction")}>{VISUAL_CHECK.reportObstructionButton}</Button>
+        <Button variant="danger" onClick={() => dispatch("reportObstruction")}>{VISUAL_CHECK.reportObstructionButton}</Button>
       </div>
       {visualCheckResult ? <ResultBlock block={visualCheckResult} label={VISUAL_CHECK.resultLabel} /> : null}
     </div>

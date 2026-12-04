@@ -26,7 +26,7 @@ export function VideoAnalyticsList() {
               data-stage={line.stage}
               style={line.red ? { color: ANALYTICS_RED } : undefined}
             >
-              <span className={styles.analyticsStamp}>{ANALYTICS_STAMP}</span> <span>{line.text}</span>
+              <span className={styles.analyticsStamp}>{ANALYTICS_STAMP}</span> · <span>{line.text}</span>
             </li>
           ))}
         </ul>
