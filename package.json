@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "playwright test"
+    "test": "playwright test",
+    "frames": "node tools/camera-mcp/cli.mjs frames",
+    "clips": "node tools/camera-mcp/cli.mjs clips"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

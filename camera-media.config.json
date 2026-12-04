@@ -1,0 +1,134 @@
+{
+  "paths": {
+    "frameFolder": "assets/cam-src",
+    "clipFolder": "public/cam",
+    "scratchFolder": "tools/camera-mcp/.work",
+    "promptFile": "assets/prompts/camera-frames.md",
+    "fontFolder": "assets/fonts",
+    "manifest": "public/cam/manifest.json"
+  },
+  "fonts": {
+    "regular": "JetBrainsMono-Regular.ttf",
+    "bold": "JetBrainsMono-Bold.ttf"
+  },
+  "codex": {
+    "args": ["exec", "--skip-git-repo-check", "--sandbox", "workspace-write", "-"],
+    "timeoutMinutes": 20
+  },
+  "encoding": {
+    "extraArgs": []
+  },
+  "osd": {
+    "title": "CAM-S6-01  CENTRAL AVE",
+    "frozenStamp": "2019-03-14 03:00:00",
+    "modeLabels": { "IR": "IR", "COLOR": "COLOR", "DAY": "DAY" },
+    "counterPrefix": "FRAME ",
+    "counterDigits": 4
+  },
+  "zoomTarget": { "x": 633, "y": 372 },
+  "redPush": { "minRed": 60, "ratio": 1.7, "redGain": 1.4, "otherGain": 0.55 },
+  "batches": {
+    "1": { "inputFrames": [] },
+    "2": { "inputFrames": ["ref_day", "night_1", "night_2", "night_3", "night_4"] },
+    "3": { "inputFrames": ["night_0", "night_4", "night_5"] }
+  },
+  "frames": [
+    { "name": "ref_day", "batch": 1, "mode": "DAY", "redPush": false },
+    { "name": "night_1", "batch": 1, "mode": "IR", "redPush": false },
+    { "name": "night_2", "batch": 1, "mode": "IR", "redPush": false },
+    { "name": "night_3", "batch": 1, "mode": "IR", "redPush": false },
+    { "name": "night_4", "batch": 1, "mode": "IR", "redPush": false },
+    { "name": "night_0", "batch": 2, "mode": "IR", "redPush": false },
+    { "name": "night_5", "batch": 2, "mode": "IR", "redPush": false },
+    { "name": "color_6", "batch": 2, "mode": "COLOR", "redPush": true },
+    { "name": "walk_1", "batch": 3, "mode": "IR", "redPush": false },
+    { "name": "walk_3", "batch": 3, "mode": "IR", "redPush": false },
+    { "name": "night_6", "batch": 3, "mode": "IR", "redPush": false }
+  ],
+  "frameToClip": {
+    "night_0": ["in_0"],
+    "night_1": ["in_0"],
+    "night_2": ["in_0", "in_1", "night_2"],
+    "night_3": ["in_1", "in_2", "night_3"],
+    "night_4": ["in_2", "in_4", "night_4"],
+    "walk_1": ["in_4"],
+    "night_5": ["in_4"],
+    "walk_3": ["in_4"],
+    "night_6": ["in_4", "in_5", "night_6"],
+    "color_6": ["in_5", "color_6"],
+    "ref_day": ["ref_day"]
+  },
+  "clips": {
+    "in_0": {
+      "steps": [
+        { "block": "lost", "ms": 600 },
+        { "block": "glitch", "from": "night_0", "to": "night_0", "n": 6 },
+        { "block": "hold", "frame": "night_0", "ms": 1600, "stepMs": 320 },
+        { "block": "glitch", "from": "night_0", "to": "night_1", "n": 4 },
+        { "block": "hold", "frame": "night_1", "ms": 1800, "stepMs": 320 },
+        { "block": "glitch", "from": "night_1", "to": "night_2", "n": 6 },
+        { "block": "hold", "frame": "night_2", "ms": 800, "stepMs": 320 }
+      ]
+    },
+    "in_1": {
+      "steps": [
+        { "block": "hold", "frame": "night_2", "ms": 800, "stepMs": 320 },
+        { "block": "glitch", "from": "night_2", "to": "night_3", "n": 6 },
+        { "block": "hold", "frame": "night_3", "ms": 1200, "stepMs": 320 }
+      ]
+    },
+    "in_2": {
+      "steps": [
+        { "block": "hold", "frame": "night_3", "ms": 600, "stepMs": 320 },
+        { "block": "lost", "ms": 360 },
+        { "block": "glitch", "from": "night_3", "to": "night_4", "n": 8 },
+        { "block": "hold", "frame": "night_4", "ms": 1000, "stepMs": 320 }
+      ]
+    },
+    "in_4": {
+      "steps": [
+        { "block": "hold", "frame": "night_4", "ms": 600, "stepMs": 320 },
+        { "block": "glitch", "from": "night_4", "to": "walk_1", "n": 6 },
+        { "block": "hold", "frame": "walk_1", "ms": 1600, "stepMs": 320 },
+        { "block": "glitch", "from": "walk_1", "to": "night_5", "n": 2 },
+        { "block": "hold", "frame": "night_5", "ms": 1600, "stepMs": 320 },
+        { "block": "glitch", "from": "night_5", "to": "walk_3", "n": 2 },
+        { "block": "hold", "frame": "walk_3", "ms": 1600, "stepMs": 320 },
+        { "block": "lost", "ms": 720 },
+        { "block": "glitch", "from": "night_6", "to": "night_6", "n": 4 },
+        { "block": "hold", "frame": "night_6", "ms": 1000, "stepMs": 320 }
+      ]
+    },
+    "in_5": {
+      "steps": [
+        { "block": "hold", "frame": "night_6", "ms": 1000, "stepMs": 320 },
+        { "block": "flash", "from": "night_6", "to": "color_6" },
+        { "block": "hold", "frame": "color_6", "ms": 1200, "stepMs": 320 },
+        { "block": "zoom", "frame": "color_6", "factor": 1.15 },
+        { "block": "zoom", "frame": "color_6", "factor": 1.35 },
+        { "block": "zoom", "frame": "color_6", "factor": 1.6 },
+        { "block": "zoom", "frame": "color_6", "factor": 1.9 },
+        { "block": "zoom", "frame": "color_6", "factor": 2.25 },
+        { "block": "zoom", "frame": "color_6", "factor": 2.6 },
+        { "block": "zoom", "frame": "color_6", "factor": 3.0 },
+        { "block": "hold", "frame": "color_6", "ms": 1200, "stepMs": 320, "zoom": 3.0 }
+      ]
+    },
+    "night_2": { "steps": [{ "block": "hold", "frame": "night_2", "ms": 2000, "stepMs": 200 }] },
+    "night_3": { "steps": [{ "block": "hold", "frame": "night_3", "ms": 2000, "stepMs": 200 }] },
+    "night_4": { "steps": [{ "block": "hold", "frame": "night_4", "ms": 2000, "stepMs": 200 }] },
+    "night_6": { "steps": [{ "block": "hold", "frame": "night_6", "ms": 2000, "stepMs": 200 }] },
+    "color_6": { "steps": [{ "block": "hold", "frame": "color_6", "ms": 2000, "stepMs": 200, "zoom": 3.0 }] }
+  },
+  "referenceGif": {
+    "name": "ref_day",
+    "frame": "ref_day",
+    "file": "ref_day.gif",
+    "frames": 6,
+    "delayMs": 160,
+    "label": "DAY",
+    "grainScale": 0.5,
+    "stampBase": "2026-11-27 14:02:11",
+    "stampSecondEveryFrames": 4
+  }
+}
