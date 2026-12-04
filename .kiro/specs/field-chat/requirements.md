@@ -64,7 +64,7 @@ The terms of console-foundation, haunt-engine and site-camera keep their meaning
 2. THE Field_Chat SHALL hold every line of copy, every beat line, every fallback line, every timing and every fact text that this document defines in typed Story_Data files under `src/story/`.
 3. THE Field_Chat SHALL create every timer through the Timer_Scheduler.
 4. THE Field_Chat SHALL read every time value that the Field_Chat saves or compares from the clock of the Timer_Scheduler, so that tests can replace the clock.
-5. THE Field_Chat SHALL give each timer a fixed name and duration: "chat-hello" 1.5 s after the First_Visit_Time; "chat-line-typing" the Typing_Delay of the Queued_Line that is being typed; "chat-dark" 6 s after the Beat_End of the Beat panic; "chat-silence" 7 s after the Beat_End of the Beat dark; "chat-silence-typing" 6 s; "chat-takeover-second-line" 2.5 s after the line "I did it." appears; "chat-takeover-answer" 2.5 s after a message that the Visitor sends in Takeover_Mode; "chat-reply-timeout" the Client_Timeout of 20 s.
+5. THE Field_Chat SHALL give each timer a fixed name and duration: "chat-hello" 1.5 s after the First_Visit_Time; "chat-line-typing" the Typing_Delay of the Queued_Line that is being typed; "chat-dark" 6 s after the Beat_End of the Beat panic; "chat-silence" 7 s after the Beat_End of the Beat dark; "chat-silence-typing" 6 s; "chat-takeover-second-line" 2.5 s after the line "I did it." appears; "chat-takeover-answer" 2.5 s after a message that the Visitor sends in Takeover_Mode; "chat-reply-timeout" the Client_Timeout of 20 s; "chat-nudge" 14 s after a Live_Reply that asks the Visitor something.
 6. THE Field_Chat SHALL show every timer of this document in the read-only list of pending timers of the Timer_Scheduler with its name and remaining time.
 7. WHILE any dialog is open, THE Field_Chat SHALL keep every timer running.
 8. THE Field_Chat SHALL keep the Chat_Log, the Typing_Queue, the Beat state, the unread count, the Phase, the Silent_Window state, the open or closed state of the Chat_Panel and every other chat state in the persisted part of the Store of console-foundation.
@@ -147,7 +147,7 @@ The terms of console-foundation, haunt-engine and site-camera keep their meaning
 8. WHEN the Visitor sends a text, THE Field_Chat SHALL call the function of console-foundation that completes runbook step 5.
 9. THE Field_Chat SHALL accept a message of the Visitor at any time before the Transfer, including while a line is being typed, while another reply is pending, while the Chat_Panel is in the Silent_Window and in Takeover_Mode.
 10. WHILE the transferred-session flag is set, THE Composer SHALL send no text through the Action_Dispatcher, as Requirement 17 defines.
-11. WHEN the Visitor sends a text, THE Field_Chat SHALL leave every camera timer unchanged, so that "camera-who-sequence" keeps its time, as site-camera Requirement 7 defines.
+11. WHEN the Visitor sends a text, THE Field_Chat SHALL ask Site_Camera to shorten a pending "camera-walk-stage-2" or "camera-who-sequence" to at most 4 s, as site-camera Requirement 7 defines, so that a visitor who talks to Luis is still there when the next part of the story comes.
 
 ### Requirement 7: Peek card
 
@@ -343,6 +343,9 @@ The terms of console-foundation, haunt-engine and site-camera keep their meaning
 7. WHEN a Live_Reply arrives after the Transfer, THE Field_Chat SHALL drop the Live_Reply and add no line.
 8. THE Field_Chat SHALL add a Live_Reply or a Fallback_Reply to the Typing_Queue with the sender name "Luis Ortega" and type it with its Typing_Delay.
 9. WHEN the Console reloads while a request is pending, THE Field_Chat SHALL drop the pending reply and add no line for that request.
+10. WHEN a Live_Reply that ends with "?" is added before the Beat panic is released, before the Takeover_Time and before the Transfer, THE Field_Chat SHALL start the timer "chat-nudge", once per page load.
+11. WHEN the Visitor sends a text, THE Field_Chat SHALL cancel a pending "chat-nudge".
+12. WHEN "chat-nudge" ends while the Beat panic is not released, the Takeover_Time does not exist and the Transfer has not started, THE Field_Chat SHALL add the nudge line of Luis to the Typing_Queue once.
 10. THE Field_Chat SHALL leave the keys of the provider and the provider call to the Field_Chat_Route, so that no key reaches the client.
 
 ### Requirement 19: Client fallback rules
@@ -522,3 +525,4 @@ The terms of console-foundation, haunt-engine and site-camera keep their meaning
 16. THE Field_Chat SHALL treat the log-line part of Requirement 24 criteria 2 and 3, Requirement 24 criterion 7 and Requirement 27 criterion 8 as build rules that no test checks, and no criterion of this requirement SHALL claim to check them.
 17. THE Field_Chat SHALL extend the live-reply scenario of criterion 7 with a check, with the Timer_Scheduler clock controlled and the route stubbed, that holds one reply pending at the stubbed route and leaves another Live_Reply queued in the Typing_Queue when the Takeover is reached, and that checks that neither reply, no Fallback_Reply and no line of Luis other than the Takeover_Lines appears in the Chat_Log, that no typing state of Luis is shown after the Takeover, and that the same holds after the stubbed route releases or fails the held reply and after the clock advances past the Client_Timeout of 20 s.
 18. THE Field_Chat SHALL include a Playwright scenario, with the Timer_Scheduler clock controlled, that reaches the Takeover so that "I did it." appears, starts the Transfer through the Console as criterion 9 does before 2.5 s have passed, advances the clock by at least 10 s and checks that the line "Check the sensors." never appears in the Chat_Log, using only what the Chat_Log shows and no timer name.
+19. THE Field_Chat SHALL include a Playwright scenario, with the Timer_Scheduler clock controlled and the route stubbed, that checks that a reply of Luis that ends with "?" and gets no answer is followed by the nudge line once, 14 s after the reply arrives, and that a message of the Visitor before then keeps the nudge line from appearing.

@@ -37,4 +37,6 @@ export const CHAT_COPY = {
   typingText: "typing…",
   /** Who types in the log's typing row once S-0001 holds the terminal. */
   terminalName: "Terminal WV-03",
+  /** Luis insists once when his question gets no answer. */
+  nudge: "u there?? pls check the cam, i cant see him from here",
 } as const;

@@ -12,6 +12,8 @@ export const CHAT_TIMING = {
   takeoverSecondLineMs: 2_500,
   /** "chat-takeover-answer", after a message sent after the Takeover. */
   takeoverAnswerMs: 2_500,
+  /** "chat-nudge", after a live reply of Luis that asks the visitor something. */
+  nudgeMs: 14_000,
   /** "chat-reply-timeout", the Client_Timeout. */
   replyTimeoutMs: 20_000,
   /** Typing delay: base plus a time per character. */
@@ -42,4 +44,5 @@ export const CHAT_TIMER = {
   takeoverSecondLine: "chat-takeover-second-line",
   takeoverAnswer: "chat-takeover-answer",
   replyTimeout: "chat-reply-timeout",
+  nudge: "chat-nudge",
 } as const;

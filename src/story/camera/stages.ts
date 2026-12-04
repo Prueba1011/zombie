@@ -56,6 +56,12 @@ export const CAMERA_TIMER = {
   motionNotification: { name: "camera-motion-notification", ms: 1_500 },
 } as const;
 
+/**
+ * Once the visitor writes to Luis, a pending beat timer of the camera (walk to stage 2, who to the
+ * sequence) ends within this time, so a visitor who talks to him is still there when it happens.
+ */
+export const CAMERA_HURRY_MS = 4_000;
+
 export const CAMERA_TIMER_NAMES: readonly string[] = [
   CAMERA_TIMER.stage1.name,
   CAMERA_TIMER.walkStage2.name,

@@ -3,6 +3,7 @@ import { store } from "@/lib/state/store";
 import { CHAT_TIMER } from "@/story/fieldchat/timings";
 import { onBeatEnd, releaseBeat } from "./beats";
 import { failDueRequests } from "./liveClient";
+import { sendNudge } from "./nudge";
 import { completeHead } from "./queue";
 import { reconcile } from "./reconcile";
 import { onSilenceTypingEnd, onSilenceWaitEnd } from "./silence";
@@ -37,4 +38,5 @@ export function registerChatEffects(): void {
   registerTimerEffect(CHAT_TIMER.takeoverSecondLine, effect(addSecondTakeoverLine));
   registerTimerEffect(CHAT_TIMER.takeoverAnswer, effect(addDueAnswers));
   registerTimerEffect(CHAT_TIMER.replyTimeout, effect(failDueRequests));
+  registerTimerEffect(CHAT_TIMER.nudge, effect(sendNudge));
 }

@@ -7,13 +7,23 @@ import { startStory } from "../helpers/engine";
 import { BROWSER_PROPERTY_TEST_TIMEOUT, engineParams } from "../helpers/fastcheck";
 
 // Property 10 (scenario 3 of the brief, "the story moves on its own"). Whatever the visitor writes
-// while the beats play, the camera reaches stage 2 exactly 9 s after the last line of walk appears
-// and starts its sequence exactly 12 s after the last line of who appears (the Camera_Alert comes
-// 5 s after that). The visitor's replies delay the lines, so the scenario follows the queue with a
-// small model of its own: one line at a time, in the order of arrival, each for 1100 ms plus 40 ms
-// per character. The model reads no state of the app.
+// while the beats play, the camera reaches stage 2 9 s after the last line of walk appears and
+// starts its sequence 12 s after the last line of who appears (the Camera_Alert comes 5 s after
+// that). A message of the visitor brings either step to at most 4 s after it, and once the visitor
+// has written, each step comes at most 4 s after its last line. The visitor's replies delay the
+// lines, so the scenario follows the queue with a small model of its own: one line at a time, in
+// the order of arrival, each for 1100 ms plus 40 ms per character. The model reads no state of the
+// app.
 
 const REPLY = "copy";
+const HURRY_MS = 4000;
+
+/** When a camera step lands: its full time after the last line, shortened by the visitor's messages. */
+function hurried(lineEnd: number, ms: number, messageTimes: number[]): number {
+  let end = lineEnd + (messageTimes.some((at) => at <= lineEnd) ? Math.min(ms, HURRY_MS) : ms);
+  for (const at of messageTimes) if (at > lineEnd && at < end) end = Math.min(end, at + HURRY_MS);
+  return end;
+}
 
 interface Arrival {
   at: number;
@@ -39,10 +49,10 @@ function expectedCameraTimes(messageTimes: number[]): { stage2: number; stage4: 
     for (const line of next.lines) end += typingMs(line);
     free = end;
     if (next.tag === "walk") {
-      stage2 = end + 9000;
+      stage2 = hurried(end, 9000, messageTimes);
       pending.push({ at: stage2, lines: [...BEATS.who], tag: "who" });
     } else if (next.tag === "who") {
-      stage4 = end + 12_000 + 5000;
+      stage4 = hurried(end, 12_000, messageTimes) + 5000;
     }
   }
   return { stage2, stage4 };
@@ -51,8 +61,8 @@ function expectedCameraTimes(messageTimes: number[]): { stage2: number; stage4: 
 test("the camera follows the last lines of walk and who, whatever the visitor writes", async ({ page, fieldChat }) => {
   test.setTimeout(BROWSER_PROPERTY_TEST_TIMEOUT);
   fieldChat.respond(REPLY);
-  // The messages stay before 40 s, so the Camera_Alert (stage 4, from 46.5 s on) never covers the chat.
-  const times = fc.array(fc.integer({ min: 0, max: 40_000 }), { minLength: 0, maxLength: 3 });
+  // The messages stay before 30 s, so the Camera_Alert (stage 4, from 33.5 s on) never covers the chat.
+  const times = fc.array(fc.integer({ min: 0, max: 30_000 }), { minLength: 0, maxLength: 3 });
 
   await fc.assert(
     fc.asyncProperty(times, async (unsorted) => {
