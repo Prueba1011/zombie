@@ -27,6 +27,8 @@ export function startFeed(): boolean {
  * (`in_0` at stage 0) and asks the Live_Tile for its one glitch without a stage change.
  */
 export function firstVisit(): void {
+  // After the Transfer the camera is still: the hold clip loops and nothing starts.
+  if (store.getState().transferredSession.active) return;
   if (!startFeed()) return;
   const clips = STAGE_CLIPS[store.getState().cameraStage as CameraStage];
   startIntro(clips.intro, clips.hold);

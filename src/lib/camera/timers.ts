@@ -1,8 +1,9 @@
 import { registerTimerEffect, scheduler } from "@/lib/engine/timerScheduler";
 import { store } from "@/lib/state/store";
-import { CAMERA_TIMER } from "@/story/camera/stages";
+import { CAMERA_TIMER, STAGE_CLIPS, type CameraStage } from "@/story/camera/stages";
 import { raiseMotionNotification } from "./cameraNotifications";
 import { forceStage5, moveStageTo, setTakeoverTimeIfReady, startCameraSequence, tryStage5 } from "./stageMachine";
+import { showHold } from "./videoPool";
 
 /**
  * Registers the effect of every Story_Timer that Site_Camera owns, except "camera-intro-safety",
@@ -99,6 +100,14 @@ export function watchFieldChatSignals(): void {
     (previous, next) => {
       if (previous !== null || next === null) return;
       scheduler.start(CAMERA_TIMER.whoSequence.name, remainingSince(next, CAMERA_TIMER.whoSequence.ms));
+    },
+  );
+  // The Transfer stops every timer. An intro that was still playing ends, and the hold clip of the current stage loops.
+  watch(
+    (state) => state.transferredSession.active,
+    (previous, next) => {
+      if (previous || !next) return;
+      showHold(STAGE_CLIPS[store.getState().cameraStage as CameraStage].hold);
     },
   );
   watch(

@@ -104,6 +104,7 @@ export function moveStageTo(target: CameraStage): void {
  */
 export function setTakeoverTimeIfReady(): void {
   const state = store.getState();
+  if (state.transferredSession.active) return;
   if (state.takeoverTime !== null || state.cameraStage !== 5 || !state.luisGone) return;
   const stage5Time = state.stageTimes[5] ?? 0;
   store.update((draft) => {
