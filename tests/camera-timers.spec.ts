@@ -18,12 +18,13 @@ import { advance, startStory } from "./helpers/engine";
 // ("camera-walk-stage-2" and "camera-who-sequence") and "camera-stage-5-earliest", which needs Luis
 // to go silent, belong to the full timeline scenario that Field_Chat owns.
 
-async function tileClipName(page: Page): Promise<string | null> {
-  return page.evaluate(() => document.querySelector("[data-live-tile] video")?.getAttribute("data-clip") ?? null);
+/** The one video of the feed is in the tile, or in the alert while the alert is open. */
+async function feedClipName(page: Page): Promise<string | null> {
+  return page.evaluate(() => document.querySelector("video")?.getAttribute("data-clip") ?? null);
 }
 
-async function tileTime(page: Page): Promise<number> {
-  return page.evaluate(() => (document.querySelector("[data-live-tile] video") as HTMLVideoElement | null)?.currentTime ?? 0);
+async function feedTime(page: Page): Promise<number> {
+  return page.evaluate(() => (document.querySelector("video") as HTMLVideoElement | null)?.currentTime ?? 0);
 }
 
 test('"camera-stage-1" lands 6 s after the first visit', async ({ page }) => {
@@ -72,24 +73,29 @@ test('"camera-stage-5-forced" lands 90 s after the sequence start', async ({ pag
 });
 
 test('"camera-intro-safety" ends an intro at its duration plus 1.5 s', async ({ page }) => {
+  // (The clip duration, 8120 ms, comes from the manifest that the clip builder wrote.)
+  test.setTimeout(60_000);
   await startStory(page);
   await clickToStations(page);
-  // Stage 1 starts the intro in_1 at 6 s; the manifest gives it 2440 ms, so its safety timer is 3.94 s.
-  await advance(page, 6);
-  await expectLines(page, 1);
+  await pressInletClear(page);
+  // Stage 4 starts the intro in_4 5 s later. It lasts 8.12 s in the manifest, so its safety timer
+  // is 9.62 s, long before the clip itself could end in real time.
+  await advance(page, 5);
+  await expectLines(page, 4);
+  await expect(cameraAlert(page)).toBeVisible();
 
   // The clip plays in msedge or chrome. When it cannot play, the video ends the intro by itself.
   let playable = true;
   try {
-    await expect.poll(() => tileTime(page), { timeout: 2000 }).toBeGreaterThan(0);
+    await expect.poll(() => feedTime(page), { timeout: 3000 }).toBeGreaterThan(0);
   } catch {
     playable = false;
   }
-  test.skip(!playable, "The tile video cannot play in this browser, so the intro ends without the timer.");
+  test.skip(!playable, "The video cannot play in this browser, so the intro ends without the timer.");
 
-  expect(await tileClipName(page)).toBe("in_1");
-  await advance(page, 3.93);
-  expect(await tileClipName(page)).toBe("in_1");
+  expect(await feedClipName(page)).toBe("in_4");
+  await advance(page, 9.61);
+  expect(await feedClipName(page)).toBe("in_4");
   await advance(page, 0.01);
-  expect(await tileClipName(page)).toBe("night_3");
+  expect(await feedClipName(page)).toBe("night_6");
 });
