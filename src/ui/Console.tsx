@@ -12,7 +12,9 @@ import { PAGE_COMPONENTS } from "@/pages-console";
 import { TAB_TITLE, TAB_TITLE_SHARED, type PageId } from "@/story/copy";
 import { ChatMount } from "./ChatMount";
 import { ContractBanner } from "./ContractBanner";
+import { SharedModalHost } from "./SharedModal";
 import { Sidebar } from "./Sidebar";
+import { Toasts } from "./Toasts";
 import { TopBar } from "./TopBar";
 import styles from "./shell.module.css";
 
@@ -55,6 +57,7 @@ export default function Console() {
       <div className={styles.main}>
         <TopBar state={state} page={page} />
         <ContractBanner state={state} />
+        <Toasts state={state} />
         <main className={styles.content} id="main-content">
           <PageStateContext.Provider value={pageState}>
             <div key={page} className={styles.page} data-page-root="" data-page={page}>
@@ -64,6 +67,7 @@ export default function Console() {
         </main>
       </div>
       <ChatMount />
+      <SharedModalHost />
     </div>
   );
 }

@@ -1,0 +1,41 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(4px);
+}
+.dialog {
+  width: 480px;
+  max-width: 100%;
+  background: #ffffff;
+  color: var(--ink);
+  border-radius: 16px;
+  border-top: 4px solid var(--accent-blue);
+  box-shadow: 0 30px 70px -20px rgba(2, 6, 23, 0.6);
+  padding: 22px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.title {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.body {
+  white-space: pre-line;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+  font-size: 14px;
+}
+.buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
