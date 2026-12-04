@@ -189,142 +189,142 @@ Conventions for every task below:
   - [x] 9.4 Commit: "Add the shared UI primitives and charts"
     - _Requirements: 5.4, 5.6, 5.7_
 
-- [ ] 10. Live map
-  - [ ] 10.1 Leaflet map component
+- [x] 10. Live map
+  - [x] 10.1 Leaflet map component
     - `src/ui/map/LiveMap.tsx` (client only, loaded with `ssr: false`): center 36.695, -119.782, zoom 12, scroll-wheel zoom off, Esri World Dark Gray Base plus Reference at 70% opacity, one `divIcon` marker per station, glowing orbs for S1 to S6 in the AQI color of the live value with a 2.4 s pulsing ring and the label "S1 · 31", S6 labeled "S6 · under review" while the parent-inquiry flag is set, S7 as a dashed gray ring "S7 · offline".
     - 140 drifting particles on a canvas (static under reduced motion), HUD chips "Live PM2.5 · 11/29" and "Wind NW 6 mph", the legend (Good, Moderate, USG, Unhealthy), updates when live values change, markers and chips stay when tiles fail, heights 420 px on Overview, 340 px on Stations, 260 px at 820 px or less.
     - _Requirements: 2.6, 28.1, 28.2, 28.3, 28.4, 28.5, 28.6, 28.7, 28.8, 28.9, 28.10, 28.11, 28.12, 28.13, 28.14_
-  - [ ] 10.2 Commit: "Add the live network map"
+  - [x] 10.2 Commit: "Add the live network map"
     - _Requirements: 5.4, 5.6, 5.7_
 
-- [ ] 11. Overview page
-  - [ ] 11.1 Overview page
+- [x] 11. Overview page
+  - [x] 11.1 Overview page
     - Head "Network overview", subtitle and the "Open runbook" button; four KPI tiles (11.5 px uppercase label, 24 px weight-800 value, blurred glow): Network PM2.5 with category and AQI glow, Daily alert · S6 ("Published", "In progress" at two or more steps, "Not started") with "Runbook N of 9 steps", Open inquiries with the count or "Inbox clear", Contract with the total or "Good standing", sub-line "Threshold $4,800" and a green, amber or red glow.
     - Hero row: the map card "Live network" (420 px) and the card "S6 · 24-hour profile" with the radial chart, the category pill and the legend "Via S7 channel", "Purged", "On hold". Then "Today's task" (steps 1 to 5 with "Done" or "To do", percentage, progress bar, link) and "Sessions" with the three rows, plus " · control shared with S-0001" while shared.
     - Completing the visit marks runbook step 1. At widths below 1240 px the KPI grid has two columns and the hero row stacks.
     - _Requirements: 25.1, 25.2, 25.3, 25.4, 25.5, 25.6, 25.7, 25.8, 25.9, 25.10, 25.11, 25.12, 26.9, 11.4, 43.6_
-  - [ ] 11.2 Write the Overview and map scenarios
+  - [x] 11.2 Write the Overview and map scenarios
     - `tests/overview.spec.ts`: KPI values and sub-lines at the initial state, the Sessions rows, the live map labels ("S1 · 31" to "S6 · 38", "S7 · offline"), the HUD chips and legend, and that markers and chips remain when tile requests are aborted.
     - _Requirements: 25.3, 25.4, 25.6, 25.7, 25.10, 28.4, 28.6, 28.8, 28.9, 28.11, 44.9_
-  - [ ] 11.3 Commit: "Add the overview page"
+  - [x] 11.3 Commit: "Add the overview page"
     - _Requirements: 5.4, 5.6, 5.7_
 
-- [ ] 12. Runbook page
-  - [ ] 12.1 Runbook page
+- [x] 12. Runbook page
+  - [x] 12.1 Runbook page
     - Head and subtitle, the intro text, the highlighted "Complete the steps in order..." box, "N of 9 complete" with the percentage over an 8 px cyan-to-blue bar, the nine steps on a vertical connector with 32 px circles (completed in green with a check, the first incomplete in blue with a ring), the "Open" buttons on steps 1, 2, 3, 4, 6, 7 and 8 only, the step 9 text "Completed by service session S-0001 · 03/14/2019 03:00" when the Store holds the S-0001 mark (not counted), and the Reference card.
     - _Requirements: 26.1, 26.2, 26.3, 26.4, 26.5, 26.6, 26.7, 26.8, 26.15_
-  - [ ] 12.2 Write the Runbook scenarios
+  - [x] 12.2 Write the Runbook scenarios
     - `tests/runbook.spec.ts`: exact step texts and intro, the "Open" buttons on the right steps, progress after visiting Overview, Inbox, Stations and Compliance (steps 1, 2, 3, 8 become done and the count follows), and the first incomplete step marked as current.
     - _Requirements: 26.5, 26.6, 26.7, 26.9, 44.9_
-  - [ ] 12.3 Commit: "Add the runbook page"
+  - [x] 12.3 Commit: "Add the runbook page"
     - _Requirements: 5.4, 5.6, 5.7_
 
-- [ ] 13. Stations page
-  - [ ] 13.1 Stations page with the Camera_Slot containers
+- [x] 13. Stations page
+  - [x] 13.1 Stations page with the Camera_Slot containers
     - Head and subtitle, the card "Site camera · S6" (sub "CAM-S6-01 · Central Ave") with two tiles: the reference tile (image `public/cam/ref_day.gif`, caption "Reference frame", stamp "11/27 14:02", an empty image area without error when the file is missing) and the empty live container `#camera-live-slot`; the empty `#camera-below-slot` under the tiles.
     - The "Live network" card with the 340 px map; the station table (headers, code, "Calwa · Calwa Park" style label, installed date, status pill, 11/28 sparkline in cyan or gray for S7, live value as an AQI tag) with "Decommissioned · 03/14/2019 03:00" for S7, "Under review" for S6 while the parent-inquiry flag is set, and Station_Override text in red where it defines red. Visiting marks runbook step 3. The page imports nothing from `src/lib/camera`.
     - _Requirements: 27.1, 27.2, 27.3, 27.4, 27.5, 27.6, 27.7, 27.8, 27.9, 27.10, 27.11, 27.12, 27.13, 27.14, 27.15, 26.9, 14.4_
-  - [ ] 13.2 Write the Stations scenarios
+  - [x] 13.2 Write the Stations scenarios
     - `tests/stations.spec.ts`: table headers and rows, statuses, S6 live value 38 and no value for S7, the two empty slot containers present, no error when the reference image is missing.
     - _Requirements: 27.3, 27.5, 27.6, 27.8, 27.10, 27.12, 44.9_
-  - [ ] 13.3 Commit: "Add the stations page"
+  - [x] 13.3 Commit: "Add the stations page"
     - _Requirements: 5.4, 5.6, 5.7_
 
-- [ ] 14. Data review page
-  - [ ] 14.1 Controls and the three Base_Handlers
+- [x] 14. Data review page
+  - [x] 14.1 Controls and the three Base_Handlers
     - Head and subtitle, the "Series" card with the labeled day select (11/22 to 11/28, default 11/28), the labeled station select (S1 to S7 and "All stations", default S6) and the buttons "Show readings", "Validate series", "Export CSV".
     - Register EventSpec and Base_Handler for `showReadings` (QRY, station field "S6 11/28" or "* 11/28", empty value, shows charts and table), `validateSeries` (VAL, Validator report in a Result_Block, charts and table; "Select one station to validate." and no Event for "All stations"; completes step 4 for S6 11/28) and `exportCsv` (EXP, "Export EV-… ready · 7 columns, 24 rows (11/28)." with no download).
     - Result blocks in the order Validator report, purge result, export result, with an optional action button routed to the dispatcher; charts appear only after a result marks them.
     - _Requirements: 29.1, 29.2, 29.3, 29.4, 29.5, 29.6, 29.7, 29.8, 29.10, 29.11, 26.10, 18.6_
-  - [ ] 14.2 Charts, table and heatmap on the page
+  - [x] 14.2 Charts, table and heatmap on the page
     - One station: the bar chart card "<station> · Sat 11/28/2026" (sub "Hourly PM2.5 (µg/m³)"), the radial card "24-hour profile" and the "Hourly readings" table with hour, AQI tag ("—" when empty) and a Status column ("On hold" info, "Purged" bad, "S7 channel" violet). All stations: the heatmap card "All stations · Sat 11/28/2026" (sub "Hourly PM2.5 colored by AQI") and nothing else. All charts read the Effective_Series and re-render when the overlay changes; each chart change has a text twin.
     - _Requirements: 30.1, 30.2, 30.3, 30.4, 30.5, 30.6, 30.7, 43.6_
-  - [ ] 14.3 Write the validator scenarios
+  - [x] 14.3 Write the validator scenarios
     - `tests/data-validator.spec.ts`: on the Data review page check the exact report lines for S6 11/28 (valid line, mean line 44.7 with category, repeated-value flag 03:00 to 05:00, the S7-channel source line), the S7 series (not-valid line with no mean line), a series with a run of three or more equal values, and a series with a value above 1.8 times the median, plus "Select one station to validate." with no new Event and the QRY and EXP result texts.
     - _Requirements: 10.6, 10.7, 10.8, 10.9, 10.10, 10.12, 10.14, 29.3, 29.5, 29.6, 44.1_
-  - [ ] 14.4 Write the validator and table agreement scenario (Property 6)
+  - [x] 14.4 Write the validator and table agreement scenario (Property 6)
     - For every station and day of the Readings_Data, validate, then compute from the page's own "Hourly readings" table the count of hours with data, the daily mean rounded to one decimal (integer-hundredths half-up) and the spike hours (median of an even count as the mean of the two middle values, validity at 18 hours) and check they equal the report. Cases the page cannot reach are covered by neighboring cases; no injection.
     - **Property 6: Validator and table agreement**
     - _Requirements: 44.10, 44.12, 10.2, 10.4, 10.11_
-  - [ ] 14.5 Commit: "Add the data review page"
+  - [x] 14.5 Commit: "Add the data review page"
     - _Requirements: 5.4, 5.6, 5.7_
 
-- [ ] 15. Notes page
-  - [ ] 15.1 Notes page and the Save note handler
+- [x] 15. Notes page
+  - [x] 15.1 Notes page and the Save note handler
     - Head and subtitle, the "Saved notes" card with the count and the notes ("Your note" for S-0013, "Note" plus the owner otherwise; initial S-0012 note with its meta and text), the "New note" card with the labeled textarea (placeholder "Write your conclusions") and "Save note".
     - Empty text does nothing. Register EventSpec (NOT, empty station) and Base_Handler for `saveNote`: store the text unchanged as the S-0013 note with the meta "today · HH:MM · EV-…", replace an earlier S-0013 note, show "Note EV-… saved." in a Result_Block, create the "Note saved" ok Notification "Note EV-… saved to the analyst notes." and complete step 6.
     - _Requirements: 32.1, 32.2, 32.3, 32.4, 32.5, 32.6, 32.7, 32.8, 32.9, 26.11, 18.6_
-  - [ ] 15.2 Write the Notes, toast and persistence scenarios
+  - [x] 15.2 Write the Notes, toast and persistence scenarios
     - `tests/notes.spec.ts`: the initial note, saving a note (result text, notification text, runbook step 6), the replacement rule, empty save does nothing.
     - Toasts: after more than three saves only three toasts show with the oldest removed, a toast hides after 9 s on the controlled clock, Dismiss hides it while the Notifications page keeps it, the Sidebar and top bar badges count, a reload shows no toast for earlier notifications, and the toast sits in a live region.
     - Persistence: save, reload and see the note; open with `?fresh` and see the initial state with the hash kept.
     - _Requirements: 6.4, 7.1, 7.2, 7.4, 16.6, 22.3, 22.4, 22.5, 22.8, 22.9, 32.7, 32.8, 32.9, 44.9_
-  - [ ] 15.3 Commit: "Add the notes page"
+  - [x] 15.3 Commit: "Add the notes page"
     - _Requirements: 5.4, 5.6, 5.7_
 
-- [ ] 16. Alerts page
-  - [ ] 16.1 Alerts page and the Publish alert handler
+- [x] 16. Alerts page
+  - [x] 16.1 Alerts page and the Publish alert handler
     - Head and subtitle; the labeled station select (S1 to S6 as "S6 · <neighborhood · site>"), the labeled "Release code" field (placeholder "if required") and "Publish alert"; the phone-style Preview card (sub "<station> · 11/28", the daily mean in large type with category and "24-h PM2.5 · µg/m³", "Not enough data" for a not-valid series, the orange-flag line above 35.4, otherwise "No flag.").
     - Register EventSpec (PUB) and Base_Handler for `publishAlert` with the station and the trimmed, upper-cased release code: complete step 7, mark the alert published, show the Result_Block with the sentence of the requirement (the "—" form for a not-valid series) followed by "A sent alert cannot be recalled.", and create the "Alert published" Notification (ok).
     - _Requirements: 33.1, 33.2, 33.3, 33.4, 33.5, 33.6, 33.7, 33.8, 33.9, 33.10, 33.12, 26.12, 18.6_
-  - [ ] 16.2 Write the Alerts and AQI breakpoint scenarios (Property 7)
+  - [x] 16.2 Write the Alerts and AQI breakpoint scenarios (Property 7)
     - `tests/alerts-aqi.spec.ts`: the Preview category and flag for every station of 11/28, and the AQI category text and color on both sides of 35.4 and 35.5 and of 55.3 and 55.5 in the hourly table tags, the bar chart bars and the heatmap cells; publish S6 and check the result text, the notification and runbook step 7.
     - **Property 7: AQI category and color consistency**
     - _Requirements: 9.3, 9.4, 9.8, 33.4, 33.6, 33.9, 33.10, 44.2_
-  - [ ] 16.3 Commit: "Add the alerts page"
+  - [x] 16.3 Commit: "Add the alerts page"
     - _Requirements: 5.4, 5.6, 5.7_
 
-- [ ] 17. Inbox page
-  - [ ] 17.1 Inbox page and the reply handler
+- [x] 17. Inbox page
+  - [x] 17.1 Inbox page and the reply handler
     - Head and subtitle; one card per ticket, newest first, titled "#2033 · Lupe Ortiz" style with role and an "Open" or "Closed" pill, message bubbles with sender and time, "<name> is typing…" while set, and for open tickets a labeled reply box (placeholder "Reply by SMS") with "Send". Seed ticket #2033 is closed.
     - Register EventSpec (SMS with the ticket reference) and Base_Handler for `replyToInquiry`: add the message signed "Network (S-0013)" and show "Reply not delivered (EV-…). Outgoing texts are on hold while S6 11/28 is under integrity review."; empty text does nothing. Visiting marks step 2. The open ticket count feeds the Sidebar badge and the Overview tile.
     - _Requirements: 34.1, 34.2, 34.3, 34.4, 34.5, 34.6, 34.7, 34.8, 34.9, 26.9, 18.6_
-  - [ ] 17.2 Write the Inbox scenarios
+  - [x] 17.2 Write the Inbox scenarios
     - `tests/inbox.spec.ts`: the closed ticket #2033 and its message, no reply box on it, no badge at the initial state, and runbook step 2 after the visit. The reply path is covered by haunt-engine's scenarios once ticket #2041 exists, because no open ticket is reachable here without injection.
     - _Requirements: 34.2, 34.5, 34.6, 34.9, 44.12_
-  - [ ] 17.3 Commit: "Add the inbox page"
+  - [x] 17.3 Commit: "Add the inbox page"
     - _Requirements: 5.4, 5.6, 5.7_
 
-- [ ] 18. Compliance page
-  - [ ] 18.1 Compliance page
+- [x] 18. Compliance page
+  - [x] 18.1 Compliance page
     - Head and subtitle "Contract WV-2025-0417 · Data analyst services · $48,000"; the card "Assessments against the threshold" (gauge, total in large type, "of $4,800 termination threshold", the status pill "In good standing", "Assessments pending review" or "Termination for default may be initiated", and the open incidents list); "Sent notifications" (each mail with subject, sender line, "Delivered" and "Opened" pills and body, or "None."); "Assessments on this contract" (columns Event, Item, Description, Amount, Ref., or "No assessments."); the Schedule B card with the five rows and the footer; "Earlier sessions with assessments" only while the Store holds rows.
     - Visiting marks step 8. The total equals the sum of the table.
     - _Requirements: 35.1, 35.2, 35.3, 35.4, 35.5, 35.6, 35.7, 35.8, 35.9, 35.10, 35.11, 17.5, 17.6, 12.2_
-  - [ ] 18.2 Write the money and Compliance scenarios
+  - [x] 18.2 Write the money and Compliance scenarios
     - `tests/compliance.spec.ts`: "$48,000" in the subtitle, "$4,800" in the gauge text and in the Contract tile, "Good standing" at $0 with the Contract_Banner hidden, "No assessments." and "None.", the five Schedule B amounts "$750", "$5,000", "$1,500", "$10,000" and "$500" and the footer, and runbook step 8 after the visit.
     - _Requirements: 12.1, 12.2, 21.1, 25.7, 35.2, 35.5, 35.6, 35.8, 35.9, 44.3_
-  - [ ] 18.3 Commit: "Add the compliance page"
+  - [x] 18.3 Commit: "Add the compliance page"
     - _Requirements: 5.4, 5.6, 5.7_
 
-- [ ] 19. Activity log page
-  - [ ] 19.1 Activity log page
+- [x] 19. Activity log page
+  - [x] 19.1 Activity log page
     - Head and subtitle from the Store (default string with N counting S-0013 events), the timeline of all Events newest first with the code chip, ID and time, session chip, station and value, reference and the optional violet `via` line, and the legend. The initial state shows EV-004812 with its IMP chip and S-0001 chip. Two timeline columns at 820 px or less.
     - _Requirements: 36.1, 36.2, 36.3, 36.4, 36.5, 36.6, 36.7, 36.8_
-  - [ ] 19.2 Write the Activity log scenarios
+  - [x] 19.2 Write the Activity log scenarios
     - `tests/activity.spec.ts`: the initial row and subtitle, the legend text, and that QRY, VAL, EXP and NOT rows appear under S-0013 after the matching actions, newest first, with the count in the subtitle rising by one per action and no row for navigation or dismissing a toast.
     - _Requirements: 15.3, 18.8, 36.1, 36.2, 36.3, 36.6, 44.9_
-  - [ ] 19.3 Commit: "Add the activity log page"
+  - [x] 19.3 Commit: "Add the activity log page"
     - _Requirements: 5.4, 5.6, 5.7_
 
-- [ ] 20. Notifications page
-  - [ ] 20.1 Notifications page
+- [x] 20. Notifications page
+  - [x] 20.1 Notifications page
     - Head and subtitle, each Notification newest first with icon, title, time (own stamp when present) and text, "You're all caught up." when empty, and every Notification marked read on open.
     - _Requirements: 37.1, 37.2, 37.3, 37.4, 37.5, 16.5_
-  - [ ] 20.2 Write the Notifications scenarios
+  - [x] 20.2 Write the Notifications scenarios
     - `tests/notifications.spec.ts`: empty state text, a note save adds an entry with its title and text and a badge, opening the page clears the badges.
     - _Requirements: 16.5, 16.6, 37.2, 37.4, 37.5, 44.9_
-  - [ ] 20.3 Commit: "Add the notifications page"
+  - [x] 20.3 Commit: "Add the notifications page"
     - _Requirements: 5.4, 5.6, 5.7_
 
-- [ ] 21. Signed out page and the Log out handler
-  - [ ] 21.1 Signed out page and Base_Handler for Log out
+- [x] 21. Signed out page and the Log out handler
+  - [x] 21.1 Signed out page and Base_Handler for Log out
     - Register EventSpec (LGO) and Base_Handler for `logOut`: set the signed-out flag with "Session S-0013 logged out (EV-…).", complete step 9 and navigate to `#/signed-out`.
     - The Signed out page shows the head "Session S-0013", "Signed out" and the result text in a Result_Block when the flag is set; the Router renders Overview when the page is opened without the flag. Haunt-engine later replaces the endgame behavior through its own interceptor.
     - _Requirements: 38.1, 38.2, 38.4, 26.13, 20.8, 18.6_
-  - [ ] 21.2 Write the Signed out scenarios
+  - [x] 21.2 Write the Signed out scenarios
     - `tests/signed-out.spec.ts`: Log out from the session menu shows the page with the result text and an LGO row, runbook step 9 done; opening `#/signed-out` on a fresh state shows the Overview.
     - _Requirements: 20.7, 20.8, 38.1, 38.2, 38.4, 44.9_
-  - [ ] 21.3 Commit: "Add the signed out page and the log out handler"
+  - [x] 21.3 Commit: "Add the signed out page and the log out handler"
     - _Requirements: 5.4, 5.6, 5.7_
 
 - [ ] 22. Checkpoint: pages complete
