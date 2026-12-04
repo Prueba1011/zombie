@@ -14,7 +14,12 @@ export function useActiveClipMount(containerRef: RefObject<HTMLElement | null>, 
 
   useLayoutEffect(() => {
     const container = containerRef.current;
-    if (!container || !enabled || activeClip === null) return;
+    if (!container) return;
+    // A container that does not hold the video now gives up the clip it held before.
+    if (!enabled || activeClip === null) {
+      releaseClipsFrom(container);
+      return;
+    }
     mountClipInto(container, activeClip);
   }, [containerRef, enabled, activeClip]);
 
