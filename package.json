@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "playwright test",
+    "test": "node tests/support/run-suite.mjs core",
+    "test:full": "node tests/support/run-suite.mjs full",
     "frames": "node tools/camera-mcp/cli.mjs frames",
     "clips": "node tools/camera-mcp/cli.mjs clips"
   },
