@@ -170,15 +170,15 @@ Console-foundation, haunt-engine and site-camera are implemented before this spe
   - [x] 8.5 Commit: Test the field chat story end to end
     - Stage `tests/fieldchat/` only.
 
-- [ ] 9. Final checkpoint
-  - [ ] 9.1 Run the whole suite and the build
+- [x] 9. Final checkpoint
+  - [x] 9.1 Run the whole suite and the build
     - Run `npm.cmd test` and `npm.cmd run build`, each redirected to a file under `.tmp/`, wait, then read the files; fix any failure in the code or test that causes it and rerun only after a fix.
     - Confirm `npm.cmd test` is still the only test script, runs silently with no sound, and starts no watch mode.
     - _Requirements: 28.12, 28.14, 28.15, 28.16_
-  - [ ] 9.2 Check the copy rules by reading
+  - [x] 9.2 Check the copy rules by reading
     - Read `src/story/fieldchat/` and `src/ui/chat/` for exclamation marks in widget copy, the word "ZOMBIE", text that instructs the Visitor, or text that calls Luis an AI, a character or a test; fix and commit if found.
     - _Requirements: 27.1, 27.2, 27.3, 27.4, 27.5, 27.8_
-  - [ ] 9.3 Commit: Finish the field chat checkpoint
+  - [x] 9.3 Commit: Finish the field chat checkpoint
     - Only if 9.1 or 9.2 changed files; stage those paths by name.
 
 ## Notes
