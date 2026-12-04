@@ -92,67 +92,67 @@ Conventions for every task below:
   - [x] 3.3 Commit: "Add the console story data"
     - _Requirements: 5.4, 5.6, 5.7_
 
-- [ ] 4. Store, persistence, batching and fresh start
-  - [ ] 4.1 Store core with update, batch and subscribe
+- [x] 4. Store, persistence, batching and fresh start
+  - [x] 4.1 Store core with update, batch and subscribe
     - `src/lib/state/store.ts`: all types of the design (`StoreState` with every field of requirement 6.8 at its normal value, `purgeExists`, `sharedModalRequest`, `dataReview`, `publishedAlerts`, `schemaVersion`), `INITIAL_STATE` built from the story seed and `INITIAL_SERIES_OVERLAY`, and `createStore` with `getState`, `update`, `batch`, `subscribe`.
     - `update` takes a producer over a draft implemented by hand (copy-on-write or `structuredClone`; no new dependency). `batch` applies calls in order against one working state, notifies and persists once, nests, and restores the entry state and rethrows on error. In development builds `update` throws when entered from inside a producer.
     - Declare `StoreState` as an interface so later specs extend it by declaration merging.
     - _Requirements: 6.1, 6.2, 6.6, 6.7, 6.8, 6.9_
-  - [ ] 4.2 Event log, notification and assessment helpers
+  - [x] 4.2 Event log, notification and assessment helpers
     - `logEvent` (IDs from EV-004817 in the format "EV-" plus six digits, explicit ID and time allowed, visitor-local HH:MM when no time is given, no engine counter touched, accepts all nineteen codes), `notify` (unread, optional stamp, action chosen from `NOTIFICATION_ACTIONS` by label) and `addAssessment` (writes the LDA Event under S-0013 with the item as station and the formatted amount as value, stores its ID, raises the total).
     - The initial state holds the Event EV-004812 and an empty ledger. The helpers work inside `batch` and never inside a producer.
     - _Requirements: 8.4, 8.5, 15.1, 15.2, 15.3, 15.4, 15.5, 15.6, 16.1, 16.2, 17.1, 17.2, 17.3, 17.4_
-  - [ ] 4.3 Persistence, `?fresh` and the boot order
+  - [x] 4.3 Persistence, `?fresh` and the boot order
     - `src/lib/state/persistence.ts`: `STORAGE_KEY = "dataops:v1"`, `persist` (one microtask debounce; never writes `sharedModalRequest`), `restore` (null on missing, unreadable or wrong-version data, never throws) and `applyFreshFlag`.
     - On the client before the first render: if `?fresh` is present clear the owned key, remove the parameter with `history.replaceState` keeping the hash, and start from the initial state; otherwise restore. Create the Store singleton from the result, wire `subscribe(persist)` after the first render, and let `Console` render only after boot.
     - _Requirements: 6.3, 6.4, 6.5, 7.1, 7.2, 7.3, 7.4_
-  - [ ] 4.4 Runbook progress helpers and selectors
+  - [x] 4.4 Runbook progress helpers and selectors
     - Functions `completeRunbookStep(n)`, `markStep5Done()` (the function Field_Chat will call), the step 9 handover mark and the derived count "N of 9" that excludes the step 9 mark by S-0001.
     - Selector hooks: `useStore`, assessments total, unread count, open ticket count, live values, current route helpers for later tasks.
     - _Requirements: 26.14, 26.15, 25.5, 6.6_
-  - [ ] 4.5 Commit: "Add the console store with persistence and fresh start"
+  - [x] 4.5 Commit: "Add the console store with persistence and fresh start"
     - _Requirements: 5.4, 5.6, 5.7_
 
-- [ ] 5. Action_Dispatcher seam
-  - [ ] 5.1 Dispatcher core
+- [x] 5. Action_Dispatcher seam
+  - [x] 5.1 Dispatcher core
     - `src/lib/state/action-dispatcher.ts` with the thirteen action names and `registerEventSpec`, `registerBaseHandler`, `registerInterceptor`, `registerRecordDoor`, `setGuard`, `dispatch`.
     - Dispatch order: guard (a refusal raises its optional Notification and stops with no Event), Interceptors (cancel or replace the outcome; `replaceOutcome` receives the written Event), `describe` of the EventSpec, exactly one Event written through `logEvent` under S-0013 or through the record door when one is registered, then the Base_Handler or the replacement.
     - Development builds throw when an action has no EventSpec; production no-ops. Navigation, opening a dialog and dismissing a Toast never go through `dispatch`.
     - _Requirements: 18.2, 18.3, 18.4, 18.5, 18.8_
-  - [ ] 5.2 Action registry and the dispatcher hook
+  - [x] 5.2 Action registry and the dispatcher hook
     - Export `useDispatcher()` and register at boot a placeholder EventSpec for the six actions the foundation does not handle (Undo purge RBK, Refresh frame CAM, Inlet clear VIS, Report obstruction VIS, chat Send AST, Revoke shared access LGO) with empty station, value and ref, and no Base_Handler for them. Later specs overwrite the spec and register the handler.
     - The seven actions the foundation owns register their EventSpec and Base_Handler in the page tasks below.
     - _Requirements: 18.1, 18.7_
-  - [ ] 5.3 Commit: "Add the action dispatcher seam"
+  - [x] 5.3 Commit: "Add the action dispatcher seam"
     - _Requirements: 5.4, 5.6, 5.7_
 
-- [ ] 6. Router, shell and smoke test
-  - [ ] 6.1 Hash router, console root and page stubs
+- [x] 6. Router, shell and smoke test
+  - [x] 6.1 Hash router, console root and page stubs
     - `src/lib/state/router.ts` with the eleven hashes, `currentRoute` (empty or unknown hash falls back to Overview) and `useRoute`.
     - `src/ui/Console.tsx` renders the Shell around a single lookup of the current Page component: no keep-alive, no hidden pages. Create the eleven files in `src/pages-console/`, each showing its page head (h1 26 px, weight 800, letter-spacing -0.03em) and subtitle from `copy.ts`; later tasks fill them in.
     - Fade each Page in over 0.35 s when it mounts. Toasts, dialogs and the chat panel render into an always-mounted portal root and exist in the DOM only while open or visible.
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.7, 39.7, 41.1_
-  - [ ] 6.2 Typing guard
+  - [x] 6.2 Typing guard
     - `src/lib/state/typing-guard.ts`: while a text field of the current Page has focus, Store changes re-render only the Shell and the Page update waits for blur; the Page subtree sits behind `React.memo` keyed on a page version that bumps on blur.
     - Containers for the Camera_Slot and Chat_Mount are never unmounted by this logic.
     - _Requirements: 14.1, 14.2, 14.3, 14.4_
-  - [ ] 6.3 Sidebar
+  - [x] 6.3 Sidebar
     - 252 px sticky full-height column with the gradient and radial glow, the 34 px conic logo mark with a white double-wave icon, "DataOps" with the long network name, the "Workspace" label, the ten items in order with the active item in a blue gradient with a 3 px glowing cyan bar and `aria-current="page"`.
     - Red glowing badges for open inquiries (Inbox) and unread Notifications; a gray Compliance badge with the formatted total while above $0; the footer text.
     - _Requirements: 12.2, 19.1, 19.2, 19.3, 19.4, 19.5, 19.6, 19.7, 19.8, 13.8, 42.6_
-  - [ ] 6.4 Top bar, clock chip and session menu
+  - [x] 6.4 Top bar, clock chip and session menu
     - Gradient bar with the breadcrumb "Westside Valley · <page>", the Clock_Chip ("Live HH:MM PST", pulsing dot, `setInterval` update within 1 s), the Notifications button with its badge, a "Field chat" button that calls an open function that Field_Chat registers (a no-op registry now) and the session button ("AN" avatar on #2e6ff2, "S-0013").
     - The session popover (270 px) shows the session text and a red "Log out" button that dispatches `logOut`; it closes on an outside press. With the shared-control flag show "S-0013 · shared", the appended session text and "Revoke shared access" (dispatches `revokeSharedAccess`). With the transferred-session flag show the #5925dc avatar, drop " · shared" and show the Store's session text.
     - Set `document.title` to the long title, or "DataOps · S-0001" while the shared-control flag is set.
     - _Requirements: 8.1, 8.2, 8.3, 8.6, 8.7, 20.1, 20.2, 20.3, 20.4, 20.5, 20.6, 20.7, 20.8, 20.9, 20.10, 20.11, 20.12, 20.13_
-  - [ ] 6.5 Contract banner and the chat mount
+  - [x] 6.5 Contract banner and the chat mount
     - Banner under the top bar on every page: hidden at $0; "Contract WV-2025-0417 has $X in assessments pending review." with a "Review" link to `#/compliance` below $4,800; solid red with the suffix " · above the 10% termination threshold" at $4,800 or more; the endgame banner text replaces it when the Store holds one.
     - `ChatMount`: an empty fixed container at the bottom right on every page and size.
     - _Requirements: 21.1, 21.2, 21.3, 21.4, 21.5, 24.1, 24.2, 24.3_
-  - [ ] 6.6 Write the smoke scenario
+  - [x] 6.6 Write the smoke scenario
     - `tests/smoke.spec.ts`: open with `?fresh`, check the parameter is gone from the URL with the hash kept, the Overview shows, then click every Sidebar item and check each time that its heading shows and the previous heading does not.
     - _Requirements: 7.2, 7.3, 44.7, 44.8, 44.9_
-  - [ ] 6.7 Commit: "Add the hash router and the console shell"
+  - [x] 6.7 Commit: "Add the hash router and the console shell"
     - _Requirements: 5.4, 5.6, 5.7_
 
 - [ ] 7. Toasts and the Notification_API
