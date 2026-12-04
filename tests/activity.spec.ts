@@ -36,7 +36,7 @@ test("actions add one row each under S-0013, newest first, and navigation adds n
   await nav.getByRole("link", { name: /^Notes/ }).click();
   await page.getByLabel("New note text").fill("a note");
   await page.getByRole("button", { name: "Save note" }).click();
-  await page.locator("[data-toast]").getByRole("button", { name: "Dismiss" }).click();
+  await page.locator("[data-toast]").filter({ hasText: "Note saved" }).getByRole("button", { name: "Dismiss" }).click();
 
   await nav.getByRole("link", { name: /^Activity log/ }).click();
   await nav.getByRole("link", { name: /^Overview/ }).click();
