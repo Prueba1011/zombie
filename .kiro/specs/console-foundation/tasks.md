@@ -11,7 +11,7 @@ Conventions for every task below:
 - Run npm as `npm.cmd` on this machine. Shell output is often lost, so redirect command output to a file under `.tmp/` (git-ignored), wait, then read the file. Do not rerun a command only because no output came back.
 - Copy, IDs, timings and amounts come from BRIEF.md through `src/story/`. Pages never hard-code story lines.
 - Tests drive the console in a real browser (Playwright, `msedge` with `chrome` fallback by launch, controlled clock, `?fresh` first). No unit tests of internal modules, no snapshots, no test-only routes, hooks or saved-state injection. Automated tests run silently.
-- Commits: local git on `main`, author Cindel Vega (already configured locally), one logical change, short imperative English subject, optional body, no co-author lines and no tool attribution. Stage specific paths by name, never `git add -A` or `git add .`, and never any environment file other than `.env.example`.
+- Commits: git on `main`, one logical change, short imperative English subject, optional body. Stage specific paths by name, never `git add -A` or `git add .`, and never any environment file other than `.env.example`.
 - Order note: the Action_Dispatcher seam is built before the shell and the pages (they dispatch through it), the story data files come before the store (its initial state is built from them), and the charts and the map come before the pages that show them.
 
 ## Tasks
@@ -54,7 +54,7 @@ Conventions for every task below:
     - Run `npm.cmd run build` and `npm.cmd test` with output redirected to `.tmp/scaffold-build.txt` and `.tmp/scaffold-test.txt`; fix any failure.
     - _Requirements: 1.5, 3.3, 8.6_
   - [x] 1.8 Verify the repository and commit
-    - Confirm the local repository is on `main` with no remote and that `user.name` is "Cindel Vega" and `user.email` is "111783841+Prueba1011@users.noreply.github.com".
+    - Confirm the repository is on `main`, that `.tmp/` and test output are ignored, and that `.env.example` is the only environment file tracked.
     - Commit: "Scaffold the Next.js console and test tooling".
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7_
 
@@ -377,7 +377,7 @@ Conventions for every task below:
     - Confirm `npm.cmd run dev` serves the console from one server and that only the scripts `dev`, `build`, `start` and `test` exist.
     - _Requirements: 1.5, 3.1, 3.2, 3.3, 3.4_
   - [x] 26.2 Check the repository state
-    - Check `git status` and the commit log: every commit is one logical change by Cindel Vega, no trailers, no environment file other than `.env.example` tracked, `.tmp/` and test output ignored.
+    - Check `git status` and the commit log: every commit is one logical change, no environment file other than `.env.example` tracked, `.tmp/` and test output ignored.
     - Commit any remaining change with a short imperative subject, staging specific paths.
     - _Requirements: 5.4, 5.5, 5.6, 5.7_
 

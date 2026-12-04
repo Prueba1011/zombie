@@ -7,7 +7,7 @@ Notes for every task:
 - All story copy, IDs, timings, clip names and the stage table live in `src/story/camera/`. Modules in `src/lib/camera/` and `src/ui/` import them and never inline a string.
 - Camera media (`public/cam/*.mp4`, `ref_day.gif`, `manifest.json`) is produced later by camera-media-pipeline. Build every feature so it works with the media missing.
 - Tests are behavior tests through the console's public interface in a real browser: Playwright with the controlled clock (`page.clock.install()` before `page.goto`), the field chat route stubbed, `msedge` first and `chrome` by launch fallback, and `?fresh` at the start of each scenario. Property scenarios use fast-check to drive the browser. There is no unit test of an internal module. The only script is `npm.cmd test`.
-- Each "Commit:" sub-task is one logical change on local `main`. Stage specific paths by name, never `git add -A` or `git add .`, never any environment file other than `.env.example`, and add no co-author or tool-attribution line. Write the git output to `.tmp/`.
+- Each "Commit:" sub-task is one logical change on `main`. Stage specific paths by name, never `git add -A` or `git add .`, and never any environment file other than `.env.example`. Write the git output to `.tmp/`.
 
 - [x] 1. Story data files
   - [x] 1.1 Add the typed camera story data under `src/story/camera/`

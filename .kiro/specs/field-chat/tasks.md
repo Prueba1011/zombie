@@ -184,7 +184,7 @@ Console-foundation, haunt-engine and site-camera are implemented before this spe
 ## Notes
 
 - Machine notes for every task: run npm as `npm.cmd`; shell output is often lost, so write command output to a file under `.tmp/` (git-ignored), wait, then read the file instead of rerunning.
-- Commits use local git on `main` with the author already configured (Cindel Vega), carry no co-author or tool-attribution lines, and stage specific paths only. Never stage `.env.local` or any environment file other than `.env.example`.
+- Commits use git on `main` and stage specific paths only. Never stage `.env.local` or any environment file other than `.env.example`.
 - Tests are required, not optional, and sit right after the features they check. They go through the Console in a real browser or the route over HTTP, never through an internal module.
 - Property numbers refer to the Correctness Properties of `design.md`.
 - Task 1.1 can change the names used in later tasks (the step-5 function, the Top_Bar open function); later tasks use the names that 1.1 settles.

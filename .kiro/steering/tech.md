@@ -33,9 +33,8 @@
 
 ## Commits
 
-- Local git repository on `main`, with no remote for now.
-- Cindel Vega is the only author of this project and of every commit.
-- Commit messages carry no co-author lines (no `Co-authored-by:` trailers) and no AI or tool attribution.
+- Git repository on `main`.
+- One logical change per commit, with a short imperative English subject and an optional body.
 
 ## Testing
 
