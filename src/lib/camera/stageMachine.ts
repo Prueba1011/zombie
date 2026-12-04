@@ -1,6 +1,7 @@
 import { scheduler } from "@/lib/engine/timerScheduler";
 import { store } from "@/lib/state/store";
 import { CAMERA_TIMER, STAGE_CLIPS, type CameraStage } from "@/story/camera/stages";
+import { openOrUpdateCameraAlert } from "./cameraAlert";
 import type { StageTimeKey } from "./storeSlice";
 import { startIntro } from "./videoPool";
 
@@ -77,7 +78,9 @@ export function moveStageTo(target: CameraStage): void {
     const from = STAGE_CLIPS[current];
     const to = STAGE_CLIPS[target];
     if (to.intro !== from.intro) startIntro(to.intro, to.hold);
-    // Call points for the alert, the notifications and the overrides are added by the tasks that own them.
+    // From stage 4 on the alert is open, and it reopens at stage 5 after an acknowledgement at stage 4.
+    if (target >= 4) openOrUpdateCameraAlert();
+    // Call points for the notifications and the overrides are added by the task that owns them.
     if (target >= 5) {
       scheduler.cancel(CAMERA_TIMER.stage5Earliest.name);
       scheduler.cancel(CAMERA_TIMER.stage5Forced.name);
