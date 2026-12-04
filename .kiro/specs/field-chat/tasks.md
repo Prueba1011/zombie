@@ -154,20 +154,20 @@ Console-foundation, haunt-engine and site-camera are implemented before this spe
   - [x] 7.6 Commit: Add the field chat route and its tests
     - Stage `src/app/api/field-chat/`, `next.config.ts`, `playwright.config.ts`, `tests/field-chat-route/` and `tests/support/` only.
 
-- [ ] 8. Full-story scenarios
-  - [ ] 8.1 Write the full timeline scenario with no clicks
+- [x] 8. Full-story scenarios
+  - [x] 8.1 Write the full timeline scenario with no clicks
     - `tests/fieldchat/timeline.spec.ts`: `?fresh`, one Stations visit, then clock advances only; the Beats in order, `hello` 1.5 s after the visit, the dark Beat 6 s after the last panic line, the typing state with no line for 6 s starting 7 s after the last dark line, the header "Terminal WV-03 · session S-0001" with its red dot, "I did it." and 2.5 s later "Check the sensors." with no typing state, and the camera's own stages in the same run.
     - _Requirements: 10.5, 10.6, 10.11, 10.12, 12.4, 12.5, 12.6, 15.2, 15.4, 15.5, 15.6, 28.6_
-  - [ ] 8.2 Write the forced-Takeover scenario
+  - [x] 8.2 Write the forced-Takeover scenario
     - Same file: a long reply queue keeps Luis typing when the 90 s path reaches stage 5; queued Beat lines vanish, shown lines stay, queued replies vanish at the Takeover, "I did it." follows.
     - _Requirements: 13.3, 13.4, 13.7, 15.11_
-  - [ ] 8.3 Write the reload scenario (Properties 3 and 4)
+  - [x] 8.3 Write the reload scenario (Properties 3 and 4)
     - `tests/fieldchat/reload.spec.ts`: queued lines continue without a duplicate, a pending reply is dropped, a pending silence step restarts with its full duration, the second Takeover line restarts with 2.5 s, the panel keeps its open state, no Notification or new message from the reload itself, no S-0001 line before the Takeover; a fast-check variant reloads at random moments.
     - _Requirements: 18.9, 25.1, 25.2, 25.3, 25.4, 25.5, 25.7, 25.8, 25.9, 28.10_
-  - [ ] 8.4 Write the camera-follow property scenario (Property 10)
+  - [x] 8.4 Write the camera-follow property scenario (Property 10)
     - `tests/fieldchat/camera-follow.property.spec.ts`: random Visitor messages during the Beats; stage 2 nine seconds after the last walk line and the sequence twelve seconds after the last who line, as the camera's analytics lines and Camera_Alert show them.
     - _Requirements: 6.11, 12.1, 12.2, 12.3, 13.1, 13.5_
-  - [ ] 8.5 Commit: Test the field chat story end to end
+  - [x] 8.5 Commit: Test the field chat story end to end
     - Stage `tests/fieldchat/` only.
 
 - [ ] 9. Final checkpoint
