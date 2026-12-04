@@ -21,6 +21,8 @@ export interface TimerRecord {
 export interface PurgeState {
   /** Tension at the Validate series that applied the Purge. */
   tensionAtValidate: number | null;
+  /** The VAL Event that applied the Purge. */
+  valEventId: string | null;
   holdClosed: boolean;
   undoAttempts: number;
   restoredAt0300: boolean;
@@ -79,6 +81,7 @@ export function createEngineState(): EngineState {
     miniScares: { inbox: false, dataReview: false, runbookUpdated: false, showReadings: false },
     purge: {
       tensionAtValidate: null,
+      valEventId: null,
       holdClosed: false,
       undoAttempts: 0,
       restoredAt0300: false,
