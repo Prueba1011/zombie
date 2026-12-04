@@ -1,7 +1,8 @@
 import { scheduler } from "@/lib/engine/timerScheduler";
 import { store } from "@/lib/state/store";
-import { CAMERA_TIMER, type CameraStage } from "@/story/camera/stages";
+import { CAMERA_TIMER, STAGE_CLIPS, type CameraStage } from "@/story/camera/stages";
 import type { StageTimeKey } from "./storeSlice";
+import { startIntro } from "./videoPool";
 
 export type { CameraStage };
 
@@ -72,8 +73,11 @@ export function moveStageTo(target: CameraStage): void {
       for (let stage = current + 1; stage <= target; stage += 1) draft.stageTimes[stage as StageTimeKey] = now;
       draft.cameraStage = target;
     });
-    // Call points for the intro, the alert, the notifications and the overrides are added by the
-    // tasks that own them.
+    // A stage with the same intro as the one before leaves the running intro or hold alone.
+    const from = STAGE_CLIPS[current];
+    const to = STAGE_CLIPS[target];
+    if (to.intro !== from.intro) startIntro(to.intro, to.hold);
+    // Call points for the alert, the notifications and the overrides are added by the tasks that own them.
     if (target >= 5) {
       scheduler.cancel(CAMERA_TIMER.stage5Earliest.name);
       scheduler.cancel(CAMERA_TIMER.stage5Forced.name);

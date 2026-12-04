@@ -1,4 +1,5 @@
 import { registerCameraTimerEffects, watchFieldChatSignals } from "./timers";
+import { bootPlayback, dropStaleIntroTimer, initVideoPool } from "./videoPool";
 
 export { subscribeStageReached } from "./interfaces";
 
@@ -13,6 +14,9 @@ export function registerSiteCamera(): void {
   if (registered) return;
   registered = true;
   registerCameraTimerEffects();
+  initVideoPool();
+  // The playback state is recomputed at every load: forget an intro timer saved by an earlier load.
+  dropStaleIntroTimer();
 }
 
 /**
@@ -23,4 +27,5 @@ export function bootSiteCamera(): void {
   if (booted) return;
   booted = true;
   watchFieldChatSignals();
+  bootPlayback();
 }
