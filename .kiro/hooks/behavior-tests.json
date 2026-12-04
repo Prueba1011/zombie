@@ -1,0 +1,17 @@
+{
+    "version":  "v1",
+    "hooks":  [
+                  {
+                      "name":  "Behavior tests",
+                      "description":  "After app source in src/ is saved: run the fast part of the suite (npm test runs Vitest once). Disabled until the app and its tests exist.",
+                      "trigger":  "PostFileSave",
+                      "matcher":  "(^|[\\\\/])src[\\\\/].*\\.(ts|tsx)$",
+                      "action":  {
+                                     "type":  "command",
+                                     "command":  "npm test"
+                                 },
+                      "timeout":  180,
+                      "enabled":  false
+                  }
+              ]
+}
