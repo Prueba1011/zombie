@@ -89,12 +89,13 @@ test("the facts follow the camera and the lines of Luis that were typed", async 
   await openPanel(page);
   const clock = new StoryClock(page);
 
-  // 7 s after the visit: stage 1, two hello lines typed, Luis still "driving".
+  // 7 s after the visit: stage 1 has released the beat walk, so Luis is "walking" while the
+  // last hello line is still being typed.
   await clock.to(7000);
   await sendAndSettle(page, fieldChat, "what do you see");
   expect(bodyOf(fieldChat.requests[0])).toMatchObject({
     facts: {
-      phase: "driving",
+      phase: "walking",
       camera_now: "a figure at the pole covering the sensor inlet",
       already_typed: [BEATS.hello[0], BEATS.hello[1]],
     },

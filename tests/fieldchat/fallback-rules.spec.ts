@@ -39,8 +39,8 @@ function referenceFallback(text: string, phase: Phase): string {
 }
 
 /**
- * The Phase changes when the last line of a beat appears, so a scenario reaches a Phase by moving
- * the clock until that line is in the log. The queue may hold replies ahead of the beats, which
+ * The Phase changes when a beat starts; a scenario reaches a Phase by moving
+ * the clock until the line is in the log. The queue may hold replies ahead of the beats, which
  * delays the lines, so the log and not a fixed time says where the story is.
  */
 const PHASE_ENDS: Record<Exclude<Phase, "driving">, { line: string; hintMs: (m: ReturnType<typeof storyModel>) => number }> = {

@@ -18,8 +18,8 @@ import {
   TRAPPED,
   typingShown,
 } from "../helpers/chat";
-import { clearBlockers, sendAndSettle } from "../helpers/chatFlow";
-import { logOut, pressModalButton, readActivity, readNotifications, startStory } from "../helpers/engine";
+import { clearBlockers } from "../helpers/chatFlow";
+import { logOut, pressModalButton, readActivity, readNotifications, showReadings, startStory } from "../helpers/engine";
 import { BROWSER_PROPERTY_TEST_TIMEOUT, engineParams } from "../helpers/fastcheck";
 
 // Scenario 9 and Property 8. After Log out the chat is the terminal of the trapped session: it shows
@@ -40,10 +40,12 @@ test("after Log out the terminal shows its labels, the waiting line and the clos
   await openPanel(page);
   const clock = new StoryClock(page);
 
-  // Luis is gone and S-0001 has the terminal. A message after the 8 s wait brings one line of S-0001, which is still typing.
+  // Luis is gone and S-0001 has the terminal. A recorded action after the 8 s wait brings one line
+  // of S-0001, which is still typing. (A message to Luis brings none.)
   await clock.to(model.gone + 9000);
   await clearBlockers(page);
-  await sendAndSettle(page, fieldChat, "are you there?", { expectRequest: false });
+  await showReadings(page, "2026-11-22", "S1");
+  if (!(await panelIsOpen(page))) await launcher(page).click();
   expect(await typingShown(page)).toBe(true);
   const before = await readLog(page);
   expect(before.map((line) => line.text)).not.toContain(POOL_LINE);

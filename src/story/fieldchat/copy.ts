@@ -35,4 +35,6 @@ export const CHAT_COPY = {
     `Field chat, ${count} unread ${count === 1 ? "message" : "messages"}`,
   /** The visible and announced text of a typing state. */
   typingText: "typing…",
+  /** Who types in the log's typing row once S-0001 holds the terminal. */
+  terminalName: "Terminal WV-03",
 } as const;

@@ -6,17 +6,18 @@ import { CHAT_COPY } from "@/story/fieldchat/copy";
 import styles from "./chat.module.css";
 
 /**
- * The Intro_Line and every message, as plain text. It exists only while the panel is open. It is a
- * polite live region, so each new message is announced.
+ * The Intro_Line and every message, as plain text, then a typing row while someone types. It
+ * exists only while the panel is open. It is a polite live region, so each new message is
+ * announced; the typing row is hidden from it, as the header already says who is typing.
  */
-export function ChatLog({ log }: { log: readonly ChatMessage[] }) {
+export function ChatLog({ log, typingName }: { log: readonly ChatMessage[]; typingName: string | null }) {
   const ref = useRef<HTMLDivElement>(null);
 
   // On open, and whenever a message arrives, the log shows its last message.
   useLayoutEffect(() => {
     const element = ref.current;
     if (element) element.scrollTop = element.scrollHeight;
-  }, [log.length]);
+  }, [log.length, typingName]);
 
   return (
     <div
@@ -48,6 +49,12 @@ export function ChatLog({ log }: { log: readonly ChatMessage[] }) {
           </div>
         );
       })}
+      {typingName ? (
+        <div className={`${styles.message} ${styles.message_left}`} data-chat-typing="" aria-hidden="true">
+          <div className={styles.meta}>{typingName}</div>
+          <div className={`${styles.bubble} ${styles.bubble_left}`}>{CHAT_COPY.typingText}</div>
+        </div>
+      ) : null}
     </div>
   );
 }

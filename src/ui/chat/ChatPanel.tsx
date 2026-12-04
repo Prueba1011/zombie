@@ -1,7 +1,7 @@
 "use client";
 
 import { closeChat } from "@/lib/fieldchat/openChat";
-import { chatMode, statusLine } from "@/lib/fieldchat/selectors";
+import { chatMode, statusLine, typingActive } from "@/lib/fieldchat/selectors";
 import type { StoreState } from "@/lib/state/store";
 import { CHAT_COPY } from "@/story/fieldchat/copy";
 import { ChatComposer } from "./ChatComposer";
@@ -25,7 +25,10 @@ export function ChatPanel({ state }: { state: StoreState }) {
     >
       <div className={styles.bar} aria-hidden="true" />
       <ChatHeader statusText={status.text} dot={status.dot} onClose={closeChat} />
-      <ChatLog log={state.fieldChat.log} />
+      <ChatLog
+        log={state.fieldChat.log}
+        typingName={typingActive(state) ? (chatMode(state) === "normal" ? CHAT_COPY.luisName : CHAT_COPY.terminalName) : null}
+      />
       <ChatComposer mode={chatMode(state)} />
     </section>
   );

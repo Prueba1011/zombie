@@ -20,8 +20,23 @@ interface PendingRequest {
 const pending = new Map<number, PendingRequest>();
 let nextRequestId = 1;
 
-/** A result that arrives in the Silent_Window, after the Takeover or after the Transfer is dropped. */
+// A page that is unloading aborts its requests. That abort is not a failure of the route: a reload
+// drops a reply that is still on its way, with no fallback.
+let unloading = false;
+if (typeof window !== "undefined") {
+  const markUnloading = () => {
+    unloading = true;
+  };
+  window.addEventListener("pagehide", markUnloading);
+  window.addEventListener("beforeunload", markUnloading);
+}
+
+/**
+ * A result that arrives in the Silent_Window, after the Takeover, after the Transfer or while the
+ * page unloads is dropped.
+ */
 function resultIsDropped(): boolean {
+  if (unloading) return true;
   const state = store.getState();
   return state.transferredSession.active || state.takeoverTime !== null || silentWindowOpen(state);
 }

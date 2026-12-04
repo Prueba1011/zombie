@@ -77,6 +77,8 @@ export async function keepLuisTalking(page: Page, stub: FieldChatStub): Promise<
   await openPanel(page);
   stub.respond(LONG_REPLY);
   for (const text of ["one", "two", "three"]) await sendAndSettle(page, stub, text);
+  // The messages are recorded actions, so the ladder may have opened the handoff dialog.
+  await dismissHandoff(page);
   await closePanel(page);
 }
 

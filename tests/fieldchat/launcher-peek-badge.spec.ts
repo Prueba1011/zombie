@@ -49,8 +49,8 @@ test("on a wide viewport the launcher shows its text, and a new line shows the b
   await expect(badge(page)).toHaveCount(0);
   await expect(peek(page)).toHaveCount(0);
   await expect(chatInput(page)).toBeFocused();
-  const box = await panel(page).boundingBox();
-  expect(box?.width).toBe(410);
+  // Measured once the opening animation has settled.
+  await expect.poll(async () => (await panel(page).boundingBox())?.width).toBe(410);
 });
 
 test("a line that arrives while the panel is open leaves the badge off, and closing starts the count again", async ({ page }) => {
@@ -80,9 +80,13 @@ test("on an 820 px viewport the launcher shows only the avatar and the panel is 
   await expect(launcher(page).getByText("LO", { exact: true })).toBeVisible();
 
   await launcher(page).click();
+  // Measured once the opening animation has settled.
+  await expect.poll(async () => Math.round((await panel(page).boundingBox())?.height ?? 0)).toBeGreaterThanOrEqual(0.7 * 800 - 2);
   const box = await panel(page).boundingBox();
   expect(box).not.toBeNull();
-  expect(box!.width).toBe(820);
+  // Full width: the whole viewport, less a vertical scrollbar when the page has one.
+  expect(box!.width).toBeGreaterThanOrEqual(820 - 16);
+  expect(box!.width).toBeLessThanOrEqual(820);
   expect(Math.abs(box!.height - 0.7 * 800)).toBeLessThanOrEqual(2);
 });
 
@@ -136,7 +140,8 @@ test("the unread count and the peek card follow the lines that arrived while the
         const peekShown = !open && (unread > 0 || typing);
         if (peekShown) {
           await expect(peek(page)).toBeVisible();
-          await expect(page.locator("[data-chat-peek-text]")).toHaveText(typing ? "typing…" : lines[lines.length - 1].text);
+          // An unread line keeps its text on the card; "typing…" shows only when nothing is unread.
+          await expect(page.locator("[data-chat-peek-text]")).toHaveText(unread > 0 ? lines[lines.length - 1].text : "typing…");
         } else {
           await expect(peek(page)).toHaveCount(0);
         }

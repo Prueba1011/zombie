@@ -3,13 +3,16 @@ import { CHAT_COPY } from "@/story/fieldchat/copy";
 import { formatHHMM, nowMs } from "./clock";
 import type { ChatMode, Phase } from "./types";
 
-/** The Phase of Luis, from the ends of the beats. Requirement 14.1. */
+/**
+ * The Phase of Luis, from the starts of the beats: a message sent while he types a beat already
+ * carries the Phase of that beat. Requirement 14.1.
+ */
 export function phaseOf(state: StoreState): Phase {
-  const ended = state.fieldChat.beats.ended;
-  if (ended.panic !== undefined) return "hiding";
-  if (ended.who !== undefined) return "at_van";
-  if (ended.walk !== undefined) return "walking";
-  if (ended.hello !== undefined) return "parked";
+  const started = state.fieldChat.beats.released;
+  if (started.panic !== undefined) return "hiding";
+  if (started.who !== undefined) return "at_van";
+  if (started.walk !== undefined) return "walking";
+  if (started.hello !== undefined) return "parked";
   return "driving";
 }
 
@@ -47,15 +50,19 @@ export function peekModel(state: StoreState): { nameLine: string; text: string }
   const typing = typingActive(state);
   if (chat.unread <= 0 && !typing) return null;
 
+  // An unread line shows its text, so the card always carries the latest line; the typing state
+  // shows only while nothing new is waiting to be read.
+  if (chat.unread > 0) {
+    for (let index = chat.log.length - 1; index >= 0; index -= 1) {
+      const message = chat.log[index];
+      if (message.sender === "luis") {
+        return { nameLine: `${CHAT_COPY.luisName} · ${message.time}`, text: message.text };
+      }
+    }
+  }
   if (typing) {
     const text = chatMode(state) === "takeover" ? CHAT_COPY.status.takeoverTyping : CHAT_COPY.typingText;
     return { nameLine: `${CHAT_COPY.luisName} · ${formatHHMM(nowMs())}`, text };
-  }
-  for (let index = chat.log.length - 1; index >= 0; index -= 1) {
-    const message = chat.log[index];
-    if (message.sender === "luis") {
-      return { nameLine: `${CHAT_COPY.luisName} · ${message.time}`, text: message.text };
-    }
   }
   return null;
 }
