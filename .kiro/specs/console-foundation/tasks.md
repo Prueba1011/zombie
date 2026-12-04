@@ -58,38 +58,38 @@ Conventions for every task below:
     - Commit: "Scaffold the Next.js console and test tooling".
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7_
 
-- [ ] 2. Data layer: readings, AQI, money, validator, live values
-  - [ ] 2.1 Station catalogue, readings access and the Effective_Series
+- [x] 2. Data layer: readings, AQI, money, validator, live values
+  - [x] 2.1 Station catalogue, readings access and the Effective_Series
     - `src/story/stations.ts`: the seven stations with code, neighborhood, site, installed date, status text and coordinates from BRIEF section 2.
     - `src/lib/data/readings.ts`: the types, the JSON module import, `effectiveSeries(overlay, station, day)` returning hour, value, originalValue and status, and `INITIAL_SERIES_OVERLAY` with S6 11/28 hours 6, 7, 8 as S7-channel and hour 19 as 52.3.
     - With an empty overlay the Effective_Series equals the Readings_Data.
     - _Requirements: 1.6, 2.1, 9.1, 9.2, 9.6, 9.7, 10.13_
-  - [ ] 2.2 AQI classification and money formatting
+  - [x] 2.2 AQI classification and money formatting
     - `src/lib/data/aqi.ts`: the six bands with inclusive upper bounds (9.0, 35.4, 55.4, 125.4, 225.4, unbounded), the six colors, `classify`, `colorOf`, `NAAQS_24H = 35`.
     - `src/lib/data/money.ts`: `formatMoney` (dollar sign, comma thousands, no cents) and `parseMoney`.
     - _Requirements: 9.3, 9.4, 9.5, 9.8, 12.1, 12.3_
-  - [ ] 2.3 Series validator
+  - [x] 2.3 Series validator
     - `src/lib/data/validator.ts`: `seriesCheck(day, station)` on the Effective_Series using integer-hundredths arithmetic and half-up rounding to one decimal, validity at 18 or more hours, the repeated-value run flag (3 or more equal consecutive present values), the spike flag (12 or more hours, strictly above 1.8 times the median, even-count median as the average of the two middle values) and the S7-channel source line for S6 11/28.
     - Also export a function that renders the result as the exact report lines of the requirement.
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.5, 10.6, 10.7, 10.8, 10.9, 10.10, 10.11, 10.12, 10.14_
-  - [ ] 2.4 Live values and the Resident_Step reducer
+  - [x] 2.4 Live values and the Resident_Step reducer
     - `src/lib/data/liveValues.ts`: initial values (S1 31, S2 27, S3 22, S4 34, S5 26, S6 38), the five step lists, `applyResidentStep` (pure, monotonic, capped at the last value) and `networkPM25` (mean of S1 to S5 to one decimal without a trailing zero).
     - Nothing in the foundation triggers a step; haunt-engine does.
     - _Requirements: 11.1, 11.2, 11.3, 11.4, 11.6, 11.7_
-  - [ ] 2.5 Commit: "Add the readings, AQI, validator and live value modules"
+  - [x] 2.5 Commit: "Add the readings, AQI, validator and live value modules"
     - _Requirements: 5.4, 5.6, 5.7_
 
-- [ ] 3. Story data files
-  - [ ] 3.1 Schedule B, runbook, legend and codes
+- [x] 3. Story data files
+  - [x] 3.1 Schedule B, runbook, legend and codes
     - `src/story/scheduleB.ts`: the five rows with item, conduct and amount text.
     - `src/story/runbook.ts`: the nine step texts word for word, the module name of each step and which steps have an "Open" button and its target.
     - `src/story/eventCodeLegend.ts`: the nineteen Event_Codes and the legend string of the Activity log.
     - _Requirements: 2.4, 2.5, 26.5, 26.7, 35.8, 36.6_
-  - [ ] 3.2 Seed content and the copy file
+  - [x] 3.2 Seed content and the copy file
     - `src/story/seed.ts`: the initial Event EV-004812, the S-0012 note with its meta and text, the closed ticket #2033.
     - `src/story/copy.ts`: every page head and subtitle, button label, placeholder, result-block template, banner text, footer text and Overview/Compliance/Runbook text this spec shows, in calm US English with no exclamation marks, using only the network's long name.
     - _Requirements: 2.4, 2.5, 15.4, 32.4, 34.6, 43.1, 43.5_
-  - [ ] 3.3 Commit: "Add the console story data"
+  - [x] 3.3 Commit: "Add the console story data"
     - _Requirements: 5.4, 5.6, 5.7_
 
 - [ ] 4. Store, persistence, batching and fresh start
