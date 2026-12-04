@@ -1,5 +1,6 @@
 import { createCameraSlice } from "@/lib/camera/storeSlice";
 import { createEngineSlice } from "@/lib/engine/storeSlice";
+import { createFieldChatSlice } from "@/lib/fieldchat/storeSlice";
 import { INITIAL_LIVE_VALUES } from "@/lib/data/liveValues";
 import { INITIAL_SERIES_OVERLAY, REPORT_DAY } from "@/lib/data/readings";
 import { FIRST_GENERATED_EVENT_SEQ, SEED_EVENT, SEED_NOTE_S0012, SEED_TICKET } from "@/story/seed";
@@ -42,6 +43,7 @@ export function createInitialState(): StoreState {
 
     ...createEngineSlice(),
     ...createCameraSlice(),
+    ...createFieldChatSlice(),
 
     schemaVersion: 1,
   };
