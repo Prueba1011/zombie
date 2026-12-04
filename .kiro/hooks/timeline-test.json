@@ -1,16 +1,16 @@
 {
-    "version":  "v1",
-    "hooks":  [
-                  {
-                      "name":  "Timeline test",
-                      "description":  "When the agent finishes a turn: run the browser timeline scenario (Playwright, long timeout). Exit 1 hands the failure back to the agent. Disabled until the app and its tests exist. Adjust --grep to the real test name.",
-                      "trigger":  "Stop",
-                      "action":  {
-                                     "type":  "command",
-                                     "command":  "npm run test:e2e -- --grep \"[Tt]imeline\""
-                                 },
-                      "timeout":  900,
-                      "enabled":  false
-                  }
-              ]
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Timeline test",
+      "description": "When the agent finishes a turn: run the browser timeline scenario, from the first Stations visit to the Takeover with no clicks (Playwright, long timeout). Exit 1 hands the failure back to the agent.",
+      "trigger": "Stop",
+      "action": {
+        "type": "command",
+        "command": "npx playwright test tests/fieldchat/timeline.spec.ts --project=console"
+      },
+      "timeout": 900,
+      "enabled": true
+    }
+  ]
 }

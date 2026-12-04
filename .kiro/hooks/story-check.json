@@ -1,16 +1,16 @@
 {
-    "version":  "v1",
-    "hooks":  [
-                  {
-                      "name":  "Story check",
-                      "description":  "After a story file in src/story/ is saved: compare it with the story in BRIEF.md (IDs, times, amounts, names, order of beats and camera stages) and report each mismatch with file and line. Report only; edits nothing. Disabled until the app exists.",
-                      "trigger":  "PostFileSave",
-                      "matcher":  "(^|[\\\\/])src[\\\\/]story[\\\\/]",
-                      "action":  {
-                                     "type":  "agent",
-                                     "prompt":  "A story file was just saved. Compare it with the story in BRIEF.md: IDs, times, amounts, names, the order of the beats and the camera stages (sections 2, 5 to 9 and the camera section). Report every mismatch as `file:line - expected vs found`, or say there are none. Report only: do not edit any file."
-                                 },
-                      "enabled":  false
-                  }
-              ]
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Story check",
+      "description": "After a story file in src/story/ is saved: compare it with the story in BRIEF.md (IDs, times, amounts, names, order of beats and camera stages) and report each mismatch with file and line. Report only; edits nothing.",
+      "trigger": "PostFileSave",
+      "matcher": "(^|[\\\\/])src[\\\\/]story[\\\\/]",
+      "action": {
+        "type": "agent",
+        "prompt": "A story file was just saved. Compare it with the story in BRIEF.md: IDs, times, amounts, names, the order of the beats and the camera stages (sections 2, 5 to 9 and the camera section). Report every mismatch as `file:line - expected vs found`, or say there are none. Report only: do not edit any file."
+      },
+      "enabled": true
+    }
+  ]
 }
