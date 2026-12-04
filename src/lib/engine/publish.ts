@@ -1,6 +1,6 @@
 import { classify } from "@/lib/data/aqi";
 import { REPORT_DAY, type StationCode } from "@/lib/data/readings";
-import { seriesCheckWith } from "@/lib/data/validator";
+import { formatMean, seriesCheckWith } from "@/lib/data/validator";
 import type { InterceptorContext } from "@/lib/state/action-dispatcher";
 import { completeRunbookStep } from "@/lib/state/runbook";
 import { store, type ResultBlock } from "@/lib/state/store";
@@ -43,7 +43,7 @@ export function onPublishAlert(ctx: InterceptorContext): void {
       }
 
       const check = seriesCheckWith(state.seriesOverlay, REPORT_DAY, station);
-      const mean = check.valid && check.dailyMean !== undefined ? String(check.dailyMean) : "—";
+      const mean = formatMean(check);
       const category = check.valid && check.dailyMean !== undefined ? classify(check.dailyMean) : "—";
       const lines = [ALERTS_PAGE.published(event.id, station, mean, check.hoursWithData, category)];
       if (requiresCode) {

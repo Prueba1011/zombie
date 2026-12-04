@@ -11,7 +11,8 @@ export const AREA_LABEL = "Westside Valley";
 
 export const SIDEBAR = {
   workspaceLabel: "Workspace",
-  footer: "All systems normal · Ingest healthy · 6 of 7 stations · last sync 11/29 06:00 PST",
+  footerTitle: "All systems normal",
+  footer: "Ingest healthy · 6 of 7 stations · last sync 11/29 06:00 PST",
 };
 
 export type PageId =
@@ -96,7 +97,7 @@ export const TOP_BAR = {
 
 export const BANNER = {
   pending: (total: string) => `Contract WV-2025-0417 has ${total} in assessments pending review.`,
-  thresholdSuffix: " · above the 10% termination threshold",
+  aboveThreshold: (total: string) => `Contract WV-2025-0417 has ${total} in assessments · above the 10% termination threshold.`,
   review: "Review",
 };
 
@@ -204,8 +205,12 @@ export const ALERTS_PAGE = {
   stationLabel: "Station",
   codeLabel: "Release code",
   codePlaceholder: "if required",
+  publishTitle: "Publish",
   publish: "Publish alert",
   previewTitle: "Preview",
+  /** The preview always shows S6, the station of the daily alert. */
+  previewStation: "S6" as const,
+  previewSub: "S6 · 11/28",
   previewHeader: "Community Air Alert · text message",
   unit: "24-h PM2.5 · µg/m³",
   notEnough: "Not enough data",

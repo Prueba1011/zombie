@@ -2,7 +2,7 @@ import { formatMoney } from "@/lib/data/money";
 import { openTicketCount, unreadCount } from "@/lib/state/hooks";
 import { assessmentsTotal, type StoreState } from "@/lib/state/store";
 import { NAV_ITEMS, NETWORK_LONG_NAME, SIDEBAR, type PageId, ACCESSIBILITY } from "@/story/copy";
-import { WaveIcon } from "./icons";
+import { NavIcon, WaveIcon } from "./icons";
 import styles from "./shell.module.css";
 
 export function Sidebar({ state, active }: { state: StoreState; active: PageId }) {
@@ -35,7 +35,10 @@ export function Sidebar({ state, active }: { state: StoreState; active: PageId }
               className={`${styles.navItem} ${isActive ? styles.navItemActive : ""}`}
               aria-current={isActive ? "page" : undefined}
             >
-              <span>{item.label}</span>
+              <span className={styles.navLabel}>
+                <NavIcon page={item.id} />
+                {item.label}
+              </span>
               {badge ? (
                 <span className={`${styles.badge} ${badge.gray ? styles.badgeGray : ""}`} data-badge={item.id}>
                   {badge.text}
@@ -45,7 +48,13 @@ export function Sidebar({ state, active }: { state: StoreState; active: PageId }
           );
         })}
       </nav>
-      <div className={styles.sidebarFooter}>{SIDEBAR.footer}</div>
+      <div className={styles.sidebarFooter}>
+        <b className={styles.sidebarFooterTitle}>
+          <span className={styles.liveDot} aria-hidden="true" />
+          {SIDEBAR.footerTitle}
+        </b>
+        {SIDEBAR.footer}
+      </div>
     </aside>
   );
 }

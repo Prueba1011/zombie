@@ -3,7 +3,7 @@
 import { useId, useState } from "react";
 import { classify } from "@/lib/data/aqi";
 import { REPORT_DAY, STATIONS, type StationCode } from "@/lib/data/readings";
-import { seriesCheckWith } from "@/lib/data/validator";
+import { formatMean, seriesCheckWith } from "@/lib/data/validator";
 import { dispatch } from "@/lib/state/action-dispatcher";
 import { usePageState } from "@/lib/state/hooks";
 import { ALERTS_PAGE, PAGE_HEADS } from "@/story/copy";
@@ -20,7 +20,7 @@ export default function AlertsPage() {
   const [station, setStation] = useState<StationCode>("S6");
   const [code, setCode] = useState("");
 
-  const check = seriesCheckWith(state.seriesOverlay, REPORT_DAY, station);
+  const check = seriesCheckWith(state.seriesOverlay, REPORT_DAY, ALERTS_PAGE.previewStation);
   const mean = check.valid && check.dailyMean !== undefined ? check.dailyMean : null;
   const flagged = mean !== null && mean > 35.4;
   const result = state.pageResults.alerts;
@@ -29,7 +29,7 @@ export default function AlertsPage() {
     <>
       <PageHead title={head.title} subtitle={head.subtitle} />
       <div className={styles.alertsGrid}>
-        <Card>
+        <Card title={ALERTS_PAGE.publishTitle}>
           <div className={styles.controls} style={{ flexDirection: "column", alignItems: "stretch" }}>
             <div className={uiStyles.field}>
               <label htmlFor={stationId}>{ALERTS_PAGE.stationLabel}</label>
@@ -71,13 +71,13 @@ export default function AlertsPage() {
           ) : null}
         </Card>
 
-        <Card title={ALERTS_PAGE.previewTitle} sub={`${station} · 11/28`}>
-          <div className={styles.phone} data-preview={station}>
+        <Card title={ALERTS_PAGE.previewTitle} sub={ALERTS_PAGE.previewSub}>
+          <div className={styles.phone} data-preview={ALERTS_PAGE.previewStation}>
             <div className={styles.phoneHead}>{ALERTS_PAGE.previewHeader}</div>
             {mean !== null ? (
               <>
                 <div className={styles.phoneMean} data-preview-mean="">
-                  {mean}
+                  {formatMean(check)}
                 </div>
                 <div>
                   <CategoryPill category={classify(mean)} />

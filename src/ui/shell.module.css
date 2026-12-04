@@ -116,11 +116,26 @@
 }
 .sidebarFooter {
   margin-top: auto;
-  padding: 14px 10px 0;
-  font-size: 11.5px;
+  padding: 12px;
+  font-size: 12px;
   line-height: 1.5;
   color: var(--chrome-dim);
-  border-top: 1px solid var(--chrome-line);
+  border: 1px solid var(--chrome-line);
+  border-radius: 12px;
+  background: rgba(148, 163, 184, 0.04);
+}
+.sidebarFooterTitle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 2px;
+  font-size: 12.5px;
+  color: #e2e8f0;
+}
+.navLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
 }
 
 /* Main column */
@@ -135,7 +150,8 @@
 .topBar {
   position: sticky;
   top: 0;
-  z-index: 30;
+  /* Above the field chat (40), so the session menu and Log out stay reachable with the chat open. */
+  z-index: 45;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -194,6 +210,7 @@
 .topButton {
   position: relative;
   display: inline-flex;
+  white-space: nowrap;
   align-items: center;
   gap: 8px;
   padding: 6px 12px;
@@ -275,6 +292,8 @@
   max-width: var(--content-max-width);
   margin: 0 auto;
   padding: var(--content-padding-y) var(--content-padding-x);
+  /* Room under the last card for the floating field chat launcher. */
+  padding-bottom: 120px;
 }
 .page {
   display: flex;
@@ -336,14 +355,20 @@
     display: none;
   }
   .topBar {
-    padding: 0 14px;
+    height: auto;
+    min-height: 56px;
+    flex-wrap: wrap;
+    padding: 13px 14px;
     gap: 8px;
   }
   .topActions {
     gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    min-width: 0;
   }
   .content {
-    padding: 18px 14px;
+    padding: 18px 14px 140px;
   }
   .banner {
     padding: 10px 14px;

@@ -37,7 +37,7 @@ test("at 800 px the sidebar becomes a top nav without its label and footer, and 
   const nav = page.getByRole("navigation", { name: "Main navigation" });
   await expect(nav.getByRole("link", { name: /^Overview/ })).toBeVisible();
   await expect(page.getByText("Workspace", { exact: true })).toBeHidden();
-  await expect(page.getByText("All systems normal · Ingest healthy")).toBeHidden();
+  await expect(page.getByText("Ingest healthy · 6 of 7 stations")).toBeHidden();
 
   const grid = page.locator('[data-kpi="network"]').locator("..");
   expect(columnCount(await grid.evaluate((el) => getComputedStyle(el).gridTemplateColumns))).toBe(1);
@@ -61,7 +61,8 @@ test("at 800 px a toast sits in the page flow and stays until it is dismissed", 
   await openFresh("/notes");
   await page.getByLabel("New note text").fill("narrow screen");
   await page.getByRole("button", { name: "Save note" }).click();
-  const toast = page.locator("[data-toast]");
+  // The save may also release story notifications; this test follows the toast of the note.
+  const toast = page.locator("[data-toast]").filter({ hasText: "Note saved" });
   await expect(toast).toHaveCount(1);
   const region = page.locator('[role="status"]');
   expect(await region.evaluate((el) => getComputedStyle(el).position)).toBe("static");

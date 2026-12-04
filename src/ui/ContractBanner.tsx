@@ -19,8 +19,7 @@ export function ContractBanner({ state }: { state: StoreState }) {
   return (
     <div className={`${styles.banner} ${red ? styles.bannerRed : ""}`} data-banner="contract">
       <span>
-        {BANNER.pending(formatMoney(total))}
-        {red ? BANNER.thresholdSuffix : ""}
+        {red ? BANNER.aboveThreshold(formatMoney(total)) : BANNER.pending(formatMoney(total))}
       </span>
       <a href="#/compliance" className={styles.bannerLink}>
         {BANNER.review}

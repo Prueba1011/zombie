@@ -36,6 +36,11 @@ function hundredths(value: number): number {
  * Evaluates the Effective_Series of a station and day. Sums and the median use integer
  * hundredths so the same series always gives the same answer.
  */
+/** A daily mean as the console prints it, always with one decimal ("45.0"), or "—" when there is none. */
+export function formatMean(check: Pick<SeriesCheckResult, "valid" | "dailyMean">): string {
+  return check.valid && check.dailyMean !== undefined ? check.dailyMean.toFixed(1) : "—";
+}
+
 export function seriesCheckWith(overlay: SeriesOverlay, day: DayString, station: StationCode): SeriesCheckResult {
   const hours = effectiveSeries(overlay, station, day);
   const present = hours.filter((h): h is typeof h & { value: number } => h.value !== null);
@@ -110,7 +115,7 @@ export function reportLines(result: SeriesCheckResult): string[] {
   if (result.valid) {
     lines.push(`Series ${label}: valid · ${result.hoursWithData} of 24 hours with data.`);
     lines.push(
-      `Daily mean ${result.dailyMean} µg/m³ · 24-h NAAQS ${NAAQS_24H} · AQI ${result.aqiCategory}.`,
+      `Daily mean ${formatMean(result)} µg/m³ · 24-h NAAQS ${NAAQS_24H} · AQI ${result.aqiCategory}.`,
     );
   } else {
     lines.push(`Series ${label}: not valid · ${result.hoursWithData} of 24 hours with data (minimum ${MIN_VALID_HOURS}).`);

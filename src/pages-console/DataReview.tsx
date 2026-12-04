@@ -12,7 +12,7 @@ import {
   type DayString,
   type StationCode,
 } from "@/lib/data/readings";
-import { seriesCheckWith } from "@/lib/data/validator";
+import { formatMean, seriesCheckWith } from "@/lib/data/validator";
 import { dispatch } from "@/lib/state/action-dispatcher";
 import { usePageState } from "@/lib/state/hooks";
 import type { ActionName, ResultBlock as ResultBlockData } from "@/lib/state/store";
@@ -56,6 +56,7 @@ export default function DataReviewPage() {
   const results: Array<{ key: string; block: ResultBlockData; label: string }> = [];
   if (review.validatorResult) results.push({ key: "validator", block: review.validatorResult, label: "Validator report" });
   if (review.purgeResult) results.push({ key: "purge", block: review.purgeResult, label: "Purge result" });
+  if (review.undoResult) results.push({ key: "undo", block: review.undoResult, label: "Undo result" });
   if (review.exportResult) results.push({ key: "export", block: review.exportResult, label: "Export result" });
 
   const showCharts = review.revealed || results.some((r) => r.block.showsCharts);
@@ -80,7 +81,7 @@ export default function DataReviewPage() {
   } else {
     const hours = effectiveSeries(state.seriesOverlay, shownStation, shownDay);
     const check = seriesCheckWith(state.seriesOverlay, shownDay, shownStation);
-    const mean = check.valid && check.dailyMean !== undefined ? String(check.dailyMean) : "—";
+    const mean = formatMean(check);
     charts = (
       <div className={styles.chartsGrid}>
         <Card title={`${shownStation} · ${longDay}`} sub={DATA_REVIEW.barSub}>
@@ -153,7 +154,6 @@ export default function DataReviewPage() {
           </div>
           <div className={styles.buttonRow}>
             <Button
-              variant="primary"
               onClick={() => {
                 setNotice(null);
                 dispatch("showReadings", payload);
@@ -162,6 +162,7 @@ export default function DataReviewPage() {
               {DATA_REVIEW.showReadings}
             </Button>
             <Button
+              variant="primary"
               onClick={() => {
                 if (station === "ALL") {
                   setNotice(DATA_REVIEW.selectOneStation);

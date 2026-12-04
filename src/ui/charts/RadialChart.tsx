@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { bandOf } from "@/lib/data/aqi";
 import type { EffectiveHour } from "@/lib/data/readings";
 import styles from "./charts.module.css";
@@ -31,24 +32,45 @@ function wedge(hour: number, value: number): string {
 
 /** A 24-hour radial profile with rings at 35 and 55.4 and the mean in the center. */
 export function RadialChart({ hours, mean, label }: { hours: EffectiveHour[]; mean: string; label: string }) {
+  const uid = useId().replace(/:/g, "");
   return (
     <svg className={styles.chart} viewBox={`0 0 ${SIZE} ${SIZE}`} role="img" aria-label={label} style={{ maxWidth: 320, margin: "0 auto" }}>
+      <defs>
+        <pattern id={`${uid}-violet`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="#ede9fe" />
+          <rect width="3" height="6" fill="#7c3aed" />
+        </pattern>
+        <pattern id={`${uid}-gray`} width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="6" height="6" fill="#f1f5f9" />
+          <rect width="3" height="6" fill="#94a3b8" />
+        </pattern>
+      </defs>
       <circle cx={C} cy={C} r={radiusOf(35)} fill="none" stroke="#dc2626" strokeWidth={1.2} strokeDasharray="4 4" />
       <circle cx={C} cy={C} r={radiusOf(55.4)} fill="none" stroke="#94a3b8" strokeWidth={1} strokeDasharray="3 4" />
       {hours.map((h) => {
-        const shown = h.value ?? (h.status === "purged" ? null : h.originalValue);
+        const shown = h.value ?? h.originalValue;
         if (shown === null) return null;
         const band = bandOf(shown);
+        const hh = `${String(h.hour).padStart(2, "0")}:00`;
+        // S7-channel hours carry a violet hatch, held hours a gray hatch, purged hours a dashed red outline.
+        const fill = h.status === "s7" ? `url(#${uid}-violet)` : h.status === "held" ? `url(#${uid}-gray)` : h.status === "purged" ? "rgba(248,113,113,0.05)" : band.color;
+        const stroke = h.status === "s7" ? "#7c3aed" : h.status === "held" ? "#64748b" : h.status === "purged" ? "#f87171" : "none";
+        const note = h.status === "s7" ? " · via S7 channel" : h.status === "held" ? " · on hold" : h.status === "purged" ? " · purged" : "";
         return (
           <path
             key={h.hour}
             d={wedge(h.hour, shown)}
-            fill={band.color}
-            fillOpacity={h.status === "held" ? 0.45 : 0.9}
+            fill={fill}
+            fillOpacity={h.status === null ? 0.9 : 1}
+            stroke={stroke}
+            strokeDasharray={h.status === "purged" || h.status === "held" ? "3 3" : undefined}
             data-hour={h.hour}
+            data-status={h.status ?? undefined}
             data-aqi-category={band.category}
             data-aqi-color={band.color}
-          />
+          >
+            <title>{`${hh} · ${shown}${note}`}</title>
+          </path>
         );
       })}
       <circle cx={C} cy={C} r={INNER - 4} fill="#0b1220" />

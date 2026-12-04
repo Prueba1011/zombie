@@ -34,13 +34,13 @@ function TicketCard({
           </div>
           <div className={styles.ticketRole}>{ticket.role}</div>
         </div>
-        <Pill tone={ticket.open ? "bad" : "off"}>{ticket.open ? INBOX_PAGE.open : INBOX_PAGE.closed}</Pill>
+        <Pill tone={ticket.open ? "info" : "off"}>{ticket.open ? INBOX_PAGE.open : INBOX_PAGE.closed}</Pill>
       </div>
       <div className={styles.bubbles}>
         {ticket.messages.map((message, index) => {
           const outgoing = message.sender === INBOX_PAGE.signature;
           return (
-            <div key={index} className={`${styles.bubble} ${outgoing ? styles.bubbleOut : ""}`}>
+            <div key={index} className={`${styles.bubble} ${outgoing ? styles.bubbleOut : ""}`} data-ticket-message="">
               <div className={styles.bubbleMeta}>
                 {message.sender} · {message.time}
               </div>

@@ -5,8 +5,6 @@ test.beforeEach(async ({ clock }) => {
   await clock.install();
 });
 
-const CATEGORY_AT = (value: number) =>
-  value <= 9 ? "Good" : value <= 35.4 ? "Moderate" : value <= 55.4 ? "Unhealthy for Sensitive Groups" : value <= 125.4 ? "Unhealthy" : "Very Unhealthy";
 const COLOR = {
   Moderate: "#eab308",
   "Unhealthy for Sensitive Groups": "#f97316",
@@ -45,27 +43,18 @@ for (const c of BREAKPOINT_CASES) {
   });
 }
 
-test("the alert preview shows the category and the flag of every station for 11/28", async ({ page, openFresh }) => {
+test("the alert preview always shows S6 for 11/28, whatever station is selected", async ({ page, openFresh }) => {
   await openFresh("/alerts");
   for (const station of ["S1", "S2", "S3", "S4", "S5", "S6"]) {
     await page.getByLabel("Station", { exact: true }).selectOption(station);
-    const preview = page.locator(`[data-preview="${station}"]`);
+    await expect(page.locator("[data-preview]")).toHaveAttribute("data-preview", "S6");
+    const preview = page.locator('[data-preview="S6"]');
     await expect(preview).toContainText("Community Air Alert · text message");
-    const mean = Number(await preview.locator("[data-preview-mean]").innerText());
-    const category = CATEGORY_AT(mean);
-    await expect(preview.locator("[data-aqi-category]")).toHaveAttribute("data-aqi-category", category);
+    await expect(preview.locator("[data-preview-mean]")).toHaveText("44.7");
+    await expect(preview.locator("[data-aqi-category]")).toHaveAttribute("data-aqi-category", "Unhealthy for Sensitive Groups");
     await expect(preview).toContainText("24-h PM2.5 · µg/m³");
-    if (mean > 35.4) {
-      await expect(preview).toContainText("Orange flag for Westside Elementary · sensitive children stay indoors.");
-    } else {
-      await expect(preview).toContainText("No flag.");
-      await expect(preview).not.toContainText("Orange flag");
-    }
+    await expect(preview).toContainText("Orange flag for Westside Elementary · sensitive children stay indoors.");
   }
-  await page.getByLabel("Station", { exact: true }).selectOption("S6");
-  const s6 = page.locator('[data-preview="S6"]');
-  await expect(s6.locator("[data-preview-mean]")).toHaveText("44.7");
-  await expect(s6.locator("[data-aqi-category]")).toHaveAttribute("data-aqi-category", "Unhealthy for Sensitive Groups");
   await expect(page.getByText("S6 · 11/28")).toBeVisible();
 });
 

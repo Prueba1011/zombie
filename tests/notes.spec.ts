@@ -61,10 +61,11 @@ test("saving empty text does nothing", async ({ page, openFresh }) => {
 test("at most three toasts show and the oldest leaves", async ({ page, openFresh }) => {
   await openFresh("/notes");
   for (let i = 1; i <= 4; i += 1) await saveNote(page, `note ${i}`);
+  // The saves also release story notifications, so the three toasts are the three newest
+  // notifications of any kind: the first note's toast has left.
   const toasts = page.locator('[role="status"] [data-toast]');
   await expect(toasts).toHaveCount(3);
-  await expect(toasts.filter({ hasText: "EV-004817" })).toHaveCount(0);
-  await expect(toasts.filter({ hasText: "EV-004820" })).toHaveCount(1);
+  await expect(toasts.filter({ hasText: "Note EV-004817 saved" })).toHaveCount(0);
 });
 
 test("a toast hides after 9 seconds", async ({ page, clock, openFresh }) => {

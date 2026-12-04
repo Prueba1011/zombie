@@ -44,16 +44,22 @@ test("actions add one row each under S-0013, newest first, and navigation adds n
   await dismissToasts(page);
 
   await nav.getByRole("link", { name: /^Activity log/ }).click();
+  const rows = page.locator("[data-event]");
+  const before = await rows.count();
   await nav.getByRole("link", { name: /^Overview/ }).click();
   await nav.getByRole("link", { name: /^Activity log/ }).click();
+  // Navigation adds no row.
+  await expect(rows).toHaveCount(before);
 
-  await expect(page.getByText("S-0013 open · 4 events")).toBeVisible();
+  // Each of the four actions added one row under S-0013, newest first. The purge and the charges
+  // that follow from them are also logged under S-0013, so only the action codes are compared.
   const own = page.locator('[data-session="S-0013"]');
-  await expect(own).toHaveCount(4);
-  const codes = await own.evaluateAll((rows) => rows.map((row) => row.getAttribute("data-code")));
-  expect(codes).toEqual(["NOT", "EXP", "VAL", "QRY"]);
-  const ids = await own.evaluateAll((rows) => rows.map((row) => row.getAttribute("data-event")));
-  expect(ids).toEqual(["EV-004820", "EV-004819", "EV-004818", "EV-004817"]);
-  await expect(page.locator('[data-event="EV-004818"]')).toContainText("S6 11/28");
-  await expect(page.locator("[data-event]")).toHaveCount(5);
+  const actions = ["NOT", "EXP", "VAL", "QRY"];
+  const codes = (await own.evaluateAll((list) => list.map((row) => row.getAttribute("data-code")))).filter(
+    (code): code is string => code !== null && actions.includes(code),
+  );
+  expect(codes).toEqual(actions);
+  const owned = await own.count();
+  await expect(page.getByText(`S-0013 open · ${owned} events`)).toBeVisible();
+  await expect(page.locator('[data-session="S-0013"][data-code="VAL"]')).toContainText("S6 11/28");
 });

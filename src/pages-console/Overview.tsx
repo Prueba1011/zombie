@@ -4,7 +4,7 @@ import { classify, colorOf } from "@/lib/data/aqi";
 import { formatMoney } from "@/lib/data/money";
 import { networkPM25, type ResidentStation } from "@/lib/data/liveValues";
 import { effectiveSeries, REPORT_DAY } from "@/lib/data/readings";
-import { seriesCheckWith } from "@/lib/data/validator";
+import { formatMean, seriesCheckWith } from "@/lib/data/validator";
 import { openTicketCount, usePageState } from "@/lib/state/hooks";
 import { navigate } from "@/lib/state/router";
 import { completedStepCount, isStepDone } from "@/lib/state/runbook";
@@ -54,7 +54,7 @@ export default function OverviewPage() {
 
   const s6Hours = effectiveSeries(state.seriesOverlay, "S6", REPORT_DAY);
   const s6Check = seriesCheckWith(state.seriesOverlay, REPORT_DAY, "S6");
-  const mean = s6Check.valid && s6Check.dailyMean !== undefined ? String(s6Check.dailyMean) : "—";
+  const mean = formatMean(s6Check);
 
   const percent = Math.round((completed / 9) * 100);
   const sharedSuffix = state.sharedControl ? OVERVIEW.sessions.sharedSuffix : "";

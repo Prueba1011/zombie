@@ -90,7 +90,7 @@ export function Toasts({ state }: { state: StoreState }) {
               <div className={styles.buttons}>
                 {action ? (
                   <Button
-                    variant="primary"
+                    variant={action.kind === "command" ? "primary" : undefined}
                     small
                     onClick={() => {
                       runAction(action);

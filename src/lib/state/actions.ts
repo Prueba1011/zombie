@@ -1,6 +1,6 @@
 import { classify } from "@/lib/data/aqi";
 import { dayLabel, REPORT_DAY, type DayString, type StationCode } from "@/lib/data/readings";
-import { reportText, seriesCheckWith } from "@/lib/data/validator";
+import { formatMean, reportText, seriesCheckWith } from "@/lib/data/validator";
 import { ALERTS_PAGE, DATA_REVIEW, INBOX_PAGE, NOTES_PAGE, SIGNED_OUT } from "@/story/copy";
 import {
   registerBaseHandler,
@@ -105,7 +105,7 @@ export function registerFoundationActions(): void {
   registerBaseHandler("publishAlert", ({ payload, event }) => {
     const station = (payload.station as StationCode) ?? "S6";
     const result = seriesCheckWith(store.getState().seriesOverlay, REPORT_DAY, station);
-    const mean = result.valid && result.dailyMean !== undefined ? String(result.dailyMean) : "—";
+    const mean = formatMean(result);
     const category = result.valid && result.dailyMean !== undefined ? classify(result.dailyMean) : "—";
     const text = `${ALERTS_PAGE.published(event.id, station, mean, result.hoursWithData, category)}\n${ALERTS_PAGE.recall}`;
     store.update((draft) => {
