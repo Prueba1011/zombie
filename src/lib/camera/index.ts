@@ -1,4 +1,6 @@
+import { registerRefreshFrame } from "./refreshFrame";
 import { registerCameraTimerEffects, watchFieldChatSignals } from "./timers";
+import { registerVisualCheck } from "./visualCheck";
 import { bootPlayback, dropStaleIntroTimer, initVideoPool } from "./videoPool";
 
 export { subscribeStageReached } from "./interfaces";
@@ -13,6 +15,8 @@ let booted = false;
 export function registerSiteCamera(): void {
   if (registered) return;
   registered = true;
+  registerRefreshFrame();
+  registerVisualCheck();
   registerCameraTimerEffects();
   initVideoPool();
   // The playback state is recomputed at every load: forget an intro timer saved by an earlier load.
