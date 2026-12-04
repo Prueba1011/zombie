@@ -37,6 +37,15 @@ export const BROWSER_PROPERTY_TEST_TIMEOUT = 120_000;
  *
  * Site camera:
  * cameraMonotonic  what the camera showed never goes back   final 20
+ *
+ * Field chat:
+ * fieldChatBeatOrder     Property 1  beat lines in order, once        final 20
+ * fieldChatBadge         Property 9  badge and peek card              final 30
+ * fieldChatReload        Properties 3 and 4  reload mid story         final 20
+ * fieldChatTrapped       Property 8  the trapped terminal             final 20
+ * fieldChatFallback      Property 5  the first matching rule          final 40
+ * fieldChatCameraFollow  Property 10 the camera follows the beats     final 20
+ * fieldChatRoute         Properties 11 to 14 (HTTP, no browser)       final 50
  */
 export const FINAL_NUM_RUNS = {
   property1: 30,
@@ -52,6 +61,13 @@ export const FINAL_NUM_RUNS = {
   property11: 40,
   property12: 20,
   cameraMonotonic: 20,
+  fieldChatBeatOrder: 20,
+  fieldChatBadge: 30,
+  fieldChatReload: 20,
+  fieldChatTrapped: 20,
+  fieldChatFallback: 40,
+  fieldChatCameraFollow: 20,
+  fieldChatRoute: 50,
 } as const;
 
 export const CURRENT_NUM_RUNS = 10;

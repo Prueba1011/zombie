@@ -69,20 +69,20 @@ Console-foundation, haunt-engine and site-camera are implemented before this spe
   - [x] 3.5 Commit: Add the field chat widget
     - Stage `src/ui/chat/`, `src/lib/fieldchat/openChat.ts` and the changed Console and Top_Bar files.
 
-- [ ] 4. Scenarios for typing, beats, widget and accessibility
-  - [ ] 4.1 Write the typing-delay scenario (Property 2)
+- [x] 4. Scenarios for typing, beats, widget and accessibility
+  - [x] 4.1 Write the typing-delay scenario (Property 2)
     - `tests/fieldchat/typing-delay.spec.ts`: Beat lines of several lengths; absent and typing state shown at delay minus 1 ms, present at the delay.
     - _Requirements: 9.3, 9.4, 9.8, 11.6, 28.2, 28.14_
-  - [ ] 4.2 Write the Beat-order property scenario (Property 1)
+  - [x] 4.2 Write the Beat-order property scenario (Property 1)
     - `tests/fieldchat/beats-order.property.spec.ts`: fast-check over navigation, Refresh frame, visual check, panel opening and closing, clock advances and reloads; reads the log by opening and restoring the panel; checks the prefix and no repeats.
     - _Requirements: 10.1, 10.2, 10.4, 10.15, 28.3, 28.14_
-  - [ ] 4.3 Write the Launcher, Peek_Card and Unread_Badge scenario (Property 9)
+  - [x] 4.3 Write the Launcher, Peek_Card and Unread_Badge scenario (Property 9)
     - `tests/fieldchat/launcher-peek-badge.spec.ts`: conditions at 1280 px and 820 px, avatar-only Launcher, full-width panel, badge and card across opening and closing, with a fast-check sequence for the badge count.
     - _Requirements: 2.5, 4.8, 7.1, 7.7, 8.1, 8.2, 8.3, 28.11_
-  - [ ] 4.4 Write the accessibility scenario
+  - [x] 4.4 Write the accessibility scenario
     - `tests/fieldchat/accessibility.spec.ts`: names, non-modal dialog labeled "Field chat", `aria-expanded`, focus moves, live region.
     - _Requirements: 3.4, 3.7, 26.1, 26.2, 26.3, 26.4, 28.13_
-  - [ ] 4.5 Commit: Test the chat typing, beats and widget
+  - [x] 4.5 Commit: Test the chat typing, beats and widget
     - Stage `tests/fieldchat/` and `tests/support/` changes only.
 
 - [ ] 5. Sending messages, live replies and fallbacks
@@ -99,7 +99,7 @@ Console-foundation, haunt-engine and site-camera are implemented before this spe
   - [ ] 5.4 Build the fallback rules (`fallback.ts`)
     - `chooseFallback(text, phase)` as a pure function over the ordered rules; whole-word, case-insensitive matching; the Phase is the one at the moment of failure.
     - _Requirements: 19.1, 19.2, 19.3, 19.4, 19.5, 19.6, 19.7, 19.8, 19.9, 19.10, 19.12, 19.13, 27.6, 27.7_
-  - [ ] 5.5 Extend the route stub fixture
+  - [x] 5.5 Extend the route stub fixture
     - In `tests/support/fixtures.ts` add `respond`, `fail`, `hold`, `release`, `delay` and `requests` to the existing field chat stub, keeping the existing behavior for other specs.
     - _Requirements: 28.7, 28.14_
   - [ ] 5.6 Write the fallback-rules scenario (Property 5)
