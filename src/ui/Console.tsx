@@ -16,6 +16,7 @@ import { TAB_TITLE, TAB_TITLE_SHARED, type PageId } from "@/story/copy";
 import { CameraAlertDialog } from "./CameraAlertDialog";
 import { CameraSlotsHost } from "./CameraSlotsHost";
 import { ChatMount } from "./ChatMount";
+import { FieldChatHost } from "./chat/FieldChatHost";
 import { ContractBanner } from "./ContractBanner";
 import { SharedModalHost } from "./SharedModal";
 import { Sidebar } from "./Sidebar";
@@ -80,6 +81,7 @@ export default function Console() {
         </main>
       </div>
       <ChatMount />
+      <FieldChatHost />
       <CameraSlotsHost />
       <CameraAlertDialog />
       <SharedModalHost />

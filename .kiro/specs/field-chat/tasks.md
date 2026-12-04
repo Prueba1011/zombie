@@ -50,23 +50,23 @@ Console-foundation, haunt-engine and site-camera are implemented before this spe
   - [x] 2.6 Commit: Add the field chat engine
     - Stage `src/lib/fieldchat/` and the changed boot file only.
 
-- [ ] 3. Chat widget
-  - [ ] 3.1 Build the Launcher and the Unread_Badge
+- [x] 3. Chat widget
+  - [x] 3.1 Build the Launcher and the Unread_Badge
     - Pill with gradient, violet border and glow, avatar "LO", text "Field chat", badge `#ef4444`; avatar-only at 820 px or less; `aria-expanded`, `aria-controls`, accessible names; glow pulse uses `--motion-scale`.
     - Pressing it toggles the panel and writes no Event.
     - _Requirements: 2.1, 2.2, 2.3, 2.4, 2.5, 2.8, 8.2, 8.7, 26.1, 26.2, 26.5, 26.6_
-  - [ ] 3.2 Build the Peek_Card
+  - [x] 3.2 Build the Peek_Card
     - White with a violet border, uppercase name line, latest unread text or the typing text (Takeover label form in Takeover_Mode), rendered only while shown, polite live announcement, pressing it opens the panel.
     - _Requirements: 7.1, 7.2, 7.3, 7.4, 7.5, 7.6, 7.7, 7.8, 7.9, 15.3, 26.1, 26.7_
-  - [ ] 3.3 Build the panel, header, log and Composer
+  - [x] 3.3 Build the panel, header, log and Composer
     - 410 px panel with the 3 px bar and Close; full width at 70vh at 820 px or less; header with status line and dot; log with Intro_Line, "Name · HH:MM", plain text, left and right bubbles, `role="log"` and polite live region; Composer with maxLength 500, Enter and Send share one submit path, trapped-mode labels and Reply.
     - Normal and Takeover modes dispatch `chatSend`; Trapped_Mode calls `trappedReply` (added in task 6) through a thin function that task 6.4 fills.
     - Composer keeps its text across new lines and Page re-renders and does not call the typing guard.
     - _Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 4.9, 4.10, 5.1, 5.3, 5.4, 5.5, 5.7, 6.1, 6.2, 6.3, 6.4, 15.8, 17.2, 26.3, 26.4_
-  - [ ] 3.4 Mount the widget and the open function
+  - [x] 3.4 Mount the widget and the open function
     - `FieldChatHost` portal into `#chat-mount`, always mounted and ordered below the Camera_Alert and Shared_Modal hosts; `openChat`, `closeChat`, `toggleChat`, the Top_Bar seam from 1.1; open resets unread to 0, focuses the Composer and scrolls the log to the end; Close returns focus to the Launcher; the open state is restored after a reload with the log scrolled to the end.
     - _Requirements: 2.6, 2.7, 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8, 25.8, 25.11_
-  - [ ] 3.5 Commit: Add the field chat widget
+  - [x] 3.5 Commit: Add the field chat widget
     - Stage `src/ui/chat/`, `src/lib/fieldchat/openChat.ts` and the changed Console and Top_Bar files.
 
 - [ ] 4. Scenarios for typing, beats, widget and accessibility
