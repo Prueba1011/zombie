@@ -16,17 +16,17 @@ Conventions for every task below:
 
 ## Tasks
 
-- [ ] 1. Project scaffold and test tooling
-  - [ ] 1.1 Create the Next.js 16.5 project and install every approved dependency
+- [x] 1. Project scaffold and test tooling
+  - [x] 1.1 Create the Next.js 16.5 project and install every approved dependency
     - Create `package.json` with `next@^16.5.0`, `react`, `react-dom`, `typescript`, `@types/node`, `@types/react`, `@types/react-dom`, `leaflet@1.9.4`, `@types/leaflet`, `@playwright/test`, `fast-check`, `@modelcontextprotocol/sdk` and `sharp`. Add nothing else (no Immer, no chart library, no CSS framework).
     - Install with `npm.cmd install`, redirecting output to `.tmp/npm-install.txt`, then read the file.
     - Add the scripts `dev` (`next dev`), `build` (`next build`), `start` (`next start`) and `test` (`playwright test`). `test` is the only test script; `frames` and `clips` belong to camera-media-pipeline.
     - _Requirements: 1.1, 3.1, 3.2, 3.4_
-  - [ ] 1.2 Configure TypeScript and Next
+  - [x] 1.2 Configure TypeScript and Next
     - Write `tsconfig.json` with strict mode, `resolveJsonModule` and the path alias `@/*` to `./src/*`.
     - Write `next.config.ts` with `outputFileTracingIncludes: { "/api/field-chat": ["./assets/prompts/luis-role.md"] }` so the later field chat route is bundled on Vercel.
     - _Requirements: 3.5, 3.8_
-  - [ ] 1.3 Create the module layout, the server page and the client-only root
+  - [x] 1.3 Create the module layout, the server page and the client-only root
     - Create `src/lib/data`, `src/lib/state`, `src/lib/engine`, `src/lib/camera`, `src/lib/fieldchat` (the last three empty with a `.gitkeep`), `src/pages-console`, `src/ui`, `src/story`.
     - `src/app/layout.tsx` loads Inter and JetBrains Mono through `next/font` and imports `src/ui/tokens.css`.
     - `src/app/page.tsx` is a server component that exports `metadata.title` "DataOps · Zone Ozone Monitoring for Black-carbon and Inhalable Emissions" and renders `ConsoleRoot`.
@@ -34,26 +34,26 @@ Conventions for every task below:
     - Import `assets/data/readings.json` as a JSON module later in the data layer. Do not import `public/cam/manifest.json` (site-camera fetches it).
     - Import leaflet only in client modules.
     - _Requirements: 1.2, 1.3, 1.4, 1.7, 1.8, 2.1, 2.2, 2.3, 2.6, 8.6_
-  - [ ] 1.4 Write the design tokens and global styles
+  - [x] 1.4 Write the design tokens and global styles
     - `src/ui/tokens.css` holds every token of the design as custom properties: content colors, chrome colors, accents, status colors, card radius 16px, the card shadow, the 1320 px max width with 26 px 28 px padding and 22 px card gap, body 14 px / 1.55 with tabular numerals, one consistent `:focus-visible` outline.
     - Define `--motion-scale` as 1, and 0 inside `@media (prefers-reduced-motion: reduce)`.
     - Components use CSS Modules; there is no CSS-in-JS and no utility framework.
     - _Requirements: 39.2, 39.3, 39.4, 39.5, 39.6, 39.8, 41.4_
-  - [ ] 1.5 Check the environment example and the ignore rules
+  - [x] 1.5 Check the environment example and the ignore rules
     - Confirm `.env.example` lists `MODEL_URL`, `MODEL_API_KEY`, `MODEL_NAME` and `CODEX_BIN`. Do not open any other environment file.
     - Confirm `.gitignore` excludes `.env.local`, `.tmp/`, `playwright-report/` and `test-results/`; append only the missing entries.
     - _Requirements: 3.6, 3.7, 4.4, 5.7_
-  - [ ] 1.6 Configure Playwright, the browser fallback fixture and the shared helpers
+  - [x] 1.6 Configure Playwright, the browser fallback fixture and the shared helpers
     - `playwright.config.ts`: one project, no `channel`, `testDir: tests`, a quiet reporter (`dot` or `line`), `--mute-audio` launch args, a `webServer` that starts the dev server (`npm.cmd` on win32, `npm` elsewhere) with `reuseExistingServer`.
     - `tests/fixtures.ts`: override the worker-scoped `browser` fixture to launch `chromium` with `channel: "msedge"` and, if that launch throws, with `channel: "chrome"`; if both fail, rethrow the chrome error and never use the bundled Chromium.
     - Fixtures also provide: a controlled clock helper (`page.clock.install()` before `goto`, then `runFor`/`fastForward`), a stub for `**/api/field-chat` that returns a fixed `{ reply }` so no scenario calls a model, a rule that aborts map tile requests to `services.arcgisonline.com`, and `openFresh(page, hash)` that opens `/?fresh#<hash>`.
     - `tests/helpers/fastcheck.ts` holds shared fast-check settings for browser-driven properties (small `numRuns`, per-run timeout, `verbose` off).
     - _Requirements: 3.3, 4.1, 4.2, 4.3, 4.5, 4.6, 4.7, 4.8, 4.9, 4.10, 44.9_
-  - [ ] 1.7 Write the scaffold boot scenario and verify the build
+  - [x] 1.7 Write the scaffold boot scenario and verify the build
     - `tests/scaffold.spec.ts`: open the console with `?fresh` and check the tab title and that the page renders without console errors.
     - Run `npm.cmd run build` and `npm.cmd test` with output redirected to `.tmp/scaffold-build.txt` and `.tmp/scaffold-test.txt`; fix any failure.
     - _Requirements: 1.5, 3.3, 8.6_
-  - [ ] 1.8 Verify the repository and commit
+  - [x] 1.8 Verify the repository and commit
     - Confirm the local repository is on `main` with no remote and that `user.name` is "Cindel Vega" and `user.email` is "111783841+Prueba1011@users.noreply.github.com".
     - Commit: "Scaffold the Next.js console and test tooling".
     - _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 5.6, 5.7_

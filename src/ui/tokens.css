@@ -1,0 +1,105 @@
+:root {
+  /* Content */
+  --bg: #f3f5f9;
+  --surface: #ffffff;
+  --raised: #f1f4f9;
+  --line: #e4e8ef;
+  --line-strong: #d3d9e3;
+  --ink: #0f172a;
+  --ink-secondary: #334155;
+  --ink-muted: #64748b;
+  --ink-faint: #94a3b8;
+
+  /* Chrome (sidebar and top bar) */
+  --chrome-bg: #070b14;
+  --chrome-bg-2: #0e1524;
+  --chrome-line: rgba(148, 163, 184, 0.14);
+  --chrome-text: #cbd5e1;
+  --chrome-dim: #7d8aa3;
+
+  /* Accents */
+  --accent-cyan: #06b6d4;
+  --accent-blue: #2563eb;
+  --accent-violet: #7c3aed;
+
+  /* Status */
+  --status-ok: #059669;
+  --status-warn: #d97706;
+  --status-bad: #dc2626;
+
+  /* AQI palette */
+  --aqi-good: #22c55e;
+  --aqi-moderate: #eab308;
+  --aqi-usg: #f97316;
+  --aqi-unhealthy: #ef4444;
+  --aqi-very-unhealthy: #a855f7;
+  --aqi-hazardous: #9f1239;
+
+  /* Shape and layout */
+  --radius-card: 16px;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.12);
+  --content-max-width: 1320px;
+  --content-padding-y: 26px;
+  --content-padding-x: 28px;
+  --card-gap: 22px;
+
+  /* Type */
+  --font-ui: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", Consolas, monospace;
+  --text-body: 14px;
+  --line-body: 1.55;
+
+  /* Motion: 1 normally, 0 under reduced motion. Durations are written as calc(<base> * var(--motion-scale)). */
+  --motion-scale: 1;
+  --hover-duration: calc(200ms * var(--motion-scale));
+  --hover-ease: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-scale: 0;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-size: var(--text-body);
+  line-height: var(--line-body);
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
