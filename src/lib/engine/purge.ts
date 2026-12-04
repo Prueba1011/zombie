@@ -1,5 +1,5 @@
 import { REPORT_DAY, type StationCode } from "@/lib/data/readings";
-import { reportText, seriesCheckWith } from "@/lib/data/validator";
+import { formatMean, reportText, seriesCheckWith } from "@/lib/data/validator";
 import type { BaseHandler, InterceptorContext } from "@/lib/state/action-dispatcher";
 import { navigate } from "@/lib/state/router";
 import { completeRunbookStep } from "@/lib/state/runbook";
@@ -56,7 +56,7 @@ function applyPurge(valEvent: { id: string }): void {
     draft.engine.purge.valEventId = valEvent.id;
   });
   const check = seriesCheckWith(store.getState().seriesOverlay, REPORT_DAY, "S6");
-  const mean = check.valid && check.dailyMean !== undefined ? String(check.dailyMean) : "—";
+  const mean = formatMean(check);
   store.update((draft) => {
     draft.dataReview.purgeResult = purgeBlock("bad", PURGE_RESULT.applied(dep.id, ldaEvent.id, hld.id, check.hoursWithData, mean));
   });
@@ -123,7 +123,10 @@ export const purgeLadderStep: LadderStep = {
       store.update((draft) => {
         draft.engine.purge.holdClosed = true;
         draft.engine.quietTicksSinceHoldClosed = 0;
-        draft.dataReview.purgeResult = purgeBlock("bad", PURGE_RESULT.holdClosed(dep.id, ldaEvent.id));
+        // The hold-closed line is added under the purge result.
+        const before = draft.dataReview.purgeResult?.text;
+        const closed = PURGE_RESULT.holdClosed(dep.id, ldaEvent.id);
+        draft.dataReview.purgeResult = purgeBlock("bad", before ? `${before}\n${closed}` : closed);
       });
       raise({ ...PURGE_NOTIFICATION.holdClosed });
     });
@@ -204,7 +207,7 @@ export const undoPurgeBaseHandler: BaseHandler = ({ event }) => {
         draft.engine.purge.restoredAt0300 = true;
       });
       const text = UNDO_RESULT.applied(event.id);
-      block = purgeBlock("warn", text);
+      block = { tint: "bad", text, showsCharts: true };
       raise({ category: UNDO_NOTIFICATION.applied.category, title: UNDO_NOTIFICATION.applied.title, text });
       setVoiceTrigger("undoRestore");
     } else {
@@ -212,11 +215,11 @@ export const undoPurgeBaseHandler: BaseHandler = ({ event }) => {
       if (attempt === 2) text = UNDO_RESULT.windowClosed(event.id);
       else if (attempt === 3) text = UNDO_RESULT.locked(event.id);
       else text = UNDO_RESULT.started(event.id, s6MissingHours(store.getState()));
-      block = purgeBlock("bad", text);
+      block = { tint: "bad", text, showsCharts: true };
       raise({ category: UNDO_NOTIFICATION.failed.category, title: UNDO_NOTIFICATION.failed.title, text });
     }
     store.update((draft) => {
-      draft.dataReview.purgeResult = block;
+      draft.dataReview.undoResult = block;
     });
     runPurgeJobTick();
   });

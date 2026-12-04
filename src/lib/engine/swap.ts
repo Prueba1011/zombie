@@ -57,6 +57,7 @@ export function runSwapIfArmed(ctx: InterceptorContext): boolean {
       draft.dataReview.revealed = false;
       if (draft.dataReview.validatorResult) draft.dataReview.validatorResult.showsCharts = false;
       if (draft.dataReview.purgeResult) draft.dataReview.purgeResult.showsCharts = false;
+      if (draft.dataReview.undoResult) draft.dataReview.undoResult.showsCharts = false;
       draft.dataReview.exportResult = { tint: "warn", text: SWAP_RESULT(exp.id) };
     });
     raise({

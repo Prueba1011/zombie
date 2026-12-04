@@ -50,6 +50,7 @@ export const sessionSummaryLadderStep: LadderStep = {
         category: SESSION_SUMMARY_NOTIFICATION.category,
         title: SESSION_SUMMARY_NOTIFICATION.title,
         text: SESSION_SUMMARY_NOTIFICATION.text,
+        action: SESSION_SUMMARY_NOTIFICATION.action,
       });
     });
   },

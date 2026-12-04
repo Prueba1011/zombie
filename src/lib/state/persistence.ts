@@ -63,13 +63,14 @@ export function clearSaved(): void {
 }
 
 /**
- * Looks for the `fresh` parameter. With `applyToWindow`, it also clears the saved state and
- * removes the parameter from the address bar, keeping the hash.
+ * Looks for the `fresh` parameter, or its alias `nuevo`. With `applyToWindow`, it also clears the
+ * saved state and removes the parameter from the address bar, keeping the hash.
  */
 export function applyFreshFlag(url: URL, applyToWindow = false): { isFresh: boolean; cleanedUrl: URL } {
-  const isFresh = url.searchParams.has("fresh");
+  const isFresh = url.searchParams.has("fresh") || url.searchParams.has("nuevo");
   const cleanedUrl = new URL(url.toString());
   cleanedUrl.searchParams.delete("fresh");
+  cleanedUrl.searchParams.delete("nuevo");
   if (isFresh && applyToWindow) {
     clearSaved();
     window.history.replaceState(window.history.state, "", cleanedUrl.pathname + cleanedUrl.search + cleanedUrl.hash);

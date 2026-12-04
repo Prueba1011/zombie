@@ -20,7 +20,7 @@ export function buildHandoffRequest(): HandoffRequest {
 /** Both buttons grant control. Tension stays as it is. */
 export function grantHandoff(label: string): void {
   store.batch(() => {
-    const event = generate({ code: HANDOFF_EVENT.code, station: "", value: HANDOFF_EVENT.value, ref: label });
+    const event = generate({ code: HANDOFF_EVENT.code, station: HANDOFF_EVENT.station, value: HANDOFF_EVENT.value, ref: label.toLowerCase() });
     store.update((draft) => {
       draft.sharedControl = true;
     });

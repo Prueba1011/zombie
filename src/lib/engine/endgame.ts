@@ -103,7 +103,7 @@ export function runEndgame(lgoEvent: ConsoleEvent): void {
       LOGOUT_RESULT_LINES.closed(total),
     ];
     const resultText = lines.join("\n");
-    const firstLines = lines.slice(0, LOGOUT_NOTIFICATION_LINE_COUNT).join("\n");
+    const firstLines = lines.slice(0, LOGOUT_NOTIFICATION_LINE_COUNT).join(" ");
 
     store.update((draft) => {
       draft.activityLogSubtitle = ENDGAME_SUBTITLE(ownEvents);
@@ -123,7 +123,8 @@ export function runEndgame(lgoEvent: ConsoleEvent): void {
 
     openSharedModal({
       title: LOGGED_OUT_MODAL.title,
-      body: firstLines,
+      // The modal shows every result line; the notification keeps the first three.
+      body: resultText,
       buttons: [{ label: MODAL.ok, onPress: () => undefined }],
     });
   });

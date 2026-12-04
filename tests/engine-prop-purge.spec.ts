@@ -66,7 +66,7 @@ test.describe("purge properties", () => {
           }
         }
 
-        const text = await resultBlock(page, "Purge result").innerText();
+        const text = await resultBlock(page, "Undo result").innerText();
         const match = /restored 0 of (\d+) hours/.exec(text);
         expect(match, text).not.toBeNull();
         // Up to the seventh attempt the press releases no Quiet_Tick of its own, so the only

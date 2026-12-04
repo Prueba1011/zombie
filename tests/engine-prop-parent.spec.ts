@@ -2,12 +2,12 @@ import fc from "fast-check";
 import { test, expect } from "./fixtures";
 import {
   advance,
-  dismissHandoff,
   readLiveValues,
   RESIDENT_LAST_VALUES,
   showReadings,
   startStory,
 } from "./helpers/engine";
+import { clearBlockers } from "./helpers/chatFlow";
 import { BROWSER_PROPERTY_TEST_TIMEOUT, engineParams } from "./helpers/fastcheck";
 
 const STATIONS = Object.keys(RESIDENT_LAST_VALUES);
@@ -27,7 +27,8 @@ test.describe("resident value properties", () => {
 
           let previous = await readLiveValues(page);
           for (const seconds of periods) {
-            await dismissHandoff(page);
+            // The handoff dialog and, once the camera reaches stage 4, the camera alert cover the page.
+            await clearBlockers(page);
             await advance(page, seconds);
             const now = await readLiveValues(page);
             for (const code of STATIONS) {
@@ -38,7 +39,9 @@ test.describe("resident value properties", () => {
           }
         },
       ),
-      engineParams("property9"),
+      // Each run reads the Stations table after every period, and the camera story runs alongside,
+      // so a single run can take longer than the usual time limit.
+      { ...engineParams("property9"), interruptAfterTimeLimit: BROWSER_PROPERTY_TEST_TIMEOUT * 2 - 20_000 },
     );
   });
 });

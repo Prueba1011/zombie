@@ -4,7 +4,7 @@ export const HANDOFF_DIALOG = {
   buttons: ["Deny", "Allow"] as const,
 };
 
-export const HANDOFF_EVENT = { code: "HND" as const, value: "granted" };
+export const HANDOFF_EVENT = { code: "HND" as const, station: "S-0013 → S-0001", value: "granted" };
 
 export const HANDOFF_NOTIFICATION = {
   category: "bad" as const,

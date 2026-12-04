@@ -59,7 +59,7 @@ for (const button of ["Deny", "Allow"] as const) {
     await expect(dialog).toHaveCount(0);
 
     const hnd = (await readActivity(page)).find((r) => r.code === "HND");
-    expect(hnd).toMatchObject({ session: "S-0013", detail: `granted · ${button}` });
+    expect(hnd).toMatchObject({ session: "S-0013", detail: `S-0013 → S-0001 · granted · ${button.toLowerCase()}` });
     const accepted = (await readNotifications(page)).find((n) => n.title === "Handoff accepted");
     expect(accepted?.text).toBe(
       `Control of session S-0013 is now shared with S-0001 (${hnd?.id}). Pending jobs will run under your session.`,

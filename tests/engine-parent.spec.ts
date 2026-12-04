@@ -1,5 +1,6 @@
 import type { Page } from "@playwright/test";
 import { test, expect } from "./fixtures";
+import { clearBlockers } from "./helpers/chatFlow";
 import {
   advance,
   dismissHandoff,
@@ -25,9 +26,7 @@ async function ticketBubbles(page: Page): Promise<string[]> {
   return page.evaluate(() => {
     const card = document.querySelector('[data-ticket="#2041"]');
     if (!card) return [];
-    return [...card.querySelectorAll("div")]
-      .filter((d) => d.children.length === 2 && d.children[0].textContent?.includes(" · "))
-      .map((d) => (d.children[1].textContent ?? "").trim());
+    return [...card.querySelectorAll("[data-ticket-message]")].map((d) => (d.children[1]?.textContent ?? "").trim());
   });
 }
 
@@ -79,8 +78,10 @@ test("the parent inquiry starts, types, and delivers its messages over the resid
   // Each resident tick raises S1 to S5 by one step and delivers the next message.
   let previous = await liveValues(page);
   for (let period = 0; period < 14; period += 1) {
-    await dismissHandoff(page);
+    // The handoff dialog and, once the camera reaches stage 4, the camera alert cover the page.
+    await clearBlockers(page);
     await advance(page, 20);
+    await clearBlockers(page);
     const now = await liveValues(page);
     for (const code of Object.keys(LAST_VALUES)) {
       expect(now[code]).toBeGreaterThanOrEqual(previous[code]);

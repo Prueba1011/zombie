@@ -12,7 +12,7 @@ export const GHOST_NOTE_META = "03/14/2019 · 03:00 · EV-000213";
 
 export const NOTE_ASSESSMENT = {
   item: "B-3" as const,
-  description: "Overwrite of S-0012 note EV-004811",
+  description: "Overwrite of another user's record (S-0012, EV-004811)",
   amountDollars: 1500,
   ldaStation: "B-3",
   ldaValue: "$1,500",

@@ -40,6 +40,7 @@ function runNextSelfAct(): void {
         category: SELF_ACT_EXPORT.notification.category,
         title: SELF_ACT_EXPORT.notification.title,
         text: SELF_ACT_EXPORT.notification.text(event.id),
+        action: SELF_ACT_EXPORT.notification.action,
       });
     }
     store.update((draft) => {

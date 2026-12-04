@@ -94,6 +94,8 @@ export interface DataReviewState {
   revealed: boolean;
   validatorResult?: ResultBlock;
   purgeResult?: ResultBlock;
+  /** The latest Undo purge result, in its own block under the purge result. */
+  undoResult?: ResultBlock;
   exportResult?: ResultBlock;
 }
 

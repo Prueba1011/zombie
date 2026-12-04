@@ -51,7 +51,7 @@ async function expectEndState(page: Page, options: { notes: number; total: numbe
   // The Notification of the first three lines, and the two lines of S-0001.
   const notifications = await readNotifications(page);
   const loggedOut = notifications.find((n) => n.title === "Logged out");
-  expect(loggedOut?.text).toBe(lines.slice(0, 3).join("\n"));
+  expect(loggedOut?.text).toBe(lines.slice(0, 3).join(" "));
   const farewell = notifications.filter((n) => n.title === "Service session S-0001");
   expect(farewell.map((n) => n.text).sort()).toEqual(["S-0013 will be the new guest locked in here.", "Thank you."]);
   expect(farewell.every((n) => n.stamp === "03:00")).toBe(true);

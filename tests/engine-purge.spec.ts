@@ -92,7 +92,8 @@ test("the review hold closes after the clock advance that releases the purge ste
   expect(holdLda).toBeTruthy();
 
   await goTo(page, "data");
-  await expect(resultBlock(page, "Purge result")).toHaveText(
+  // The hold-closed line is added under the purge result.
+  await expect(resultBlock(page, "Purge result")).toContainText(
     `Review hold HLD closed · 04:00–05:00 purged from the published series (${holdDep?.id}). This cannot be undone. $1,500 assessed (${holdLda?.id}).Undo purge`,
   );
   await expect(page.locator('[data-table="hourly-readings"] tr[data-hour="4"]')).toContainText("Purged");
@@ -109,7 +110,8 @@ test("Undo purge: four kinds of result, one purge job tick per attempt, and the 
   await validateSeries(page);
 
   const attempts: string[] = [];
-  const readResult = async () => (await resultBlock(page, "Purge result").innerText()).replace(/\s*Undo purge$/, "");
+  // Each Undo shows its result in its own block; the purge result above it stays.
+  const readResult = async () => (await resultBlock(page, "Undo result").innerText()).trim();
   const jobDeps = async () => (await readActivity(page)).filter((r) => r.code === "DEP" && r.detail.endsWith("PJ-0193")).length;
   const jobCharges = async () => money((await readCompliance(page)).rows, "B-1", 750) - 1;
 

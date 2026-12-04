@@ -5,7 +5,7 @@ export const PUBLISH_BLOCKED_REFERENCE = "blocked";
 
 export const PUBLISH_ASSESSMENT = {
   item: "B-4" as const,
-  description: "Alert with non-original data (S6 11/28)",
+  description: "Public health alert with unvalidated or non-original data (S6 11/28)",
   amountDollars: 10000,
   ldaStation: "B-4",
   ldaValue: "$10,000",

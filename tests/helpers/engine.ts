@@ -30,9 +30,17 @@ export async function startStory(page: Page, options: StartOptions = {}): Promis
   await page.goto(`/?fresh#${hash}`, { waitUntil: "domcontentloaded" });
   await waitForConsole(page);
   if (options.pause !== false) {
-    // The clock runs while the page loads, so pause a little ahead of where it stands.
-    const now = await page.evaluate(() => Date.now());
-    await page.clock.pauseAt(now + 2000);
+    // The clock runs while the page loads, so pause a little ahead of where it stands. On a busy
+    // machine that moment can pass before the call lands, so read the time again and retry.
+    for (let attempt = 1; ; attempt += 1) {
+      const now = await page.evaluate(() => Date.now());
+      try {
+        await page.clock.pauseAt(now + 2000);
+        break;
+      } catch (error) {
+        if (attempt >= 3) throw error;
+      }
+    }
   }
 }
 

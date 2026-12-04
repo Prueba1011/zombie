@@ -54,9 +54,15 @@ function deliverNext(): boolean {
   return true;
 }
 
+function parentTicket(state: StoreState) {
+  return state.tickets.find((t) => t.id === PARENT_TICKET.id);
+}
+
 function poleIsDue(state: StoreState): boolean {
+  // The Pole_Message never comes before Maria's first message.
   return (
     state.parentInquiryStarted &&
+    (parentTicket(state)?.messages.length ?? 0) >= 1 &&
     state.cameraStage >= 1 &&
     !state.engine.parent.poleDelivered &&
     !state.engine.parent.queue.includes("pole")
@@ -124,6 +130,8 @@ export function runResidentTick(): void {
       const next = applyResidentStep(current);
       for (const code of RESIDENT_STATIONS) draft.liveValues[code] = next[code];
     });
+    // While Maria is still typing her first message, the 3 s timer delivers it, not the tick.
+    if (parentTicket(store.getState())?.typing) return;
     queuePoleIfDue();
     deliverNext();
   });
@@ -132,6 +140,8 @@ export function runResidentTick(): void {
 /** The Endgame delivers every message that is still queued, the Pole_Message included when due. */
 export function deliverAllRemainingParentMessages(): void {
   store.batch(() => {
+    // Her first message goes out first, then the Pole_Message when it is due.
+    if ((parentTicket(store.getState())?.messages.length ?? 0) === 0) deliverNext();
     queuePoleIfDue();
     while (deliverNext()) {
       // Each pass takes the front of the queue.

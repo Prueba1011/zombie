@@ -29,7 +29,8 @@ export function record(code: EventCode, station: string, ref: string, options?: 
     bumpTension(1);
     armSelfAct();
     if (code !== "LGO") {
-      noteRecordedAction();
+      // A message to Luis never gets an S-0001 line.
+      if (code !== "AST") noteRecordedAction();
       advance();
     }
   });

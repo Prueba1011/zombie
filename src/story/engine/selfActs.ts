@@ -24,7 +24,7 @@ export const SELF_ACTS: readonly [SelfActDefinition, SelfActDefinition, SelfActD
 export const SELF_ACT_EXPORT = {
   assessment: {
     item: "B-5" as const,
-    description: "Restricted export (* 11/28)",
+    description: "Export of restricted dataset * 11/28",
     amountDollars: 500,
     ldaStation: "B-5",
     ldaValue: "$500",
@@ -34,5 +34,6 @@ export const SELF_ACT_EXPORT = {
     title: "Export completed",
     text: (eventId: string) =>
       `Restricted export ${eventId} (* 11/28) ran under session S-0013. $500 assessed under B-5.`,
+    action: "View" as NotificationActionLabel,
   },
 };

@@ -30,7 +30,7 @@ export const ghostLadderStep: LadderStep = {
       store.update((draft) => {
         draft.openIncidents.push(GHOST_INCIDENT);
       });
-      raise({ category: GHOST_NOTIFICATION.category, title: GHOST_NOTIFICATION.title, text: GHOST_NOTIFICATION.text });
+      raise({ category: GHOST_NOTIFICATION.category, title: GHOST_NOTIFICATION.title, text: GHOST_NOTIFICATION.text, action: GHOST_NOTIFICATION.action });
     });
   },
 };

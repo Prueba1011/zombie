@@ -5,7 +5,7 @@ export const SWAP_STATION = "* 11/28";
 
 export const EXPORT_ASSESSMENT = {
   item: "B-5" as const,
-  description: (stationRef: string) => `Restricted export (${stationRef})`,
+  description: (stationRef: string) => `Export of restricted dataset ${stationRef}`,
   amountDollars: 500,
   ldaStation: "B-5",
   ldaValue: "$500",

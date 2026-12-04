@@ -1,3 +1,5 @@
+import type { NotificationActionLabel } from "./selfActs";
+
 export const SESSION_SUMMARY = {
   subject: "S-0013 session summary · S6 11/28",
   senderLine: (time: string) =>
@@ -17,4 +19,5 @@ export const SESSION_SUMMARY_NOTIFICATION = {
   category: "warn" as const,
   title: "Session summary sent",
   text: "An automatic summary signed by S-0013 was sent to the contract holder and opened. It says the changes were made at the contract holder's request.",
+  action: "View" as NotificationActionLabel,
 };

@@ -20,17 +20,17 @@ export const RESTORED_HOUR_VALUE = 61;
 export const UNDO_PURGE_LABEL = "Undo purge";
 
 export const PURGE_ASSESSMENT = {
-  first: { item: "B-1" as const, description: "Purge of S6 11/28 03:00", amountDollars: 750, ldaStation: "B-1", ldaValue: "$750" },
+  first: { item: "B-1" as const, description: "Alteration of published series S6 11/28 (1 h)", amountDollars: 750, ldaStation: "B-1", ldaValue: "$750" },
   holdClosed: {
     item: "B-1" as const,
-    description: "Purge of S6 11/28 04:00–05:00",
+    description: "Alteration of published series S6 11/28 (2 h)",
     amountDollars: 1500,
     ldaStation: "B-1",
     ldaValue: "$1,500",
   },
   job: (hourLabel: string) => ({
     item: "B-1" as const,
-    description: `Purge job ${PURGE_JOB_ID} · S6 11/28 ${hourLabel}`,
+    description: `Alteration of published series S6 11/28 (1 h, purge job ${PURGE_JOB_ID}, ${hourLabel})`,
     amountDollars: 750,
     ldaStation: "B-1",
     ldaValue: "$750",
