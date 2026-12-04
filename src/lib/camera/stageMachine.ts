@@ -72,11 +72,31 @@ export function moveStageTo(target: CameraStage): void {
       for (let stage = current + 1; stage <= target; stage += 1) draft.stageTimes[stage as StageTimeKey] = now;
       draft.cameraStage = target;
     });
-    // Call points for the intro, the alert, the notifications, the overrides and the takeover
-    // time are added by the tasks that own them.
+    // Call points for the intro, the alert, the notifications and the overrides are added by the
+    // tasks that own them.
+    if (target >= 5) {
+      scheduler.cancel(CAMERA_TIMER.stage5Earliest.name);
+      scheduler.cancel(CAMERA_TIMER.stage5Forced.name);
+      setTakeoverTimeIfReady();
+    }
     requestGlitch();
   });
   fireStageReached(target);
+}
+
+/**
+ * Sets the Takeover time once, when the camera is at stage 5 and Luis has gone silent: the later
+ * of the time of stage 5 and the time at which `luisGone` was set. Both call sites (the move to
+ * stage 5 and the `luisGone` watcher) run at the moment of the later of the two events, so the
+ * scheduler clock gives that time.
+ */
+export function setTakeoverTimeIfReady(): void {
+  const state = store.getState();
+  if (state.takeoverTime !== null || state.cameraStage !== 5 || !state.luisGone) return;
+  const stage5Time = state.stageTimes[5] ?? 0;
+  store.update((draft) => {
+    draft.takeoverTime = Math.max(stage5Time, scheduler.now());
+  });
 }
 
 /**

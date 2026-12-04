@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { bootSiteCamera, registerSiteCamera } from "@/lib/camera";
 import { initHauntEngine } from "@/lib/engine";
 import { registerFoundationActions } from "@/lib/state/actions";
 import { PageStateContext, useStoreState } from "@/lib/state/hooks";
@@ -21,7 +22,10 @@ import styles from "./shell.module.css";
 
 // The foundation's own actions are registered once, before the first render, then the engine.
 registerFoundationActions();
+// The camera registers its timer effects before the engine restores the saved timers.
+registerSiteCamera();
 initHauntEngine();
+bootSiteCamera();
 
 export default function Console() {
   const state = useStoreState();
