@@ -1,0 +1,108 @@
+.chart {
+  width: 100%;
+  height: auto;
+  display: block;
+  font-family: var(--font-ui);
+}
+.axisLabel {
+  font-size: 10.5px;
+  fill: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.gridLine {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.naaqsLine {
+  stroke: var(--status-bad);
+  stroke-width: 1.2;
+  stroke-dasharray: 5 4;
+}
+.naaqsLabel {
+  font-size: 10.5px;
+  font-weight: 700;
+  fill: var(--status-bad);
+}
+.bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: barGrow calc(0.7s * var(--motion-scale)) ease-out both;
+}
+@keyframes barGrow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+.trend {
+  fill: none;
+  stroke: var(--ink-secondary);
+  stroke-width: 1.4;
+  stroke-opacity: 0.7;
+  stroke-linejoin: round;
+}
+.purgedOutline {
+  fill: none;
+  stroke: var(--status-bad);
+  stroke-width: 1.4;
+  stroke-dasharray: 3 3;
+}
+.legendRow {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+}
+.swatchViolet {
+  background: repeating-linear-gradient(45deg, #7c3aed 0 2px, #ddd6fe 2px 5px);
+}
+.swatchGray {
+  background: repeating-linear-gradient(45deg, #64748b 0 2px, #e2e8f0 2px 5px);
+}
+.swatchPurged {
+  border: 1.4px dashed var(--status-bad);
+}
+.radialMean {
+  fill: #ffffff;
+  font-weight: 800;
+  font-size: 24px;
+}
+.radialUnit {
+  fill: #94a3b8;
+  font-size: 9.5px;
+}
+.gaugeTrack {
+  fill: none;
+  stroke: var(--raised);
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+.gaugeValue {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+.heatCell {
+  stroke: #ffffff;
+  stroke-width: 1;
+}
+.heatEmpty {
+  fill: var(--raised);
+  stroke: #ffffff;
+  stroke-width: 1;
+}

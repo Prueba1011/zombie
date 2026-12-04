@@ -155,38 +155,38 @@ Conventions for every task below:
   - [x] 6.7 Commit: "Add the hash router and the console shell"
     - _Requirements: 5.4, 5.6, 5.7_
 
-- [ ] 7. Toasts and the Notification_API
-  - [ ] 7.1 Toasts
+- [x] 7. Toasts and the Notification_API
+  - [x] 7.1 Toasts
     - `src/ui/Toasts.tsx` in the portal root inside one `role="status" aria-live="polite"` list: 390 px wide, 84 px from the top and 24 px from the right, slide in 0.35 s with overshoot, category icons (red alert, amber alert, blue chat, green check), title, text, Dismiss and the one action button.
     - Keep at most three toasts (the oldest leaves), hide each after 9 s, Dismiss keeps the Notification in the list, no toast for Notifications created before a reload.
     - Action labels: "Open inbox", "View", "Open notes", "View runbook" navigate; "Undo" dispatches `undoPurge` and shows only while `purgeExists` is true.
     - `notificationApi(store).create` wraps `notify`. The Sidebar and top bar badges already read the unread count.
     - _Requirements: 16.2, 16.3, 16.4, 16.6, 22.1, 22.2, 22.3, 22.4, 22.5, 22.7, 22.8, 22.9, 41.2_
-  - [ ] 7.2 Commit: "Add toasts and the notification API"
+  - [x] 7.2 Commit: "Add toasts and the notification API"
     - _Requirements: 5.4, 5.6, 5.7_
 
-- [ ] 8. Shared modal host
-  - [ ] 8.1 Modal state functions and the host
+- [x] 8. Shared modal host
+  - [x] 8.1 Modal state functions and the host
     - `src/lib/state/shared-modal.ts`: `openSharedModal`, `closeSharedModal`, `isSharedModalOpen`; opening while open replaces the request; the Store field is never persisted.
     - `src/ui/SharedModal.tsx` in the portal root: white 480 px dialog with a 4 px blue top border and blurred backdrop, title, body (line breaks kept), buttons with variants; focus moves to the last button or the requested index, stays trapped, returns to the previous element on close; Escape and backdrop presses are ignored; a button press runs `onPress` and then closes unless the request was replaced; it renders above every other dialog layer; `role="dialog"`, `aria-modal="true"`, labelled by its title.
     - Export `useSharedModal()`. Haunt-engine supplies the handoff and logout content.
     - _Requirements: 23.1, 23.2, 23.3, 23.4, 23.5, 23.6, 23.7, 23.8, 42.2, 42.3_
-  - [ ] 8.2 Commit: "Add the shared modal host"
+  - [x] 8.2 Commit: "Add the shared modal host"
     - _Requirements: 5.4, 5.6, 5.7_
 
-- [ ] 9. Visual primitives and charts
-  - [ ] 9.1 Pills, chips, tags and the Result_Block
+- [x] 9. Visual primitives and charts
+  - [x] 9.1 Pills, chips, tags and the Result_Block
     - Status pills (ok, warn, bad, info, off, violet), monospace event chips colored by code (red DEP/EDT/DEL, amber LDA, violet IMP/HND/CAM, gray others), the session chip (violet for S-0001), the AQI tag, and `ResultBlock` in the four tints that keeps line breaks and can show one action button routed to the dispatcher.
     - Cards, page head and buttons with a 150 to 300 ms ease-out hover transition; light surfaces use ink tokens only.
     - _Requirements: 29.8, 36.4, 36.5, 39.9, 39.10, 39.11, 39.12_
-  - [ ] 9.2 Bar chart
+  - [x] 9.2 Bar chart
     - `src/ui/charts/BarChart.tsx` in inline SVG: y axis 0 to 70 with gridlines at 0, 20, 35, 50, 70 and bars clamped to the top, AQI bands at 7% opacity, bars in the AQI color, a trend line, a red dashed line labeled "NAAQS 35", bars growing in over 0.7 s staggered 18 ms per hour, violet hatch for S7-channel hours, gray hatch for held hours, a dashed red outline at the old height with the tooltip "purged" for purged hours; no animation under reduced motion.
     - _Requirements: 31.1, 31.2, 31.3, 31.4, 31.5, 31.6, 31.10, 31.11_
-  - [ ] 9.3 Radial chart, heatmap, gauge and sparkline
+  - [x] 9.3 Radial chart, heatmap, gauge and sparkline
     - Radial 24-hour chart with dashed rings at 35 (red) and 55.4, labels 00, 06, 12, 18 and a #0b1220 center with the white mean and "µg/m³ · 24 h"; heatmap of 7 stations by 24 hours in AQI colors with empty cells for no value; the compliance gauge (total against $4,800, green at $0, amber above, red at $4,800 or more); a sparkline in cyan or gray.
     - All five read the Effective_Series or the ledger and share the one AQI palette.
     - _Requirements: 31.1, 31.7, 31.8, 31.9, 31.10, 30.6_
-  - [ ] 9.4 Commit: "Add the shared UI primitives and charts"
+  - [x] 9.4 Commit: "Add the shared UI primitives and charts"
     - _Requirements: 5.4, 5.6, 5.7_
 
 - [ ] 10. Live map
