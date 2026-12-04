@@ -331,44 +331,44 @@ Conventions for every task below:
   - Run `npm.cmd test` and `npm.cmd run build` with output redirected to `.tmp/checkpoint-pages-test.txt` and `.tmp/checkpoint-pages-build.txt`, read both files, fix any failure, and ask the user only if a requirement cannot be met.
   - _Requirements: 1.5, 3.3_
 
-- [ ] 23. Responsive layout and reduced motion
-  - [ ] 23.1 Breakpoints and motion rules
+- [x] 23. Responsive layout and reduced motion
+  - [x] 23.1 Breakpoints and motion rules
     - At widths below 1240 px: two-column KPI grid and a stacked hero row. At 820 px or less: the Sidebar becomes a wrapping top nav without the "Workspace" label and footer, every grid has one column, the Activity timeline has two columns, every map is 260 px tall and Toasts sit in the page flow under the banner until dismissed.
     - Pulse live dots every 2 s. Under reduced motion remove UI transitions and animations (bars full height, particles static, no page fade), leaving video playback to later specs.
     - _Requirements: 22.6, 25.12, 28.12, 28.14, 36.8, 40.1, 40.2, 40.3, 40.4, 40.5, 41.1, 41.2, 41.3, 41.4_
-  - [ ] 23.2 Write the responsive and reduced motion scenarios
+  - [x] 23.2 Write the responsive and reduced motion scenarios
     - `tests/responsive.spec.ts`: at 800 px wide the nav has no "Workspace" label or footer, a toast sits in the flow and stays until dismissed, and every map is 260 px tall; at 1100 px the KPI grid has two columns; with reduced motion emulated the bars show at full height.
     - _Requirements: 22.6, 28.14, 31.11, 40.1, 40.2, 40.4, 40.5, 41.4, 44.9_
-  - [ ] 23.3 Commit: "Add responsive layout and reduced motion"
+  - [x] 23.3 Commit: "Add responsive layout and reduced motion"
     - _Requirements: 5.4, 5.6, 5.7_
 
-- [ ] 24. Accessibility and copy review
-  - [ ] 24.1 Accessibility pass
+- [x] 24. Accessibility and copy review
+  - [x] 24.1 Accessibility pass
     - Every form control and button has an accessible name (labels or `aria-label`), every Sidebar item, button and field is keyboard operable with a visible focus indicator, dialogs are modal with an accessible label and focus moves into them, and new Toasts are announced through the live region.
     - _Requirements: 42.1, 42.2, 42.3, 42.4, 42.5, 42.6_
-  - [ ] 24.2 Copy review
+  - [x] 24.2 Copy review
     - Search `src/` for exclamation marks in UI strings, for the word "ZOMBIE" in any letter case in rendered text, titles and attributes, for system, administrator or vendor messages, for text that tells the visitor to hide something or act outside the page, and for any acronym of the network name. Fix every hit.
     - _Requirements: 43.1, 43.2, 43.3, 43.4, 43.5, 43.7_
-  - [ ] 24.3 Write the accessibility scenarios
+  - [x] 24.3 Write the accessibility scenarios
     - `tests/accessibility.spec.ts`: on every page every button and form control has an accessible name; a Toast created by saving a note appears inside the live region; no `dialog` markup exists while nothing is open. The focus-into-dialog case needs a dialog that only haunt-engine opens, so it is covered there; no test-only hook is added here.
     - _Requirements: 13.6, 22.8, 42.1, 42.4, 44.11, 44.12_
-  - [ ] 24.4 Commit: "Add accessibility checks and review the copy"
+  - [x] 24.4 Commit: "Add accessibility checks and review the copy"
     - _Requirements: 5.4, 5.6, 5.7_
 
-- [ ] 25. Property scenarios driven by random visitor actions
-  - [ ] 25.1 Shared action model for the properties
+- [x] 25. Property scenarios driven by random visitor actions
+  - [x] 25.1 Shared action model for the properties
     - `tests/helpers/actions.ts`: a fast-check model of visitor actions (navigate to any page, open and close the session menu, choose a day and station and press Show readings, Validate series or Export CSV, save a note with random text, publish an alert for a random station, dismiss a toast, advance the controlled clock by a random amount, Log out) plus the per-page markers (unique heading and card titles) used to tell pages apart. Every run starts with `?fresh` and a controlled clock.
     - _Requirements: 4.1, 44.4, 44.9_
-  - [ ] 25.2 Write the single-page and forbidden-word properties
+  - [x] 25.2 Write the single-page and forbidden-word properties
     - `tests/properties-shell.spec.ts`: after every step the DOM holds the markers of the current page and none of the other pages (**Property 1: Single current Page**), and no visible text, tab title or element attribute contains "ZOMBIE" in any letter case (**Property 2: No forbidden word**; scan text nodes of rendered elements and attributes, skipping `script` and `style`).
     - _Requirements: 13.4, 13.5, 43.5, 43.7, 44.4, 44.5_
-  - [ ] 25.3 Write the ledger, event and money properties
+  - [x] 25.3 Write the ledger, event and money properties
     - `tests/properties-ledger.spec.ts`: after every step the Compliance total equals the sum of the Assessments table and every table row has a matching LDA row under S-0013 in the Activity log (**Property 3: Assessment ledger integrity**, written generically so it keeps holding when haunt-engine adds assessments); Event IDs in the Activity log are unique, in the "EV-" plus six digits format and strictly increasing in write order (**Property 5: Event ID uniqueness and order**); each dispatched action adds exactly one S-0013 Event and navigation, popovers and toast dismissal add none (**Property 8: One Event per dispatch**); every money amount shown parses back to its integer value (**Property 4: Money format round trip**, over the amounts reachable through the page, as design decision 7 states).
     - _Requirements: 12.3, 15.6, 17.6, 17.7, 18.4, 18.8, 44.6, 44.12_
-  - [ ] 25.4 Write the typed-input property
+  - [x] 25.4 Write the typed-input property
     - `tests/properties-typing.spec.ts`: while text is typed in the Notes textarea, random clock advances and shell updates leave the field value unchanged until blur (**Property 9: Typed input survives a Store update**). Wider Store-change coverage comes with haunt-engine's timers.
     - _Requirements: 14.1, 14.2, 14.3_
-  - [ ] 25.5 Commit: "Add property scenarios for the console foundation"
+  - [x] 25.5 Commit: "Add property scenarios for the console foundation"
     - _Requirements: 5.4, 5.6, 5.7_
 
 - [ ] 26. Final checkpoint
