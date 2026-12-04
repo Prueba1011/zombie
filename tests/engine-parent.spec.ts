@@ -87,12 +87,15 @@ test("the parent inquiry starts, types, and delivers its messages over the resid
       expect(now[code]).toBeLessThanOrEqual(LAST_VALUES[code]);
     }
     previous = now;
-    if ((await ticketBubbles(page)).length === 3) break;
+    if ((await ticketBubbles(page)).length === 4) break;
   }
-  expect(await ticketBubbles(page)).toEqual(MESSAGES);
+  // The visit to the Stations Page started the camera, which reaches stage 1 after 6 s. The
+  // Pole_Message then goes out on the next resident tick, in front of the messages still queued.
+  const bubbles = await ticketBubbles(page);
+  const POLE = "Also, I just drove past Central Ave. There's someone standing right at the pole with the little white box. Is that one of yours?";
+  expect(bubbles.filter((b) => b === POLE)).toHaveLength(1);
+  expect(bubbles.filter((b) => b !== POLE)).toEqual(MESSAGES);
   expect(previous.S1).toBeGreaterThan(31);
-  // The camera is at stage 0, so there is no message about the pole.
-  expect((await ticketBubbles(page)).join("\n")).not.toContain("Also, I just drove past Central Ave.");
 });
 
 test("a reply to the inquiry is logged and not delivered", async ({ page }) => {
