@@ -158,7 +158,7 @@ The terms of console-foundation, haunt-engine and site-camera keep their meaning
 1. WHILE the Chat_Panel is closed and the unread count is above 0 or the Typing_Indicator is on, THE Field_Chat SHALL show the Peek_Card above the Launcher.
 2. THE Peek_Card SHALL be white with a violet border.
 3. THE Peek_Card SHALL show an uppercase violet name line "Luis Ortega · HH:MM" and the text of the latest unread line.
-4. WHILE the Typing_Indicator is on and the Chat_Panel is closed, THE Peek_Card SHALL show the name line "Luis Ortega · HH:MM" with the current local time and the text "typing…" in place of the text of a line.
+4. WHILE the Typing_Indicator is on, the Chat_Panel is closed and the unread count is 0, THE Peek_Card SHALL show the name line "Luis Ortega · HH:MM" with the current local time and the text "typing…" in place of the text of a line; an unread line keeps its text on the Peek_Card until the Chat_Panel opens.
 5. WHEN the Visitor presses the Peek_Card, THE Field_Chat SHALL open the Chat_Panel.
 6. WHEN the Chat_Panel opens, THE Field_Chat SHALL hide the Peek_Card.
 7. WHILE the Chat_Panel is closed and the unread count is 0 and the Typing_Indicator is off, THE Field_Chat SHALL show no Peek_Card.
@@ -266,7 +266,7 @@ The terms of console-foundation, haunt-engine and site-camera keep their meaning
 
 #### Acceptance Criteria
 
-1. THE Field_Chat SHALL derive the Phase from the Beat_Ends: "driving" before the Beat_End of the Beat hello, "parked" from the Beat_End of the Beat hello, "walking" from the Beat_End of the Beat walk, "at_van" from the Beat_End of the Beat who and "hiding" from the Beat_End of the Beat panic.
+1. THE Field_Chat SHALL derive the Phase from the release of each Beat: "driving" before the Beat hello is released, "parked" from the release of the Beat hello, "walking" from the release of the Beat walk, "at_van" from the release of the Beat who and "hiding" from the release of the Beat panic, so that a message sent while Luis types a Beat already carries the Phase of that Beat.
 2. THE Field_Chat SHALL build the Chat_Facts with these fields: `phase`, `place`, `camera_now`, `analyst`, `inlet_check` and `already_typed`.
 3. THE Field_Chat SHALL set `place` to "S6 site, Central Ave warehouses, west Fresno; the van is parked by the lot entrance".
 4. THE Field_Chat SHALL set `analyst` to "remote analyst on DataOps session S-0013".

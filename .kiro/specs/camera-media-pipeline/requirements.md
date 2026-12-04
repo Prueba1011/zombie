@@ -323,7 +323,7 @@ The terms of console-foundation and site-camera keep their meaning in this docum
 2. THE Building_Block `hold` SHALL give each Finished_Frame the display time of the step of that hold, 320 ms for the intro Clips and 200 ms for the Hold_Loop_Clips, and SHALL give the last Finished_Frame the remaining time WHEN `ms` is not a multiple of the step.
 3. WHERE a hold step holds a zoom factor, THE Building_Block `hold` SHALL show the Frame zoomed as Requirement 19 criterion 8 defines.
 4. THE Building_Block `lost(ms)` SHALL produce Finished_Frames of 120 ms each, `ms` divided by 120 in number.
-5. THE Building_Block `lost` SHALL draw dim random noise on a black background, with a mean brightness below 20 of 255, and the text "NO SIGNAL" centered in bold.
+5. THE Building_Block `lost` SHALL draw gray random static, with a mean brightness between 35 and 90 of 255, the text "NO SIGNAL" centered in bold at the OSD size, and no REC.
 6. THE Building_Block `lost` SHALL keep the OSD, with the Mode_Label of the first Finished_Frame that follows the `lost` block in the same Clip.
 
 ### Requirement 19: Building blocks glitch, flash and zoom

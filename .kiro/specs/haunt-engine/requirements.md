@@ -389,7 +389,7 @@ The terms of console-foundation keep their meaning in this document: Console, Vi
 2. THE Handoff_Dialog SHALL show the body "Service session S-0001 is requesting control of session S-0013 to finish pending jobs (PJ-0193, EXP, PUB draft). Requested 03/14/2019 03:00 · expires in 30 s."
 3. THE Handoff_Dialog SHALL show the buttons "Deny" and "Allow".
 4. WHILE the Handoff_Dialog is open, THE Handoff_Dialog SHALL stay open until the Visitor presses one of its buttons.
-5. WHEN the Visitor presses "Deny" or "Allow", THE Haunt_Engine SHALL write an HND Event through `logEvent` with the value "granted" and the name of the pressed button as its reference.
+5. WHEN the Visitor presses "Deny" or "Allow", THE Haunt_Engine SHALL write an HND Event through `logEvent` with the station "S-0013 → S-0001", the value "granted" and the name of the pressed button in lowercase as its reference.
 6. WHEN the Visitor presses "Deny" or "Allow", THE Haunt_Engine SHALL set the shared-control flag in the Store.
 7. WHEN the Visitor presses "Deny" or "Allow", THE Haunt_Engine SHALL create the Notification "Handoff accepted" in the category bad with the text "Control of session S-0013 is now shared with S-0001 (EV-…). Pending jobs will run under your session." with the Event ID of the HND Event.
 8. WHILE the shared-control flag is set, THE Console SHALL show the session button text "S-0013 · shared" and the browser tab title "DataOps · S-0001", and the Session_Menu and the Overview Page SHALL show their shared-control text, as console-foundation defines.
@@ -462,7 +462,7 @@ The terms of console-foundation keep their meaning in this document: Console, Vi
 7. THE first message SHALL read: "Hi, this is Maria, Daniel's mom (3rd grade at Westside Elementary). The S6 numbers for Saturday just changed on the community portal and now it says under review. Daniel's asthma plan says we check the network before he goes outside. He has soccer at 10. Is the air ok?"
 8. THE second message SHALL read: "The school page says the station at the school is going up. Is anyone there?"
 9. THE third message SHALL read: "He's using his inhaler. I'm keeping him inside. Can someone please just tell me the number."
-10. WHERE the Camera_Stage is 1 or higher, THE Haunt_Engine SHALL deliver the Pole_Message once, on the first Resident_Tick after the Camera_Stage reached 1: "Also, I just drove past Central Ave. There's someone standing right at the pole with the little white box. Is that one of yours?"
+10. WHERE the Camera_Stage is 1 or higher and Maria's first message was delivered, THE Haunt_Engine SHALL deliver the Pole_Message once, on the first Resident_Tick after both: "Also, I just drove past Central Ave. There's someone standing right at the pole with the little white box. Is that one of yours?"
 11. WHEN the Visitor replies to the Parent_Ticket, THE Haunt_Engine SHALL write the SMS Event through the Record_Door and keep the result "Reply not delivered (EV-…). Outgoing texts are on hold while S6 11/28 is under integrity review." that console-foundation Requirement 34 defines.
 12. WHILE the parent-inquiry-started flag is set, THE Console SHALL show S6 as "Under review" in the Live column and "S6 · under review" on the map, as console-foundation defines.
 
@@ -473,7 +473,7 @@ The terms of console-foundation keep their meaning in this document: Console, Vi
 #### Acceptance Criteria
 
 1. WHEN a Resident_Tick runs, THE Haunt_Engine SHALL apply one Resident_Step to the Live_Values.
-2. WHEN a Resident_Tick runs and the Parent_Ticket holds an undelivered message, THE Haunt_Engine SHALL deliver one parent message, which is the Pole_Message WHERE the Pole_Message is due and otherwise the next message in order.
+2. WHEN a Resident_Tick runs, Maria is no longer typing her first message and the Parent_Ticket holds an undelivered message, THE Haunt_Engine SHALL deliver one parent message, which is the Pole_Message WHERE the Pole_Message is due and otherwise the next message in order.
 3. WHEN a Resident_Tick runs and no undelivered message remains, THE Haunt_Engine SHALL apply the Resident_Step only.
 4. WHEN a Resident_Tick runs, THE Console SHALL update the Network PM2.5 value, the map markers and the Stations table, as console-foundation defines.
 5. FOR ALL sequences of Resident_Ticks, each Live_Value of S1 to S5 SHALL never decrease and SHALL never exceed the last value of its step list.
@@ -489,7 +489,7 @@ The terms of console-foundation keep their meaning in this document: Console, Vi
 3. WHEN the Endgame starts, THE Haunt_Engine SHALL skip the handoff, ghost and swap Ladder_Steps.
 4. WHEN the Endgame starts, THE Haunt_Engine SHALL release every pending Ladder_Step in that order within the Endgame, and the rule of one Ladder_Step per call applies to Advance only.
 5. WHEN the Endgame has released the Ladder_Steps, THE Haunt_Engine SHALL deliver every remaining message of the Parent_Ticket at once.
-6. WHEN the Endgame delivers the remaining messages and the Camera_Stage is 1 or higher, THE Haunt_Engine SHALL include the Pole_Message.
+6. WHEN the Endgame delivers the remaining messages and the Camera_Stage is 1 or higher, THE Haunt_Engine SHALL include the Pole_Message, after Maria's first message.
 7. WHEN the Visitor presses Log out or Revoke shared access, THE Haunt_Engine SHALL complete runbook step 9 for the Visitor, so that step 9 means that the session was handed over by either path.
 
 ### Requirement 29: Endgame outcome
@@ -503,7 +503,7 @@ The terms of console-foundation keep their meaning in this document: Console, Vi
 3. WHEN the Endgame runs, THE Haunt_Engine SHALL keep every Event of the Event_Log and every Assessment of the Assessment_Ledger.
 4. WHEN the Endgame runs, THE Haunt_Engine SHALL write through `logEvent` an LGO Event under S-0001 with the station "—" and the value "OK" and a DEL Event under S-0001 with the station "S1–S7", the value "2817 days" and the reference "series 2019–2026".
 5. WHEN the Endgame runs, THE Haunt_Engine SHALL set the Activity log subtitle of the Store to "S-0001 service · deleted · S-0002 to S-0012 open, none ever logged out · S-0013 service · N events", with N set to the number of Events of S-0013 after the Endgame has written its last Event.
-6. WHEN the Endgame runs, THE Haunt_Engine SHALL open a Shared_Modal titled "Logged out" with one button "OK".
+6. WHEN the Endgame runs, THE Haunt_Engine SHALL open a Shared_Modal titled "Logged out" with the whole logout result as its body and one button "OK".
 7. WHEN the Endgame runs, THE Haunt_Engine SHALL create the Notification "Logged out" in the category bad with the first three lines of the logout result as its text.
 8. WHEN the Endgame runs, THE Haunt_Engine SHALL set the signed-out flag with the logout result, which has six lines separated by line breaks, one line per sentence: "Session S-0013 logged out (EV-…)." / "It is now the console's service session." / "Previous service session S-0001: closed and deleted with its data." / "Deleted: series S1–S7 from 03/14/2019 to 11/28/2026 (2,817 days), N saved note(s), 48,213 events." / "This action cannot be undone." / "Contract WV-2025-0417 closed with $X in assessments.", with the Event ID of the LGO Event of S-0013, N set to the number of deleted notes and $X set to the total of the Assessment_Ledger.
 9. WHEN the Endgame runs, THE Haunt_Engine SHALL open the Signed out Page.

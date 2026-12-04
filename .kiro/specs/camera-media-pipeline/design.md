@@ -312,7 +312,7 @@ Read the prompt file as UTF-8, find the heading line that starts with `## Batch 
 | Block | Expansion |
 |---|---|
 | `hold(frame, ms, stepMs, zoom?)` | `ceil(ms/stepMs)` descriptors of the frame (zoom view when `zoom` is set); every one lasts `stepMs`, the last lasts the remainder (Requirement 18.1 to 18.3). |
-| `lost(ms)` | `ms/120` descriptors of 120 ms. Base image: random gray noise uniform in 0 to 8 per pixel on black, `NO SIGNAL` in bold centered at 28 px with a 1 px shadow. Mode_Label of the first Finished_Frame that follows the block in the same clip; if none follows, the one before it (Requirement 18.4 to 18.6). |
+| `lost(ms)` | `ms/120` descriptors of 120 ms. Base image: random gray noise uniform in 0 to 115 per pixel, `NO SIGNAL` in bold centered at 15 px with a 1 px shadow, no REC. Mode_Label of the first Finished_Frame that follows the block in the same clip; if none follows, the one before it (Requirement 18.4 to 18.6). |
 | `glitch(from, to, n)` | `n` descriptors of 70 ms. Index `i < n/2` uses `from`, the rest `to`. Each frame gets four bands: height uniform in 6 to 28 px, top uniform in the frame, horizontal shift uniform in −40 to 40 px with wrap-around; then the red channel is sampled 6 px to the left and the blue channel 6 px to the right (edge pixels clamped). The frame with 0-based index `n/2` is multiplied by 0.25. `rec` is false (Requirement 19.1 to 19.5). |
 | `flash(from, to)` | three 90 ms descriptors: `from` ×2.6, `from` ×3.4, `to` ×0.2, clamped to 255 per value (Requirement 19.6). |
 | `zoom(frame, factor)` | one 120 ms descriptor from the zoom view (Requirement 19.9). |
@@ -575,7 +575,7 @@ The prework grouped the acceptance criteria into properties that hold over many 
 9. `modeLabels` also holds `DAY` and `ref_day` has `mode: "DAY"`: the GIF label uses the same bold font and place, and it keeps every frame's mode in one table.
 10. Text comes from sharp's `text` input with `fontfile`; only its alpha is used and the color and 1 px shadow are applied in code: the brief asks for exact `#eeeeee`, and bundled fonts only (Requirement 24.4). If the bold file renders as regular, the fallback is a short child process per weight (Node built-ins only).
 11. `REC` is drawn in the regular weight beside the bold label, and `REC` shows on lost, hold, flash and zoom frames with an odd counter: BRIEF says the label is bold and only glitch frames show no REC.
-12. Lost frames use uniform noise 0 to 8 on black and `NO SIGNAL` at 28 px: BRIEF says dim noise, and Requirement 18.5 needs a mean below 20 after the 6% grain adds about 7.6.
+12. Lost frames use uniform noise 0 to 115 and `NO SIGNAL` at 15 px with no REC: a CCTV signal drop shows gray static, and Requirement 18.5 needs a mean between 35 and 90.
 13. The Mode_Label of a lost block is that of the next Finished_Frame in the clip, or the previous one if none follows: Requirement 18.6 names the next frame and every lost block of the brief is followed by one.
 14. Glitch bands get random vertical placement and wrap-around shifts, and the 6 px split moves red left and blue right across the whole frame: BRIEF gives sizes only.
 15. Flash and zoom factors are applied before the Finish and clamped to 255, and the red push is applied to the 1280×720 source before any resize: this keeps zoomed `color_6` red (Requirement 17.5).

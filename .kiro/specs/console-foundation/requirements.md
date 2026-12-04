@@ -22,7 +22,7 @@ The foundation shows the ordinary behavior of each page action and routes every 
 - **Console_Root**: The small client component that loads the Console without server-side rendering.
 - **Store**: The single in-browser state container that other modules can read and subscribe to.
 - **Persistence_Layer**: The part of the Store that saves state to and restores state from `localStorage`.
-- **Fresh_Flag**: The `?fresh` query parameter in the page URL.
+- **Fresh_Flag**: The `?fresh` query parameter in the page URL, or its alias `?nuevo`.
 - **Router**: The hash router that selects the Page to render.
 - **Page**: One of the eleven screens: Overview, Runbook, Stations, Data review, Notes, Alerts, Inbox, Compliance, Activity log, Notifications, Signed out.
 - **Shell**: The persistent chrome made of the Sidebar, the Top_Bar, the Contract_Banner and the toast area.
@@ -366,7 +366,7 @@ The foundation shows the ordinary behavior of each page action and routes every 
 
 1. WHILE the Assessment_Ledger total is $0, THE Contract_Banner SHALL stay hidden.
 2. WHILE the Assessment_Ledger total is above $0 and below $4,800, THE Contract_Banner SHALL show "Contract WV-2025-0417 has $X in assessments pending review." with $X set to the total and a "Review" link to `#/compliance`.
-3. WHILE the Assessment_Ledger total is $4,800 or more, THE Contract_Banner SHALL turn solid red and end its text with " · above the 10% termination threshold".
+3. WHILE the Assessment_Ledger total is $4,800 or more, THE Contract_Banner SHALL turn solid red and show "Contract WV-2025-0417 has $X in assessments · above the 10% termination threshold."
 4. WHILE the Store holds endgame banner text, THE Console SHALL show that text in place of the Contract_Banner.
 5. THE Contract_Banner SHALL appear under the Top_Bar on every Page.
 
@@ -571,9 +571,9 @@ The foundation shows the ordinary behavior of each page action and routes every 
 
 1. THE Alerts Page SHALL show the head "Daily alert" with the subtitle "Sent to the Westside Community Health Center, Westside Elementary and the neighborhood text list (340 contacts)".
 2. THE Alerts Page SHALL show a labeled station select with the options S1 to S6, each shown as "S6 · <neighborhood · site>", a labeled "Release code" field with the placeholder "if required", and a "Publish alert" button.
-3. THE Alerts Page SHALL show a phone-style "Preview" card with the sub-line "<station> · 11/28" for the selected station.
+3. THE Alerts Page SHALL show a phone-style "Preview" card with the sub-line "S6 · 11/28" for S6, the station of the daily alert, whatever station is selected.
 4. THE Preview card SHALL show "Community Air Alert · text message", the daily mean in large type with its AQI category and the text "24-h PM2.5 · µg/m³".
-5. IF the Validator reports the selected series as not valid, THEN THE Preview card SHALL show "Not enough data" in place of the mean.
+5. IF the Validator reports the S6 series as not valid, THEN THE Preview card SHALL show "Not enough data" in place of the mean.
 6. WHEN the daily mean is above 35.4, THE Preview card SHALL show "Orange flag for Westside Elementary · sensitive children stay indoors."
 7. WHEN the daily mean is 35.4 or below or the series is not valid, THE Preview card SHALL show "No flag."
 8. WHEN the Visitor presses "Publish alert", THE Action_Dispatcher SHALL dispatch Publish alert with the station and the release code trimmed and in upper case.
@@ -667,7 +667,7 @@ The foundation shows the ordinary behavior of each page action and routes every 
 3. THE Console SHALL use these chrome tokens: backgrounds #070b14 and #0e1524, lines rgba(148,163,184,.14), text #cbd5e1 and dim #7d8aa3.
 4. THE Console SHALL use cyan #06b6d4 for series, blue #2563eb for primary actions, violet #7c3aed for anything S-0001 touches, and status colors ok #059669, warn #d97706 and bad #dc2626.
 5. THE Console SHALL use a card radius of 16px and the card shadow "0 1px 2px rgba(15,23,42,.04), 0 8px 24px -12px rgba(15,23,42,.12)".
-6. THE Console SHALL limit the content area to a maximum width of 1320 px with a padding of 26 px 28 px and 22 px between cards.
+6. THE Console SHALL limit the content area to a maximum width of 1320 px with a padding of 26 px 28 px, 120 px at the bottom so the field chat launcher never covers the last card, and 22 px between cards.
 7. THE Console SHALL show each page head with an h1 of 26 px, weight 800 and letter-spacing -0.03em, and a one-line subtitle.
 8. THE Console SHALL use a body text of 14 px with a line height of 1.55 and tabular numerals.
 9. THE Console SHALL show status pills in the variants ok, warn, bad, info, off and violet, and monospace event chips colored by code.

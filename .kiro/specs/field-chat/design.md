@@ -196,8 +196,8 @@ export interface FieldChatState {
   log: ChatMessage[];                         // the Intro_Line is a constant of the view, not an entry
   queue: QueuedLine[];                        // Typing_Queue, head = line being typed (Requirement 9.1)
   beats: {
-    released: Partial<Record<BeatId, number>>; // time of release; presence = released
-    ended: Partial<Record<BeatId, number>>;    // Beat_End times; feeds Phase (Requirement 14.1)
+    released: Partial<Record<BeatId, number>>; // time of release; presence = released; feeds Phase (Requirement 14.1)
+    ended: Partial<Record<BeatId, number>>;    // Beat_End times
     dialogueEnded: boolean;                    // Requirement 13.3: no further Beat
   };
   silence: SilenceStep;                       // Silence_Step progress (Requirement 12)
@@ -221,7 +221,7 @@ Defaults: `open: false`, `unread: 0`, `nextId: 1`, empty `log`/`queue`, nothing 
 
 ```ts
 // src/lib/fieldchat/selectors.ts
-export function phaseOf(s: StoreState): Phase;            // Requirement 14.1, from beats.ended
+export function phaseOf(s: StoreState): Phase;            // Requirement 14.1, from beats.released
 export function typingActive(s: StoreState): boolean;     // queue.length > 0 || silence === "typing"  (Requirements 9.2, 9.5, 12.5, 12.8)
 export function silentWindowOpen(s: StoreState): boolean; // beats.ended.dark != null && takeoverTime === null && !transferredSession.active
 export function chatMode(s: StoreState): ChatMode;        // trapped if transferredSession.active, else takeover if takeoverTime !== null, else normal
@@ -301,7 +301,7 @@ Release conditions, evaluated in `BEAT_ORDER` and stopping at the first Beat tha
 
 Site-camera's `watchOnce` already ignores a second Beat_Signal, and the `null` check here keeps the first value on the field-chat side too (Requirement 12.3).
 
-`phaseOf`: `hiding` if `ended.panic`, else `at_van` if `ended.who`, else `walking` if `ended.walk`, else `parked` if `ended.hello`, else `driving` (Requirement 14.1).
+`phaseOf`: `hiding` if `released.panic`, else `at_van` if `released.who`, else `walking` if `released.walk`, else `parked` if `released.hello`, else `driving` (Requirement 14.1).
 
 ### Silence_Step and the end of the dialogue (`silence.ts`)
 

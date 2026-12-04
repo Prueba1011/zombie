@@ -27,6 +27,7 @@ The terms of console-foundation and haunt-engine keep their meaning in this docu
 - **Feed_Started**: The persisted Store flag that is set at the first visit to the Stations Page.
 - **First_Visit_Time**: The time, read from the Timer_Scheduler clock, at which Feed_Started was set.
 - **Stage_Machine**: The Site_Camera module that holds the Camera_Stage and applies every stage change.
+- **Pending_Intro**: The Intro_Clip of a stage below 4 that was reached, or restored after a load, while the Stations Page was not open. It plays on the next Stations visit.
 - **Stage_Reached_Signal**: The function through which a module subscribes to a change of the Camera_Stage. The Site_Camera calls each subscriber once per change.
 - **Stage_Time**: The time, read from the Timer_Scheduler clock, at which the Camera_Stage reached a given stage.
 - **Sequence_Start**: The first moment at which the Camera_Stage becomes 3.
@@ -83,6 +84,7 @@ The terms of console-foundation and haunt-engine keep their meaning in this docu
 8. WHEN the Stage_Machine moves to a stage whose Intro_Clip is the same Clip as the Intro_Clip of the previous stage, THE Stage_Machine SHALL leave the intro unchanged and start no new intro, so that the move from stage 2 to stage 3 plays no new intro.
 9. WHEN the Stage_Machine moves to a stage and the Intro_Clip of that stage differs from the Intro_Clip of the previous stage, THE Stage_Machine SHALL play the Intro_Clip of the new stage once and then loop the Hold_Clip of the new stage.
 10. FOR ALL sequences of stage requests, Refresh frame presses, visual check presses, Beat_Signals, changes of Luis_Gone, clock advances and reloads, the Camera_Stage SHALL never decrease.
+11. WHEN the Stage_Machine moves to a stage below 4 whose Intro_Clip differs from the previous one while the Stations Page is not open, THE Stage_Machine SHALL keep that Intro_Clip as the Pending_Intro instead of playing it, and THE Site_Camera SHALL play it, with its Stage_Glitch, when the Stations Page next opens, so that the visitor sees the stage arrive.
 
 ### Requirement 3: Feed start at the first Stations visit
 
@@ -169,7 +171,7 @@ The terms of console-foundation and haunt-engine keep their meaning in this docu
 2. WHEN the Console loads with the Fresh_Flag, THE Site_Camera SHALL start from the initial camera state.
 3. WHEN the Console loads while Feed_Started is set, THE Site_Camera SHALL restore every pending Story_Timer for the remaining part of its duration, measured from the saved time that starts it.
 4. WHEN the Console loads and a saved time shows that a stage change is already due, THE Site_Camera SHALL apply the due stage changes at once, in the order of the stages.
-5. WHEN the Console loads while Feed_Started is set, THE Site_Camera SHALL play the Intro_Clip of the current Camera_Stage once and then loop its Hold_Clip, whether or not that Intro_Clip played before the reload.
+5. WHEN the Console loads while Feed_Started is set, THE Site_Camera SHALL play the Intro_Clip of the current Camera_Stage once and then loop its Hold_Clip, whether or not that Intro_Clip played before the reload; below stage 4, when the Console opens on another page, that Intro_Clip becomes the Pending_Intro and plays without a Stage_Glitch on the next Stations visit.
 6. WHEN the Console loads, THE Site_Camera SHALL create no Notification and play no Stage_Glitch for a stage that was reached before the load or for the appearance of the Live_Feed on the Live_Tile, as the Stage_Glitch at the first visit belongs to Requirement 11 criterion 12 only.
 7. WHEN the Console loads while Feed_Started is not set, THE Site_Camera SHALL start no Story_Timer.
 8. WHEN the Console loads after the Transfer, THE Site_Camera SHALL start no Story_Timer, play no Intro_Clip and loop the Hold_Clip of the current Camera_Stage.
@@ -251,7 +253,7 @@ The terms of console-foundation and haunt-engine keep their meaning in this docu
 1. WHEN the Visitor presses "Inlet clear", THE Visual_Check SHALL show in the Visual_Check_Result the text "Visual check recorded (EV-…): inlet clear · frame 000N · signed by session S-0013." with the Event ID of the VIS Event in place of "EV-…" and the Frame_Number in place of "000N".
 2. WHEN the Visitor presses "Report obstruction", THE Visual_Check SHALL show in the Visual_Check_Result, after the Site_Camera has created the Notification "Obstruction reported" as Requirement 14 criterion 2 defines, the full result: the text "Obstruction reported (EV-…) · S6 flagged as obstructed · the daily alert for S6 is on hold until a field technician confirms the site." followed on its own line by "Acknowledged by service session S-0001 · 03:00." with the Event ID of the VIS Event in place of "EV-…".
 3. THE Site_Camera SHALL compute the Frame_Number as min(Camera_Stage + 1, 3) + 1 with the Camera_Stage that holds before the press starts the camera sequence, written with leading zeros to four digits.
-4. THE Visual_Check_Result SHALL use the tint ok for "Inlet clear" and the tint warn for "Report obstruction".
+4. THE Visual_Check_Result SHALL use the tint ok for "Inlet clear" and the tint bad for "Report obstruction".
 5. THE Visual_Check_Result SHALL keep the line break between the two lines of the obstruction text.
 
 ### Requirement 14: Visual check notifications
