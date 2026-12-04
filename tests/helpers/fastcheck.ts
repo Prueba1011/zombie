@@ -34,6 +34,9 @@ export const BROWSER_PROPERTY_TEST_TIMEOUT = 120_000;
  * Property 10 relaxed release at the Endgame     final 20
  * Property 11 note rewrite threshold             final 40
  * Property 12 undo purge counts missing hours    final 20
+ *
+ * Site camera:
+ * cameraMonotonic  what the camera showed never goes back   final 20
  */
 export const FINAL_NUM_RUNS = {
   property1: 30,
@@ -48,12 +51,13 @@ export const FINAL_NUM_RUNS = {
   property10: 20,
   property11: 40,
   property12: 20,
+  cameraMonotonic: 20,
 } as const;
 
 export const CURRENT_NUM_RUNS = 10;
 export const USE_FINAL_NUM_RUNS = false;
 
-/** Parameters of one engine property scenario, with the run count taken from the switch above. */
+/** Parameters of one property scenario (engine or camera), with the run count taken from the switch above. */
 export function engineParams(scenario: keyof typeof FINAL_NUM_RUNS): Parameters<unknown> {
   return {
     ...BROWSER_PROPERTY_PARAMS,
