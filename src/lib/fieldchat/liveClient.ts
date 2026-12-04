@@ -4,7 +4,6 @@ import { CHAT_TIMER, CHAT_TIMING } from "@/story/fieldchat/timings";
 import { nowMs } from "./clock";
 import { buildFacts, buildRecentChat, type ReplyRequest } from "./facts";
 import { chooseFallback } from "./fallback";
-import { armNudgeAfter } from "./nudge";
 import { enqueue } from "./queue";
 import { phaseOf, silentWindowOpen } from "./selectors";
 import { startChatTimer } from "./timers";
@@ -64,7 +63,6 @@ function onReply(id: number, text: string): void {
   const request = settle(id);
   if (!request || resultIsDropped()) return;
   enqueue([{ text, source: "live" }]);
-  armNudgeAfter(text);
 }
 
 function onFailure(id: number): void {

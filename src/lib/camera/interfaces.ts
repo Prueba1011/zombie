@@ -8,6 +8,5 @@
  * beat `walk` or `who`). Site_Camera watches those three fields and reacts on its own.
  */
 export { subscribeStageReached } from "./stageMachine";
-export { hurryForVisitor } from "./timers";
 export type { CameraStage } from "./stageMachine";
 export type { BeatSignals, StageTimeKey } from "./storeSlice";

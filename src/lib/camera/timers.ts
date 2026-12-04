@@ -1,6 +1,6 @@
 import { registerTimerEffect, scheduler } from "@/lib/engine/timerScheduler";
 import { store } from "@/lib/state/store";
-import { CAMERA_HURRY_MS, CAMERA_TIMER, STAGE_CLIPS, type CameraStage } from "@/story/camera/stages";
+import { CAMERA_TIMER, STAGE_CLIPS, type CameraStage } from "@/story/camera/stages";
 import { raiseMotionNotification } from "./cameraNotifications";
 import { forceStage5, moveStageTo, setTakeoverTimeIfReady, startCameraSequence, tryStage5 } from "./stageMachine";
 import { showHold } from "./videoPool";
@@ -97,24 +97,8 @@ function watchBeatSignal(key: "walk" | "who", timer: { name: string; ms: number 
     }
     if (value === null) return;
     first = value;
-    const remaining = remainingSince(value, timer.ms);
-    scheduler.start(timer.name, visitorHasWritten() ? Math.min(remaining, CAMERA_HURRY_MS) : remaining);
+    scheduler.start(timer.name, remainingSince(value, timer.ms));
   });
-}
-
-function visitorHasWritten(): boolean {
-  return store.getState().fieldChat.log.some((message) => message.sender === "visitor");
-}
-
-/**
- * The visitor wrote to Luis: a pending beat timer of the camera that still has more than
- * CAMERA_HURRY_MS to run ends after CAMERA_HURRY_MS instead.
- */
-export function hurryForVisitor(): void {
-  for (const timer of [CAMERA_TIMER.walkStage2, CAMERA_TIMER.whoSequence]) {
-    const entry = scheduler.list().find((item) => item.name === timer.name);
-    if (entry && entry.remainingMs > CAMERA_HURRY_MS) scheduler.start(timer.name, CAMERA_HURRY_MS);
-  }
 }
 
 /**

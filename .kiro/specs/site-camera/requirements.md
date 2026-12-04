@@ -154,7 +154,7 @@ The terms of console-foundation and haunt-engine keep their meaning in this docu
 7. WHEN "camera-walk-stage-2" ends while the Camera_Stage is 2 or higher, THE Site_Camera SHALL leave the Camera_Stage unchanged.
 8. WHEN the `who` Beat_Signal is set, THE Site_Camera SHALL start the Story_Timer "camera-who-sequence".
 9. WHEN "camera-who-sequence" ends, THE Site_Camera SHALL start the camera sequence as Requirement 6 defines.
-10. WHEN the Visitor sends a message to Luis, THE Site_Camera SHALL shorten a pending "camera-walk-stage-2" or "camera-who-sequence" to at most 4 s, and WHEN the `walk` or `who` Beat_Signal is set after the Visitor has written to Luis, THE Site_Camera SHALL start that Story_Timer with at most 4 s. A reply of Luis or any other line leaves both timers unchanged.
+10. WHEN a message of the Visitor, a reply of Luis or any later line is typed in the chat, THE Site_Camera SHALL leave "camera-who-sequence" unchanged.
 11. IF a Beat_Signal is set a second time, THEN THE Site_Camera SHALL ignore the second value and keep the first.
 12. THE Site_Camera SHALL provide to Field_Chat, through the Store, the Camera_Stage, the Stage_Time of each stage reached, the First_Visit_Time, the Sequence_Start_Time and the Takeover_Time.
 13. THE Site_Camera SHALL provide the Stage_Reached_Signal to Field_Chat and to Haunt_Engine, so that the beats `walk`, `who` and `panic` and the Pole_Message can follow the Camera_Stage.

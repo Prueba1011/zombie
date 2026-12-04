@@ -277,7 +277,7 @@ An intro ends on the video's `ended` event, with its `durationMs` from the manif
 - `dark` (6 s after `panic` ends): "hes walking to the van" / "the lot lights just went out" / "i cant see him"
 - silence: 7 s after `dark` ends, the typing indicator shows for 6 s, then stops. Luis is gone.
 
-**The story moves on its own.** 9 s after `walk` ends the camera moves to stage 2 if it is lower. 12 s after `who` ends the camera sequence starts (section 7). Once the visitor has written to Luis, each of those two steps comes at most 4 s after his lines, or 4 s after the visitor's last message. When Luis asks something and gets no answer, he writes once more 14 s later: "u there?? pls check the cam, i cant see him from here". The visitor never needs to click for the story to reach its end.
+**The story moves on its own.** 9 s after `walk` ends the camera moves to stage 2 if it is lower. 12 s after `who` ends the camera sequence starts (section 7). The visitor never needs to click for the story to reach its end.
 
 **Takeover.** When Luis is gone the camera reaches stage 5, the chat header turns to a red dot and "Terminal WV-03 · session S-0001", and his terminal writes, with clean capitals: "I did it." then, 2.5 s later, "Check the sensors." From then on S-0001 speaks through his terminal (section 9). Its lines are still signed "Luis Ortega" in the log and the peek; only the header and the typing label say "Terminal WV-03".
 
