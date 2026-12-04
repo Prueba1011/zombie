@@ -6,14 +6,14 @@ Console-foundation, haunt-engine and site-camera are implemented before this spe
 
 ## Tasks
 
-- [ ] 1. Seams, story data and the persisted slice
-  - [ ] 1.1 Verify the seams this spec plugs into
+- [x] 1. Seams, story data and the persisted slice
+  - [x] 1.1 Verify the seams this spec plugs into
     - Search `src/lib/state`, `src/lib/engine` and `src/lib/camera` for: the function that completes runbook step 5, the Top_Bar open function for the chat, `registerTerminalLineSink`, `subscribeStageReached`, `registerTimerEffect`, the shared `scheduler`, and the Console boot order.
     - Where a seam exists under another name, adopt that name in the design's modules; where the Top_Bar or the step-5 function has no seam yet, add the smallest one (`completeRunbookStep5()`, `registerChatOpener(fn)` and `openChat()` in `src/lib/state/`) and point the Top_Bar button at it.
     - Check that the scheduler's restore of persisted records runs after every `init*` call; if it runs inside `initHauntEngine`, move that call to the end of boot.
     - Write a short note of what was found and changed in the commit body of task 1.4.
     - _Requirements: 3.1, 6.5, 6.8, 13.2, 16.1, 10.13_
-  - [ ] 1.2 Create the story data under `src/story/fieldchat/`
+  - [x] 1.2 Create the story data under `src/story/fieldchat/`
     - `copy.ts`: Intro_Line, status lines for each mode, placeholders and button labels for each mode, avatar text, panel and badge labels.
     - `beats.ts`: the five Beats in Beat_Order with their exact lines.
     - `fallbacks.ts`: the ordered rules with phases, keywords and replies.
@@ -22,32 +22,32 @@ Console-foundation, haunt-engine and site-camera are implemented before this spe
     - `timings.ts`: every duration and limit named in Requirements 1.5, 9.3, 18.5, 21.10 and 23.1.
     - Literals and numbers only, no logic; copy has no exclamation mark and no word "ZOMBIE".
     - _Requirements: 1.2, 4.3, 4.4, 4.5, 4.6, 11.1, 11.2, 11.3, 11.4, 11.5, 14.3, 14.4, 14.5, 14.6, 15.2, 15.4, 15.6, 17.2, 19.3, 19.4, 19.5, 19.6, 19.7, 19.8, 19.9, 19.10, 20.4, 20.5, 27.1_
-  - [ ] 1.3 Add the types, the slice and the selectors
+  - [x] 1.3 Add the types, the slice and the selectors
     - `types.ts`, `storeSlice.ts` (declaration merging of `StoreState.fieldChat` with the defaults of the design), `clock.ts` (`nowMs` from the scheduler, `formatHHMM`), `selectors.ts` (`phaseOf`, `typingActive`, `silentWindowOpen`, `chatMode`, `statusLine`, `peekModel`).
     - Confirm the slice is persisted with the rest of the Store and reset by `?fresh`.
     - _Requirements: 1.4, 1.8, 1.9, 4.3, 4.4, 5.2, 7.3, 7.4, 14.1, 15.2, 15.3, 17.2, 25.1_
-  - [ ] 1.4 Commit: Add field chat story data, types and store slice
+  - [x] 1.4 Commit: Add field chat story data, types and store slice
     - Stage only `src/story/fieldchat/`, `src/lib/fieldchat/` and any seam files changed in 1.1.
 
-- [ ] 2. Chat engine: queue, beats, silence step and reconcile
-  - [ ] 2.1 Implement the Typing_Queue (`queue.ts`)
+- [x] 2. Chat engine: queue, beats, silence step and reconcile
+  - [x] 2.1 Implement the Typing_Queue (`queue.ts`)
     - `typingDelayMs` (1100 + 40 per code point), `enqueue`, `pump`, the `chat-line-typing` effect that appends the head and removes it in one batch, `appendLuisMessage` with the unread rule.
     - _Requirements: 5.1, 5.6, 8.1, 8.3, 8.4, 9.1, 9.2, 9.3, 9.4, 9.5, 9.7, 9.8, 25.3_
-  - [ ] 2.2 Implement beats, Phase and the Beat signals (`beats.ts`)
+  - [x] 2.2 Implement beats, Phase and the Beat signals (`beats.ts`)
     - `releaseDueBeats` with the release table, `releaseBeat`, `onBeatEnd` writing `beatSignals.walk` and `beatSignals.who` once, `phaseOf`.
     - Release adds no Event, no Notification and leaves Tension unchanged.
     - _Requirements: 10.1, 10.2, 10.3, 10.4, 10.6, 10.8, 10.9, 10.10, 10.11, 10.12, 10.14, 12.1, 12.2, 12.3, 14.1_
-  - [ ] 2.3 Implement the Silence_Step and the end of the dialogue (`silence.ts`)
+  - [x] 2.3 Implement the Silence_Step and the end of the dialogue (`silence.ts`)
     - `chat-silence` then `chat-silence-typing`, `luisGone` and `luisGoneAt` set once, and `endDialogueIfStageFive` (remove Beat lines, stop timers, set `luisGone`, keep shown lines and queued replies).
     - _Requirements: 12.4, 12.5, 12.6, 12.7, 12.8, 13.3, 13.4, 13.7_
-  - [ ] 2.4 Implement `reconcile` and the timer table (`reconcile.ts`)
+  - [x] 2.4 Implement `reconcile` and the timer table (`reconcile.ts`)
     - Level-triggered, re-entrancy-safe, runs in `store.batch`; `ensureTimers` makes the pending `chat-*` timers equal the wanted set; `chat-hello` derives from `firstVisitTime` and has no fallback start; register every timer effect through `registerTimerEffect`.
     - _Requirements: 1.3, 1.5, 1.6, 1.7, 10.5, 10.6, 10.7, 25.6_
-  - [ ] 2.5 Wire `initFieldChat` and `bootFieldChat` into the Console boot
+  - [x] 2.5 Wire `initFieldChat` and `bootFieldChat` into the Console boot
     - `initFieldChat` registers effects, the Store subscription and the `subscribeStageReached` subscription; `bootFieldChat` deletes persisted `chat-*` timer records, re-bases pending answer due times, then calls `reconcile` before the scheduler restores its records.
     - Boot adds no Notification, no line, and no S-0001 line before the Takeover.
     - _Requirements: 1.1, 10.13, 13.2, 25.2, 25.4, 25.5, 25.7, 25.9, 25.10_
-  - [ ] 2.6 Commit: Add the field chat engine
+  - [x] 2.6 Commit: Add the field chat engine
     - Stage `src/lib/fieldchat/` and the changed boot file only.
 
 - [ ] 3. Chat widget

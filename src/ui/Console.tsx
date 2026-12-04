@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { bootSiteCamera, registerSiteCamera } from "@/lib/camera";
 import { initHauntEngine } from "@/lib/engine";
+import { bootFieldChat, registerFieldChat } from "@/lib/fieldchat";
 import { registerFoundationActions } from "@/lib/state/actions";
 import { PageStateContext, useStoreState } from "@/lib/state/hooks";
 import { wirePersistence } from "@/lib/state/persistence";
@@ -26,8 +27,12 @@ import styles from "./shell.module.css";
 registerFoundationActions();
 // The camera registers its timer effects before the engine restores the saved timers.
 registerSiteCamera();
+// The field chat registers its handler and timer effects before the engine restores the saved timers.
+registerFieldChat();
 initHauntEngine();
 bootSiteCamera();
+// Last: the chat derives its timers from the saved state and takes the Terminal_Lines of S-0001.
+bootFieldChat();
 
 export default function Console() {
   const state = useStoreState();
