@@ -6,7 +6,8 @@ test("the console boots with its title and no console errors", async ({ page, op
   const problems: string[] = [];
   page.on("pageerror", (error) => problems.push(error.message));
   page.on("console", (message) => {
-    if (message.type() === "error") problems.push(message.text());
+    // Map tiles are aborted by the fixture; a refused resource load is not a page problem.
+    if (message.type() === "error" && !message.text().includes("Failed to load resource")) problems.push(message.text());
   });
 
   await openFresh("/overview");

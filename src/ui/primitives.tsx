@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes, CSSProperties, ReactNode } from "react";
-import { bandOf } from "@/lib/data/aqi";
+import { bandOf, colorOf, type AqiCategory } from "@/lib/data/aqi";
 import { chipColorOf } from "@/story/eventCodeLegend";
 import type { EventCode } from "@/story/eventCodeLegend";
 import styles from "./ui.module.css";
@@ -80,6 +80,21 @@ export function AqiTag({ value }: { value: number | null | undefined }) {
       title={band.category}
     >
       {String(value)}
+    </span>
+  );
+}
+
+/** An AQI category name with the color of its band. */
+export function CategoryPill({ category }: { category: AqiCategory }) {
+  const color = colorOf(category);
+  return (
+    <span
+      className={styles.aqiTag}
+      style={{ "--tag-color": color } as CSSProperties}
+      data-aqi-category={category}
+      data-aqi-color={color}
+    >
+      {category}
     </span>
   );
 }
