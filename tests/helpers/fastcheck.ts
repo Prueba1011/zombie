@@ -75,6 +75,11 @@ export const FINAL_NUM_RUNS = {
 export const CURRENT_NUM_RUNS = 10;
 export const USE_FINAL_NUM_RUNS = false;
 
+/** Parameters of a property over HTTP, which opens no browser. */
+export function httpParams(scenario: keyof typeof FINAL_NUM_RUNS): Parameters<unknown> {
+  return { numRuns: USE_FINAL_NUM_RUNS ? FINAL_NUM_RUNS[scenario] : CURRENT_NUM_RUNS, verbose: 0 };
+}
+
 /** Parameters of one property scenario (engine or camera), with the run count taken from the switch above. */
 export function engineParams(scenario: keyof typeof FINAL_NUM_RUNS): Parameters<unknown> {
   return {

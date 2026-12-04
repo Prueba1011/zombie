@@ -19,12 +19,24 @@ export default defineConfig({
     launchOptions: { args: ["--mute-audio"] },
   },
   projects: [{ name: "console" }],
-  webServer: {
-    command: `${npm} run dev -- --port ${PORT}`,
-    url: `http://localhost:${PORT}`,
-    reuseExistingServer: true,
-    timeout: 180_000,
-    stdout: "ignore",
-    stderr: "ignore",
-  },
+  webServer: [
+    {
+      command: `${npm} run dev -- --port ${PORT}`,
+      url: `http://localhost:${PORT}`,
+      reuseExistingServer: true,
+      timeout: 180_000,
+      stdout: "ignore",
+      stderr: "ignore",
+    },
+    {
+      // The field chat route tests: one production build, two `next start` servers on 3101 and 3102
+      // (the second without model variables), and a readiness port.
+      command: "node tests/support/route-servers.mjs",
+      port: 3103,
+      reuseExistingServer: true,
+      timeout: 600_000,
+      stdout: "ignore",
+      stderr: "ignore",
+    },
+  ],
 });

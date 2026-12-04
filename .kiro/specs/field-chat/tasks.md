@@ -134,24 +134,24 @@ Console-foundation, haunt-engine and site-camera are implemented before this spe
   - [x] 6.6 Commit: Add the field chat takeover and trapped terminal
     - Stage `src/lib/fieldchat/`, `src/ui/chat/` and `tests/fieldchat/` changes for this group, plus the haunt-engine file only if 6.3 changed it.
 
-- [ ] 7. Field chat route and its HTTP tests
-  - [ ] 7.1 Write the route (`src/app/api/field-chat/route.ts`)
+- [x] 7. Field chat route and its HTTP tests
+  - [x] 7.1 Write the route (`src/app/api/field-chat/route.ts`)
     - `runtime = "nodejs"`, `maxDuration = 30`; POST with the check order of the design (count, capped read and validation, environment, Role_Prompt, provider, interpret); the exact `fs.readFile(path.join(process.cwd(), "assets/prompts/luis-role.md"))` expression cached after success; the provider call exactly as in BRIEF section 8 with a 15 s abort; only `{ reply }` trimmed on success; fixed error bodies; `Cache-Control: no-store` on every response; explicit 405 with `Allow: POST` for the other methods; in-memory limiter of 30 per 10 minutes keyed by the first `x-forwarded-for` address or "unknown"; logs only the kind and the status.
     - _Requirements: 21.1, 21.2, 21.3, 21.4, 21.5, 21.6, 21.7, 21.8, 21.9, 21.10, 21.11, 21.12, 22.1, 22.2, 22.3, 22.4, 22.5, 22.6, 22.7, 22.8, 22.9, 22.10, 22.11, 22.12, 23.1, 23.2, 23.3, 23.4, 23.5, 23.6, 23.7, 23.9, 24.1, 24.2, 24.3, 24.7_
-  - [ ] 7.2 Set the configuration
+  - [x] 7.2 Set the configuration
     - In `next.config.ts` set `outputFileTracingIncludes` to `{ "/api/field-chat": ["./assets/prompts/luis-role.md"] }`; check `.env.example` lists the three variables with no real values and no other variable is read; check `.env.local` is ignored by git.
     - _Requirements: 21.13, 24.4, 24.5, 24.6_
-  - [ ] 7.3 Add the route test servers
+  - [x] 7.3 Add the route test servers
     - `tests/support/route-servers.mjs`: build once, start two `next start` instances (3101 with the stub provider URL and dummy key and name, 3102 with all three variables empty), set all three variables explicitly in both, open a readiness port; add it as a `webServer` entry in `playwright.config.ts` without adding a project or changing the browser setup.
     - `tests/support/model-stub.ts`: HTTP stub on port 3100 with per-test behavior and a record of received requests.
     - _Requirements: 28.4, 28.12, 28.15_
-  - [ ] 7.4 Write the route contract tests
+  - [x] 7.4 Write the route contract tests
     - `tests/field-chat-route/contract.spec.ts`: provider path, `api-key` and content-type headers, body fields, system message equal to the Role_Prompt file, user message with the three fields only; `{ reply }` trimmed and unchanged otherwise (decimal, dollar sign, 300+ characters); 200, 400, 405 with `Allow`, 429, 502 (empty and malformed reply, non-200), 503 (missing variables), 504 (stub waits past 15 s, own test timeout); `Cache-Control: no-store`; the secrecy check over every response with dummy values.
     - _Requirements: 21.2, 21.3, 21.6, 21.7, 21.8, 21.11, 21.12, 22.1, 22.3, 22.5, 22.7, 22.8, 22.9, 22.10, 22.12, 23.6, 24.2, 24.3, 28.4, 28.5_
-  - [ ] 7.5 Write the route property tests (Properties 11, 12, 13 and 14)
+  - [x] 7.5 Write the route property tests (Properties 11, 12, 13 and 14)
     - `tests/field-chat-route/properties.spec.ts`: fast-check with 50 runs over provider outputs (Property 11), request bodies (Property 12), request interleavings across addresses, a fresh address per run (Property 13), and the secrecy check across all generated cases (Property 14).
     - _Requirements: 21.11, 22.1, 22.2, 22.3, 22.4, 22.9, 22.10, 22.11, 22.12, 23.1, 23.2, 23.3, 23.5, 23.6, 23.9, 24.2, 24.3, 28.4, 28.5_
-  - [ ] 7.6 Commit: Add the field chat route and its tests
+  - [x] 7.6 Commit: Add the field chat route and its tests
     - Stage `src/app/api/field-chat/`, `next.config.ts`, `playwright.config.ts`, `tests/field-chat-route/` and `tests/support/` only.
 
 - [ ] 8. Full-story scenarios
